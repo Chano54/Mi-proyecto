@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B14">
+<meta name="description" content="Visora: crea imágenes con IA y conviértelas en videos con movimientos de cámara de cine. Gratis, sin cuenta y en español.">
+<title>Visora · Estudio de imagen y video con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B14; --panel:#14141F; --panel2:#1C1C2A; --line:#2A2A3C;
+  --text:#F2F2F7; --muted:#9A9AB0; --a:#8B5CF6; --b:#22D3EE; --c:#F472B6;
+  --ok:#34D399; --err:#F87171; --r:14px;
+  --grad:linear-gradient(120deg,var(--a),var(--b));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;background:radial-gradient(closest-side,rgba(139,92,246,.25),transparent),radial-gradient(closest-side at 80% 40%,rgba(34,211,238,.18),transparent);pointer-events:none;z-index:-1}
+a{color:inherit}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,20,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-family:Sora;font-weight:800;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--grad);display:inline-block;box-shadow:0 0 18px rgba(139,92,246,.6)}
+.tabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tab{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab.on{background:var(--grad);color:#fff}
+.badge{font-size:11px;background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--muted)}
+@media(max-width:640px){.badge{display:none}.tab{padding:7px 10px;font-size:13px}.logo span{display:none}}
+
+/* Hero */
+.hero{padding:42px 0 18px;text-align:center}
+.hero h1{font-family:Sora;font-size:clamp(30px,6vw,56px);line-height:1.05;letter-spacing:-1.5px;font-weight:800}
+.hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:14px auto 0;font-size:clamp(15px,2.2vw,18px)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.pill{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.pill b{color:var(--ok)}
+
+/* Panels */
+.view{display:none;padding:18px 0 60px}
+.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.grid2{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.lbl:first-child{margin-top:0}
+textarea{width:100%;min-height:118px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;outline:none;font-size:15px}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:500;transition:.15s}
+.chip:hover{border-color:var(--a)}
+.chip.on{background:rgba(139,92,246,.18);border-color:var(--a);color:#fff}
+.mini{white-space:nowrap;font-size:12px;font-weight:600;color:var(--b);padding:4px 8px;border-radius:8px}
+.mini:hover{background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line);transition:.15s}
+.btn:hover{border-color:var(--a)}
+.btn.main{width:100%;background:var(--grad);border:none;color:#fff;font-size:16px;padding:15px;margin-top:18px;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+input[type=range]{width:100%;accent-color:var(--a)}
+.ratio{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ratio .chip{text-align:center;padding:8px 0;border-radius:10px}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.styles .chip{border-radius:10px;padding:9px 4px;text-align:center}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* Results */
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:380px;color:var(--muted);gap:10px;border:1px dashed var(--line);border-radius:20px;padding:24px}
+.empty .big{font-size:44px}
+.shot{position:relative;border-radius:16px;overflow:hidden;background:var(--panel2);border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;opacity:0;transition:opacity .4s}
+.shot img.ok{opacity:1}
+.shot .load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;background:linear-gradient(110deg,var(--panel2) 30%,#26263a 50%,var(--panel2) 70%);background-size:200% 100%;animation:shine 1.4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.shot .acts{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:center;opacity:0;transform:translateY(6px);transition:.2s}
+.shot:hover .acts,.shot:focus-within .acts{opacity:1;transform:none}
+@media(hover:none){.shot .acts{opacity:1;transform:none}}
+.ic{background:rgba(11,11,20,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:600}
+.ic:hover{background:var(--a)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--a);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* Video studio */
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.preset{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.preset small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.preset .g{font-size:18px;width:26px;text-align:center}
+.preset.on{border-color:var(--a);background:rgba(139,92,246,.16)}
+.stage{background:#000;border-radius:18px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;min-height:420px;overflow:hidden;position:relative}
+.stage canvas{max-width:100%;max-height:70vh;display:block}
+.stage .empty{border:none;min-height:420px}
+.drop{display:block;border:1px dashed var(--line);border-radius:14px;padding:14px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--a);color:var(--text)}
+.src{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:8px}
+.src img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:2px solid transparent;cursor:pointer;flex:none}
+.src img.on{border-color:var(--a)}
+.bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--grad)}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer}
+.tg input{accent-color:var(--a)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
+.vids video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+.vids a{font-size:12px;color:var(--b);font-weight:600}
+
+/* Gallery */
+.gal{columns:4 220px;column-gap:12px}
+.gal .shot{break-inside:avoid;margin-bottom:12px}
+.gal .shot img{opacity:1;height:auto}
+.galtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+
+/* Compare */
+.why{padding:30px 0 10px}
+.why h2{font-family:Sora;font-size:clamp(24px,4vw,34px);text-align:center;letter-spacing:-.8px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.feat .e{font-size:24px}
+.feat h3{font-size:16px;margin:8px 0 4px}
+.feat p{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px;background:var(--panel);border-radius:18px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Lightbox + toast */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:72vh;border-radius:14px}
+.lb p{max-width:720px;color:#ddd;font-size:14px;text-align:center}
+.lb .x{position:absolute;top:14px;right:18px;font-size:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:14px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Visora inicio"><i></i><span>Visora</span></a>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-view="imagen">🖼️ Imagen</button>
+      <button class="tab" data-view="video">🎬 Video</button>
+      <button class="tab" data-view="galeria">📁 Galería</button>
+    </nav>
+    <span class="badge">Gratis · sin cuenta</span>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <h1>Imágenes y videos con IA,<br><b>sin pagar créditos.</b></h1>
+  <p>Escribe lo que imaginas, genera hasta 4 versiones a la vez y conviértelas en videos con movimientos de cámara de cine. Todo desde el celular, en español.</p>
+  <div class="pills">
+    <span class="pill"><b>✓</b> Sin registrarte</span>
+    <span class="pill"><b>✓</b> Sin marca de agua</span>
+    <span class="pill"><b>✓</b> 14 movimientos de cámara</span>
+    <span class="pill"><b>✓</b> Formato para TikTok y Reels</span>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- ============ IMAGEN ============ -->
+<section class="view on" id="v-imagen">
+  <div class="grid2">
+    <div class="card">
+      <div class="lbl">¿Qué quieres crear? <span><button class="mini" id="btnIdea">🎲 Sorpréndeme</button><button class="mini" id="btnMejorar">✨ Mejorar</button></span></div>
+      <textarea id="prompt" placeholder="Ej: una llama con lentes de sol en Machu Picchu al atardecer, foto de cine"></textarea>
+      <div class="hint">Puedes escribir en español. Tip: di el lugar, la luz y el tipo de cámara.</div>
+
+      <div class="lbl">Estilo</div>
+      <div class="styles" id="styles"></div>
+
+      <div class="lbl">Formato</div>
+      <div class="ratio" id="ratios"></div>
+
+      <div class="lbl">Cantidad <span id="cantTxt">2 imágenes</span></div>
+      <input type="range" id="cant" min="1" max="4" value="2">
+
+      <div class="lbl">Modo</div>
+      <select id="modelo">
+        <option value="flux">Alta calidad (más lento)</option>
+        <option value="turbo">Rápido</option>
+      </select>
+
+      <div class="lbl">Evitar en la imagen (opcional)</div>
+      <input type="text" id="negativo" placeholder="Ej: texto, manos raras, borroso">
+
+      <button class="btn main" id="btnGen">⚡ Generar</button>
+      <div class="hint" style="text-align:center">Atajo: Ctrl + Enter</div>
+    </div>
+
+    <div>
+      <div class="results" id="results">
+        <div class="empty" style="grid-column:1/-1">
+          <div class="big">✨</div>
+          <strong>Tus imágenes aparecerán aquí</strong>
+          <span>Escribe una idea a la izquierda o toca “Sorpréndeme”.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="view" id="v-video">
+  <div class="grid2">
+    <div class="card">
+      <div class="lbl">1. Elige la imagen</div>
+      <label class="drop" id="drop">📤 Sube una foto o arrástrala aquí
+        <input type="file" id="file" accept="image/*" hidden>
+      </label>
+      <div class="src" id="srcList"></div>
+      <div class="hint" id="srcHint">O usa una de tu galería (aparecen arriba cuando generes imágenes).</div>
+
+      <div class="lbl">2. Movimiento de cámara</div>
+      <div class="presets" id="presets"></div>
+
+      <div class="lbl">3. Ajustes</div>
+      <div class="lbl" style="margin-top:4px">Duración <span id="durTxt">5 s</span></div>
+      <input type="range" id="dur" min="3" max="10" value="5">
+      <div class="lbl">Intensidad <span id="intTxt">Normal</span></div>
+      <input type="range" id="int" min="1" max="5" value="3">
+      <div class="lbl">Formato del video</div>
+      <div class="row" id="vfmt"></div>
+      <div class="lbl">Efectos</div>
+      <div class="toggles">
+        <label class="tg"><input type="checkbox" id="fxGrain"> Grano de película</label>
+        <label class="tg"><input type="checkbox" id="fxVig" checked> Viñeta</label>
+        <label class="tg"><input type="checkbox" id="fxBars"> Franjas de cine</label>
+        <label class="tg"><input type="checkbox" id="fxLeak"> Destello de luz</label>
+      </div>
+      <div class="lbl">Texto encima (opcional)</div>
+      <input type="text" id="caption" maxlength="60" placeholder="Ej: Esto lo hice con IA 🤯">
+
+      <button class="btn main" id="btnRec" disabled>🎬 Crear video</button>
+      <div class="bar" id="bar"><i></i></div>
+    </div>
+
+    <div>
+      <div class="stage" id="stage">
+        <div class="empty" id="stageEmpty">
+          <div class="big">🎥</div>
+          <strong>Vista previa en vivo</strong>
+          <span>Elige una imagen y un movimiento para verlo aquí.</span>
+        </div>
+        <canvas id="cv" hidden></canvas>
+      </div>
+      <div class="vids" id="vids"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="view" id="v-galeria">
+  <div class="galtop">
+    <input type="text" id="buscar" placeholder="🔎 Buscar en tu galería..." style="max-width:340px">
+    <button class="btn sm" id="btnBorrarTodo">🗑️ Borrar todo</button>
+  </div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<!-- ============ POR QUÉ ============ -->
+<section class="why">
+  <h2>Hecho para crear más, pagando menos</h2>
+  <div class="feats">
+    <div class="feat"><div class="e">💸</div><h3>Gratis de verdad</h3><p>No hay créditos que se acaban ni planes escondidos. Generas las veces que quieras.</p></div>
+    <div class="feat"><div class="e">🎬</div><h3>Video en tu celular</h3><p>Los movimientos de cámara se crean en tu propio equipo: rápido y sin esperar en una fila.</p></div>
+    <div class="feat"><div class="e">📱</div><h3>Listo para redes</h3><p>Exporta en 9:16 para TikTok y Reels, 1:1 para el feed o 16:9 para YouTube.</p></div>
+    <div class="feat"><div class="e">🔒</div><h3>Tu galería es tuya</h3><p>Lo que creas se guarda en tu navegador. No pedimos correo ni datos.</p></div>
+  </div>
+  <table>
+    <tr><th></th><th>Visora</th><th>Estudios de IA típicos</th></tr>
+    <tr><td>Precio</td><td class="y">Gratis</td><td class="n">Plan mensual + créditos</td></tr>
+    <tr><td>Crear cuenta</td><td class="y">No hace falta</td><td class="n">Obligatorio</td></tr>
+    <tr><td>Idioma</td><td class="y">Español</td><td class="n">Casi siempre inglés</td></tr>
+    <tr><td>Marca de agua</td><td class="y">Nunca</td><td class="n">En el plan gratis</td></tr>
+    <tr><td>Texto encima del video</td><td class="y">Incluido</td><td class="n">Necesitas otra app</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  Visora · Las imágenes se generan con un servicio de IA gratuito y público. Úsalas con responsabilidad.
+</footer>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbX" aria-label="Cerrar">✕</button>
+  <img id="lbImg" alt="">
+  <p id="lbTxt"></p>
+  <div class="row" style="justify-content:center">
+    <button class="btn sm" id="lbDown">⬇️ Descargar</button>
+    <button class="btn sm" id="lbAnim">🎬 Animar</button>
+    <button class="btn sm" id="lbCopy">📋 Copiar prompt</button>
+    <button class="btn sm" id="lbRemix">🔁 Otra versión</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const toast = (m, ms=2600) => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),ms); };
+
+/* ---------- Navegación ---------- */
+function irA(v){
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  if(v==='galeria') pintarGaleria();
+  if(v==='video') pintarFuentes();
+  window.scrollTo({top:$('main').offsetTop-70,behavior:'smooth'});
+}
+$$('.tab').forEach(t=>t.onclick=()=>irA(t.dataset.view));
+
+/* ---------- Datos ---------- */
+const ESTILOS = [
+  {id:'ninguno', n:'Libre', p:''},
+  {id:'cine', n:'🎞️ Cine', p:'cinematic film still, anamorphic lens, dramatic lighting, shallow depth of field, color graded, 35mm film'},
+  {id:'foto', n:'📷 Foto real', p:'ultra realistic photograph, natural light, sharp focus, 85mm lens, high detail skin and textures'},
+  {id:'anime', n:'🌸 Anime', p:'anime style illustration, vibrant colors, detailed background, clean line art, studio quality'},
+  {id:'3d', n:'🧸 3D animado', p:'3D animated movie style, soft global illumination, cute stylized characters, octane render'},
+  {id:'producto', n:'🛍️ Producto', p:'professional product photography, studio lighting, clean background, commercial advertising, high end'},
+  {id:'moda', n:'👗 Moda', p:'high fashion editorial photo, magazine cover style, studio flash, bold styling'},
+  {id:'neon', n:'🌃 Neón', p:'cyberpunk neon lights, rainy night city, reflections, moody, purple and cyan glow'},
+  {id:'acuarela', n:'🎨 Acuarela', p:'delicate watercolor painting, soft washes, paper texture, artistic'},
+];
+const RATIOS = [
+  {id:'1:1', w:1024, h:1024}, {id:'4:5', w:896, h:1120}, {id:'9:16', w:768, h:1344},
+  {id:'16:9', w:1344, h:768}, {id:'3:2', w:1216, h:832},
+];
+const IDEAS = [
+  'una llama con lentes de sol y casaca de cuero en Machu Picchu al atardecer',
+  'un astronauta comiendo ceviche en la luna, la Tierra de fondo',
+  'una calle de Barranco de noche con lluvia y luces de neón',
+  'un tigre de cristal caminando en un bosque nevado, luz dorada',
+  'una zapatilla futurista flotando entre nubes rosadas, foto de producto',
+  'una cafetería acogedora dentro de un árbol gigante, luz cálida',
+  'un dragón hecho de origami volando sobre Lima, vista aérea',
+  'retrato de una abuela andina sonriendo, luz natural, mucho detalle',
+  'una ciudad flotante sobre el océano al amanecer, estilo de película épica',
+  'un perro salchicha con capa de superhéroe saltando entre edificios',
+];
+let estilo='cine', ratio=RATIOS[0];
+
+/* Traducción rápida de palabras comunes para que la IA entienda mejor (respaldo sin internet) */
+const DIC = {'atardecer':'sunset','amanecer':'sunrise','noche':'night','lluvia':'rain','ciudad':'city','bosque':'forest','mar':'sea','playa':'beach','montaña':'mountain','perro':'dog','gato':'cat','mujer':'woman','hombre':'man','niño':'child','retrato':'portrait','luz':'light','cálida':'warm','fría':'cold','dorada':'golden','calle':'street','cielo':'sky','nubes':'clouds','nieve':'snow','fuego':'fire','agua':'water','flores':'flowers','coche':'car','auto':'car','comida':'food'};
+
+/* ---------- Pintar controles de imagen ---------- */
+function chips(cont, items, getOn, onPick, label=i=>i.n||i.id){
+  cont.innerHTML='';
+  items.forEach(it=>{
+    const b=document.createElement('button'); b.className='chip'+(getOn(it)?' on':''); b.textContent=label(it);
+    b.onclick=()=>{onPick(it); chips(cont,items,getOn,onPick,label);};
+    cont.appendChild(b);
+  });
+}
+chips($('#styles'),ESTILOS,i=>i.id===estilo,i=>estilo=i.id);
+chips($('#ratios'),RATIOS,i=>i===ratio,i=>ratio=i,i=>i.id);
+$('#cant').oninput=e=>$('#cantTxt').textContent=e.target.value+(e.target.value==1?' imagen':' imágenes');
+
+$('#btnIdea').onclick=()=>{ $('#prompt').value=IDEAS[Math.floor(Math.random()*IDEAS.length)]; $('#prompt').focus(); };
+
+/* Mejorar prompt: intenta con IA de texto gratis; si falla, mejora local */
+$('#btnMejorar').onclick=async()=>{
+  const p=$('#prompt').value.trim();
+  if(!p) return toast('Escribe primero una idea, aunque sea corta 🙂');
+  const b=$('#btnMejorar'); b.textContent='⏳ Mejorando...'; b.disabled=true;
+  try{
+    const inst='Rewrite this image idea as one rich, vivid English prompt for an AI image generator (max 60 words, describe subject, setting, lighting, camera, mood). Reply ONLY with the prompt, no quotes. Idea: '+p;
+    const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(inst),{signal:ctrl.signal});
+    clearTimeout(tm);
+    const t=(await r.text()).trim().replace(/^["']|["']$/g,'');
+    if(!r.ok||t.length<15||t.length>800) throw 0;
+    $('#prompt').value=t; toast('✨ Prompt mejorado');
+  }catch(e){
+    $('#prompt').value=p+', highly detailed, beautiful composition, professional lighting, sharp focus, 8k';
+    toast('Mejorado en modo básico');
+  }
+  b.textContent='✨ Mejorar'; b.disabled=false;
+};
+
+function traducirBasico(t){
+  return t.replace(/[a-záéíóúñ]+/gi,w=>DIC[w.toLowerCase()]?w+' ('+DIC[w.toLowerCase()]+')':w);
+}
+function armarPrompt(){
+  const base=$('#prompt').value.trim();
+  const st=ESTILOS.find(s=>s.id===estilo).p;
+  const neg=$('#negativo').value.trim();
+  let p=traducirBasico(base)+(st?', '+st:'');
+  if(neg) p+=', without '+neg;
+  return p;
+}
+function urlImagen(prompt,w,h,seed,model){
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${seed}&model=${model}&nologo=true&private=true`;
+}
+
+/* ---------- Galería (localStorage) ---------- */
+const KEY='visora_galeria';
+const leer=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
+const guardar=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,200)))}catch{}};
+function agregarGaleria(item){ const g=leer(); g.unshift(item); guardar(g); }
+
+/* ---------- Generar ---------- */
+async function generar(opts={}){
+  const texto=opts.texto ?? $('#prompt').value.trim();
+  if(!texto) { $('#prompt').focus(); return toast('Escribe qué quieres crear ✍️'); }
+  const prompt=opts.prompt ?? armarPrompt();
+  const n=opts.n ?? +$('#cant').value;
+  const r=opts.ratio ?? ratio;
+  const model=$('#modelo').value;
+  const cont=$('#results');
+  if(cont.querySelector('.empty')) cont.innerHTML='';
+  const btn=$('#btnGen'); btn.disabled=true; btn.textContent='⏳ Creando...';
+  let pend=n;
+  const listo=()=>{ if(--pend<=0){ btn.disabled=false; btn.textContent='⚡ Generar'; } };
+  for(let i=0;i<n;i++){
+    const seed=Math.floor(Math.random()*1e9);
+    const url=urlImagen(prompt,r.w,r.h,seed,model);
+    const item={id:Date.now()+'_'+i,url,texto,prompt,w:r.w,h:r.h,ratio:r.id,fecha:Date.now()};
+    const card=tarjeta(item,true);
+    card.style.aspectRatio=r.w+'/'+r.h;
+    cont.prepend(card);
+    cargarEn(card,item,0,listo);
+  }
+}
+function cargarEn(card,item,intento,listo){
+  const img=card.querySelector('img'), load=card.querySelector('.load');
+  img.onload=()=>{ img.classList.add('ok'); load.remove(); agregarGaleria(item); listo&&listo(); };
+  img.onerror=()=>{
+    if(intento<2){ // reintenta con otra semilla
+      item.url=item.url.replace(/seed=\d+/,'seed='+Math.floor(Math.random()*1e9));
+      return setTimeout(()=>cargarEn(card,item,intento+1,listo),1500);
+    }
+    load.innerHTML='😕 El servidor está ocupado<button class="btn sm">Reintentar</button>';
+    load.style.animation='none';
+    load.querySelector('button').onclick=()=>{ load.innerHTML='<div class="spin"></div>Creando...'; load.style.animation=''; cargarEn(card,item,0); };
+    listo&&listo();
+  };
+  img.src=item.url;
+}
+function tarjeta(item,cargando){
+  const d=document.createElement('div'); d.className='shot';
+  d.innerHTML=`${cargando?'<div class="load"><div class="spin"></div>Creando... (10-30 s)</div>':''}
+    <img alt="" loading="lazy">
+    <div class="acts">
+      <button class="ic" data-a="down">⬇️</button>
+      <button class="ic" data-a="anim">🎬 Animar</button>
+      <button class="ic" data-a="remix">🔁</button>
+      ${cargando?'':'<button class="ic" data-a="del">🗑️</button>'}
+    </div>`;
+  const img=d.querySelector('img'); img.alt=item.texto;
+  if(!cargando){ img.src=item.url; img.classList.add('ok'); }
+  img.onclick=()=>abrirLB(item);
+  d.querySelector('.acts').onclick=e=>{
+    const a=e.target.closest('button')?.dataset.a; if(!a) return;
+    if(a==='down') descargar(item.url,'visora');
+    if(a==='anim') animar(item);
+    if(a==='remix') remix(item);
+    if(a==='del'){ guardar(leer().filter(x=>x.id!==item.id)); d.remove(); toast('Eliminada'); }
+  };
+  return d;
+}
+function remix(item){
+  irA('imagen');
+  $('#prompt').value=item.texto;
+  generar({texto:item.texto,prompt:item.prompt,n:1,ratio:RATIOS.find(r=>r.id===item.ratio)||RATIOS[0]});
+}
+$('#btnGen').onclick=()=>generar();
+$('#prompt').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)) generar(); });
+
+async function descargar(url,nombre){
+  try{
+    const b=await (await fetch(url)).blob();
+    const u=URL.createObjectURL(b); const a=document.createElement('a');
+    a.href=u; a.download=nombre+'-'+Date.now()+'.'+(b.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),3000);
+  }catch{ window.open(url,'_blank'); toast('Mantén presionada la imagen para guardarla'); }
+}
+
+/* ---------- Lightbox ---------- */
+let lbItem=null;
+function abrirLB(item){ lbItem=item; $('#lbImg').src=item.url; $('#lbTxt').textContent=item.texto; $('#lb').classList.add('on'); }
+$('#lbX').onclick=()=>$('#lb').classList.remove('on');
+$('#lb').onclick=e=>{ if(e.target.id==='lb') $('#lb').classList.remove('on'); };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('#lb').classList.remove('on'); });
+$('#lbDown').onclick=()=>descargar(lbItem.url,'visora');
+$('#lbAnim').onclick=()=>{ $('#lb').classList.remove('on'); animar(lbItem); };
+$('#lbCopy').onclick=()=>{ navigator.clipboard?.writeText(lbItem.texto); toast('Prompt copiado 📋'); };
+$('#lbRemix').onclick=()=>{ $('#lb').classList.remove('on'); remix(lbItem); };
+
+/* ---------- Galería ---------- */
+function pintarGaleria(){
+  const q=$('#buscar').value.toLowerCase().trim();
+  const g=leer().filter(i=>!q||i.texto.toLowerCase().includes(q));
+  const c=$('#gal'); c.innerHTML='';
+  if(!g.length){ c.innerHTML='<div class="empty"><div class="big">📁</div><strong>'+(q?'No hay resultados':'Tu galería está vacía')+'</strong><span>Todo lo que generes se guarda aquí automáticamente.</span></div>'; c.style.columns='auto'; return; }
+  c.style.columns='';
+  g.forEach(i=>c.appendChild(tarjeta(i,false)));
+}
+$('#buscar').oninput=pintarGaleria;
+$('#btnBorrarTodo').onclick=()=>{ if(confirm('¿Borrar toda tu galería? No se puede deshacer.')){ guardar([]); pintarGaleria(); } };
+
+/* =========================================================
+   ESTUDIO DE VIDEO: movimientos de cámara en el navegador
+   ========================================================= */
+const cv=$('#cv'), ctx=cv.getContext('2d');
+let fuente=null, fuenteId=null, preset='kenburns', vfmt='orig';
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+const PRESETS = [
+  {id:'kenburns', g:'🎞️', n:'Ken Burns',       d:'Zoom suave en diagonal'},
+  {id:'zoomin',   g:'🔍', n:'Acercar',          d:'Entra al sujeto'},
+  {id:'zoomout',  g:'🔭', n:'Alejar',           d:'Revela la escena'},
+  {id:'crash',    g:'💥', n:'Zoom choque',      d:'Rápido y dramático'},
+  {id:'panl',     g:'⬅️', n:'Paneo izquierda',  d:'Desliza lateral'},
+  {id:'panr',     g:'➡️', n:'Paneo derecha',    d:'Desliza lateral'},
+  {id:'tiltu',    g:'⬆️', n:'Subir',            d:'Inclina hacia arriba'},
+  {id:'tiltd',    g:'⬇️', n:'Bajar',            d:'Inclina hacia abajo'},
+  {id:'orbit',    g:'🌀', n:'Órbita',           d:'Gira alrededor'},
+  {id:'spiral',   g:'🌪️', n:'Espiral',          d:'Gira y entra'},
+  {id:'hand',     g:'✋', n:'Cámara en mano',   d:'Movimiento natural'},
+  {id:'whip',     g:'💨', n:'Barrido rápido',   d:'Transición veloz'},
+  {id:'crane',    g:'🏗️', n:'Grúa',             d:'Sube y se acerca'},
+  {id:'pulse',    g:'💓', n:'Latido',           d:'Ideal para música'},
+];
+
+/* Devuelve escala extra (z), desplazamiento (x,y en fracción) y giro (r) para el instante t (0..1) */
+function movimiento(id,t,k){
+  const e=ease(t); let z=1,x=0,y=0,r=0,blur=0;
+  switch(id){
+    case 'kenburns': z=1+.18*k*e; x=lerp(-.04,.04,e)*k; y=lerp(.03,-.03,e)*k; break;
+    case 'zoomin': z=1+.28*k*e; break;
+    case 'zoomout': z=1+.28*k*(1-e); break;
+    case 'crash': { const c=Math.pow(t,3.2); z=1+1.1*k*c; if(t>.85){ x=(Math.random()-.5)*.012*k; y=(Math.random()-.5)*.012*k; } blur=t>.7?(t-.7)*10*k:0; break; }
+    case 'panl': x=lerp(.09,-.09,e)*k; z=1.04; break;
+    case 'panr': x=lerp(-.09,.09,e)*k; z=1.04; break;
+    case 'tiltu': y=lerp(-.09,.09,e)*k; z=1.04; break;
+    case 'tiltd': y=lerp(.09,-.09,e)*k; z=1.04; break;
+    case 'orbit': x=Math.sin((e-.5)*Math.PI)*.07*k; r=(e-.5)*.07*k; z=1.08+.05*k*e; break;
+    case 'spiral': r=e*.3*k; z=1+.35*k*e; break;
+    case 'hand': { const s=t*Math.PI*2; x=(Math.sin(s*2)+Math.sin(s*5)*.4)*.008*k; y=(Math.cos(s*3)+Math.sin(s*7)*.3)*.008*k; r=Math.sin(s*2.5)*.006*k; z=1.03; break; }
+    case 'whip': { const w=1/(1+Math.exp(-(t-.5)*22)); x=lerp(-.12,.12,w)*k; const v=w*(1-w)*4; blur=v*12*k; z=1.03; break; }
+    case 'crane': y=lerp(.08,-.06,e)*k; z=1+.16*k*e; break;
+    case 'pulse': { const p=Math.pow(Math.abs(Math.sin(t*Math.PI*4)),6); z=1.04+.06*k*p; break; }
+  }
+  return {z,x,y,r,blur};
+}
+
+/* Tamaño del lienzo según formato */
+function medidas(){
+  const iw=fuente.naturalWidth, ih=fuente.naturalHeight, L=1080;
+  const f={ '9:16':[9,16], '16:9':[16,9], '1:1':[1,1], '4:5':[4,5] }[vfmt];
+  let aw=f?f[0]:iw, ah=f?f[1]:ih;
+  if(aw>=ah) return [L, Math.round(L*ah/aw/2)*2];
+  return [Math.round(L*aw/ah/2)*2, L];
+}
+
+/* Textura de grano reutilizable */
+const grano=document.createElement('canvas'); grano.width=grano.height=160;
+(()=>{ const g=grano.getContext('2d'), d=g.createImageData(160,160);
+  for(let i=0;i<d.data.length;i+=4){ const v=Math.random()*255; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; }
+  g.putImageData(d,0,0); })();
+
+function dibujar(t){
+  const W=cv.width, H=cv.height, k=[.4,.7,1,1.35,1.75][$('#int').value-1];
+  const m=movimiento(preset,t,k);
+  const iw=fuente.naturalWidth, ih=fuente.naturalHeight;
+  const base=Math.max(W/iw,H/ih);
+  // escala mínima para que nunca se vean bordes negros (con giro y desplazamiento)
+  const asp=Math.max(W/H,H/W);
+  const need=Math.abs(Math.cos(m.r))+Math.abs(Math.sin(m.r))*asp + 2*Math.max(Math.abs(m.x),Math.abs(m.y));
+  const z=Math.max(m.z,need);
+  ctx.save();
+  ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
+  if(m.blur>.3) ctx.filter=`blur(${Math.min(m.blur,14).toFixed(1)}px)`;
+  ctx.translate(W/2+m.x*W, H/2+m.y*H); ctx.rotate(m.r); ctx.scale(base*z,base*z);
+  ctx.drawImage(fuente,-iw/2,-ih/2);
+  ctx.restore(); ctx.filter='none';
+
+  if($('#fxLeak').checked){
+    const lx=W*(-.2+1.4*t), gr=ctx.createRadialGradient(lx,H*.2,0,lx,H*.2,W*.7);
+    gr.addColorStop(0,'rgba(255,170,90,.35)'); gr.addColorStop(1,'rgba(255,120,60,0)');
+    ctx.globalCompositeOperation='screen'; ctx.fillStyle=gr; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='source-over';
+  }
+  if($('#fxGrain').checked){
+    ctx.globalAlpha=.07; ctx.fillStyle=ctx.createPattern(grano,'repeat');
+    ctx.save(); ctx.translate(Math.random()*160,Math.random()*160); ctx.fillRect(-160,-160,W+320,H+320); ctx.restore(); ctx.globalAlpha=1;
+  }
+  if($('#fxVig').checked){
+    const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);
+    v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.55)');
+    ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
+  }
+  if($('#fxBars').checked){ const b=H*.1; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,b); ctx.fillRect(0,H-b,W,b); }
+  const cap=$('#caption').value.trim();
+  if(cap){
+    const fs=Math.round(Math.min(W,H)*.07);
+    ctx.font=`800 ${fs}px Sora, Inter, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='bottom';
+    ctx.globalAlpha=Math.min(1,t*5);
+    ctx.lineWidth=fs*.16; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.lineJoin='round';
+    const yy=H*($('#fxBars').checked?.86:.9);
+    ctx.strokeText(cap,W/2,yy,W*.9); ctx.fillStyle='#fff'; ctx.fillText(cap,W/2,yy,W*.9);
+    ctx.globalAlpha=1;
+  }
+}
+
+/* Bucle de vista previa */
+let t0=performance.now(), grabando=null;
+function loop(now){
+  if(fuente && $('#v-video').classList.contains('on') || grabando){
+    const dur=$('#dur').value*1000;
+    if(grabando){
+      const t=Math.min(1,(now-grabando.inicio)/dur);
+      dibujar(t); $('#bar i').style.width=(t*100)+'%';
+      if(t>=1 && !grabando.parando){ grabando.parando=true; setTimeout(()=>grabando.rec.stop(),120); }
+    } else if(fuente){ dibujar(((now-t0)%dur)/dur); }
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function preparar(){
+  if(!fuente) return;
+  const [W,H]=medidas(); cv.width=W; cv.height=H;
+  cv.hidden=false; $('#stageEmpty').hidden=true; $('#btnRec').disabled=false; t0=performance.now();
+}
+
+/* Controles del estudio */
+function pintarPresets(){
+  const c=$('#presets'); c.innerHTML='';
+  PRESETS.forEach(p=>{
+    const b=document.createElement('button'); b.className='preset'+(p.id===preset?' on':'');
+    b.innerHTML=`<span class="g">${p.g}</span><span>${p.n}<small>${p.d}</small></span>`;
+    b.onclick=()=>{ preset=p.id; t0=performance.now(); pintarPresets(); };
+    c.appendChild(b);
+  });
+}
+pintarPresets();
+chips($('#vfmt'),[{id:'orig',n:'Original'},{id:'9:16',n:'9:16 TikTok'},{id:'1:1',n:'1:1'},{id:'4:5',n:'4:5'},{id:'16:9',n:'16:9 YouTube'}],i=>i.id===vfmt,i=>{vfmt=i.id;preparar();});
+$('#dur').oninput=e=>{ $('#durTxt').textContent=e.target.value+' s'; t0=performance.now(); };
+$('#int').oninput=e=>$('#intTxt').textContent=['Muy suave','Suave','Normal','Fuerte','Extremo'][e.target.value-1];
+
+/* Cargar imagen como blob (permite exportar el video sin bloqueos del navegador) */
+async function usarFuente(src,id){
+  fuenteId=id;
+  pintarFuentes();
+  const img=new Image(); img.crossOrigin='anonymous';
+  try{
+    if(!src.startsWith('data:') && !src.startsWith('blob:')){
+      const b=await (await fetch(src)).blob(); src=URL.createObjectURL(b);
+    }
+  }catch(e){ /* si falla, se intenta directo */ }
+  img.onload=()=>{ fuente=img; preparar(); };
+  img.onerror=()=>toast('No pude abrir esa imagen. Descárgala y súbela con el botón 📤',4000);
+  img.src=src;
+}
+function animar(item){ irA('video'); usarFuente(item.url,item.id); }
+function pintarFuentes(){
+  const g=leer().slice(0,30), c=$('#srcList'); c.innerHTML='';
+  g.forEach(i=>{ const im=document.createElement('img'); im.src=i.url; im.alt=i.texto; if(i.id===fuenteId) im.className='on'; im.onclick=()=>usarFuente(i.url,i.id); c.appendChild(im); });
+  $('#srcHint').hidden=g.length>0;
+}
+function leerArchivo(f){
+  if(!f||!f.type.startsWith('image/')) return toast('Ese archivo no es una imagen');
+  const r=new FileReader(); r.onload=()=>usarFuente(r.result,'subida'); r.readAsDataURL(f);
+}
+$('#file').onchange=e=>leerArchivo(e.target.files[0]);
+const drop=$('#drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>leerArchivo(e.dataTransfer.files[0]));
+
+/* Exportar video */
+$('#btnRec').onclick=()=>{
+  if(!fuente||grabando) return;
+  if(!window.MediaRecorder||!cv.captureStream) return toast('Tu navegador no permite grabar video. Prueba con Chrome.',4000);
+  let stream;
+  try{ stream=cv.captureStream(30); }catch(e){ return toast('No se pudo grabar. Sube la imagen desde tu equipo con 📤',4000); }
+  const tipos=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+  const mime=tipos.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  let rec;
+  try{ rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6}); }
+  catch(e){ return toast('No se pudo grabar. Sube la imagen desde tu equipo con 📤',4000); }
+  const partes=[];
+  rec.ondataavailable=e=>e.data.size&&partes.push(e.data);
+  rec.onstop=()=>{
+    const ext=mime.includes('mp4')?'mp4':'webm';
+    const blob=new Blob(partes,{type:mime||'video/webm'}), u=URL.createObjectURL(blob);
+    const box=document.createElement('div');
+    box.innerHTML=`<video src="${u}" controls loop playsinline muted autoplay></video><a href="${u}" download="visora-${preset}-${Date.now()}.${ext}">⬇️ Descargar .${ext}</a>`;
+    $('#vids').prepend(box);
+    grabando=null; t0=performance.now();
+    $('#btnRec').disabled=false; $('#btnRec').textContent='🎬 Crear video'; $('#bar').style.display='none';
+    toast('🎉 ¡Video listo! Descárgalo abajo');
+  };
+  $('#btnRec').disabled=true; $('#btnRec').textContent='⏺️ Grabando...';
+  $('#bar').style.display='block';
+  rec.start(250);
+  grabando={rec,inicio:performance.now()};
+};
+</script>
+</body>
+</html>
