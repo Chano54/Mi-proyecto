@@ -1,0 +1,17 @@
+# Forja
+
+App gratis de ejercicio con rangos por músculo: Bronce, Plata, Oro, Esmeralda, Rubí, Diamante y Leyenda, cada uno con niveles III, II y I.
+
+- `index.html`: toda la app (diseño, ejercicios, rutinas y cálculo de rangos).
+- `sw.js` y `manifest.webmanifest`: permiten instalarla en el celular y usarla sin internet.
+- No usa servidor ni cuentas. Los datos se guardan en el celular de cada persona.
+
+## Cómo se calcula el rango
+
+1. Con cada serie se estima el peso máximo para una repetición (fórmula de Epley, contando hasta 12 repeticiones) y se divide entre el peso corporal. En ejercicios sin peso cuentan las repeticiones o los segundos.
+2. Ese número se compara con la tabla del ejercicio (`EX` en `index.html`). Los límites son una referencia propia y se pueden ajustar.
+3. Cada músculo toma su mejor ejercicio. El rango general es el promedio de los 12 músculos; los que no tienen marca cuentan como cero.
+
+## Probarla en una computadora
+
+`python3 -m http.server` dentro de esta carpeta y abrir `http://localhost:8000`.
