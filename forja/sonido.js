@@ -29,4 +29,4 @@ const Son=(()=>{
     estado:()=>({ctx:ctx&&ctx.state,suena:!!fuente,quiere,mudo,seg:buf&&buf.duration})
   }})();
 /* Voz del celular */
-const di=t=>{if(Son.callado())return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ \(.*\)/,''));u.lang='es-PE';const v=s.getVoices().find(x=>/^es/i.test(x.lang)&&/PE|MX|US|419/.test(x.lang))||s.getVoices().find(x=>/^es/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang}s.speak(u)}catch(e){}};
+const di=t=>{if(Son.callado())return;t=T(t);const en=Idioma.en();try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ \(.*\)/,''));u.lang=Idioma.loc();const L=s.getVoices(),v=en?L.find(x=>/^en.US/i.test(x.lang))||L.find(x=>/^en/i.test(x.lang)):L.find(x=>/^es/i.test(x.lang)&&/PE|MX|US|419/.test(x.lang))||L.find(x=>/^es/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang}s.speak(u)}catch(e){}};

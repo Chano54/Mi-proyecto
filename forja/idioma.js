@@ -1,0 +1,752 @@
+/* Idiomas. La app se escribe en español; si la persona elige inglés, cada texto se traduce justo antes de verse.
+   Para agregar un texto nuevo: escribirlo en español en la app y poner aquí su traducción (DIC, o PAT si lleva números o nombres).
+   '^' al inicio: siempre con mayúscula (días de la semana, por ejemplo). Idioma.falta junta los textos sin traducir. */
+const PAISES='AF AL DE AD AO AG SA DZ AR AM AU AT AZ BS BD BB BH BE BZ BJ BY BO BA BW BR BN BG BF BI BT CV KH CM CA QA TD CL CN CY CO KM CG CD KP KR CI CR HR CU DK DM EC EG SV AE ER SK SI ES US EE SZ ET PH FI FJ FR GA GM GE GH GD GR GT GN GQ GW GY HT HN HK HU IN ID IQ IR IE IS IL IT JM JP JO KZ KE KG KI KW LA LS LV LB LR LY LI LT LU MK MG MY MW MV ML MT MA MH MU MR MX FM MD MC MN ME MZ MM NA NR NP NI NE NG NO NZ OM NL PK PW PA PG PY PE PL PT PR GB CF CZ DO RW RO RU WS KN SM VC LC ST SN RS SC SL SG SY SO LK ZA SD SS SE CH SR TH TW TZ TJ PS TL TG TO TT TN TM TR TV UA UG UY UZ VU VA VE VN YE DJ ZM ZW'.split(' ');
+const HISPANOS='AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE'.split(' ');
+const HUSOS={Lima:'PE',Bogota:'CO',Santiago:'CL',Guayaquil:'EC',La_Paz:'BO',Caracas:'VE',Asuncion:'PY',Montevideo:'UY',Mexico_City:'MX',Monterrey:'MX',Tijuana:'MX',Cancun:'MX',Panama:'PA',Costa_Rica:'CR',Guatemala:'GT',El_Salvador:'SV',Tegucigalpa:'HN',Managua:'NI',Havana:'CU',Santo_Domingo:'DO',Puerto_Rico:'PR',Madrid:'ES',Sao_Paulo:'BR',New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Phoenix:'US',Toronto:'CA',Vancouver:'CA',London:'GB',Dublin:'IE',Paris:'FR',Berlin:'DE',Rome:'IT',Lisbon:'PT',Sydney:'AU',Melbourne:'AU',Auckland:'NZ',Tokyo:'JP'};
+const paisAqui=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/Argentina/.test(z)||/Buenos_Aires/.test(z))return'AR';const c=HUSOS[z.split('/').pop()];if(c)return c}catch(e){}const r=(navigator.language||'').split('-').pop().toUpperCase();return PAISES.includes(r)?r:'PE'};
+const EX_EN={banca:'Barbell bench press',inclinado:'Incline barbell press',bancadb:'Dumbbell bench press',militar:'Overhead press',laterales:'Lateral raises',remo:'Barbell row',jalon:'Lat pulldown',muerto:'Deadlift',encog:'Dumbbell shrugs',curl:'Barbell curl',curldb:'Dumbbell curl',polea:'Cable triceps pushdown',muneca:'Barbell wrist curl',crunchp:'Cable crunch',sentadilla:'Barbell squat',prensa:'Leg press',extpierna:'Leg extension',curlpierna:'Machine leg curl',rumano:'Romanian deadlift',hipthrust:'Barbell hip thrust',talonesp:'Weighted calf raise',flexiones:'Push-ups',dominadas:'Pull-ups',remoinv:'Inverted row under a sturdy table',pike:'Pike push-ups',fondosb:'Chair dips',fondos:'Parallel bar dips',curlmoch:'Loaded backpack curl',colgado:'Dead hang',plancha:'Plank',crunch:'Crunches',sentlibre:'Bodyweight squats',zancadas:'Lunges (per leg)',puente:'Glute bridge',curldesl:'Sliding leg curl',talones:'Calf raises',elevpier:'Leg raises',bicicleta:'Bicycle crunches (per side)',escalador:'Mountain climbers (per leg)',barquito:'Boat hold',superman:'Superman',rodillas:'High knees (per leg)',jacks:'Jumping jacks',sentsalto:'Jump squats'};
+/* Mismo orden que GUIA: [qué necesitas, pasos, errores] */
+const GUIA_EN={
+banca:['Barbell and flat bench',['Lie down with your eyes under the bar and your feet firm on the floor.','Pull your shoulders back and grip the bar slightly wider than your shoulders.','Lower the bar with control to mid-chest.','Push until your arms are straight.'],['Bouncing the bar off your chest.','Flaring your elbows straight out from your shoulders: around 45 degrees or a bit more is better.','Lifting heavy without someone to spot you.']],
+inclinado:['Barbell and incline bench',['Set the bench to about 30 degrees.','Grip the bar slightly wider than your shoulders.','Lower it to your upper chest.','Push up without lifting your back.'],['Setting the bench too steep: that works the shoulder more than the chest.','Lifting your hips to help.']],
+bancadb:['Two dumbbells and a bench',['Sit with the dumbbells on your thighs and lie back with them.','Start with your arms straight above your chest.','Lower slowly until they are beside your chest.','Push and bring them together at the top without banging them.'],['Lowering so fast that you lose control.','Bending your wrists back.']],
+militar:['Barbell',['Stand with your feet hip-width apart and the bar at shoulder height.','Squeeze your abs and glutes.','Push the bar up, passing close to your face.','Finish with straight arms and lower with control.'],['Arching your lower back to lift more weight.','Pushing the bar forward.']],
+laterales:['Two dumbbells',['Stand with the dumbbells at your sides and your elbows slightly bent.','Raise your arms out to the sides up to shoulder height.','Hold for one second at the top.','Lower slowly, in about two seconds.'],['Swinging your body to lift.','Using too much weight and shrugging your shoulders to your ears.']],
+remo:['Barbell',['Bend your knees slightly and lean forward with a straight back.','Let the bar hang with your arms straight.','Pull toward your belly button, driving your elbows back.','Lower with control without standing up.'],['Rounding your back.','Raising your torso on each rep to use momentum.']],
+jalon:['High cable',['Sit down and adjust the pad over your thighs.','Grip the bar wider than your shoulders and lift your chest.','Pull to your upper chest, elbows down.','Go up slowly until your arms are straight.'],['Pulling the bar behind your neck.','Leaning far back to use momentum.']],
+muerto:['Barbell',['Place the bar over the middle of your feet.','Lower your hips, grab the bar and keep your back straight.','Push the floor with your feet and rise with the bar close to your legs.','Finish standing, then lower by pushing your hips back first.'],['Rounding your back: lower the weight if it happens.','Letting the bar drift away from your body.','Pulling with bent arms.']],
+encog:['Two dumbbells',['Stand tall with a dumbbell in each hand.','Raise your shoulders toward your ears without bending your elbows.','Hold for one second at the top.','Lower slowly.'],['Rolling your shoulders in circles.','Pushing your head forward.']],
+curl:['Barbell',['Stand holding the bar with your palms facing forward.','Keep your elbows against your body.','Raise the bar by bending only your elbows.','Lower slowly until your arms are straight.'],['Swinging your back.','Moving your elbows forward as you lift.']],
+curldb:['Two dumbbells',['Stand with a dumbbell in each hand and your elbows close.','Lift while turning your palms up.','Squeeze your biceps for one second.','Lower slowly.'],['Using your body for momentum.','Dropping the weight.']],
+polea:['High cable',['Stand facing the cable with your elbows against your body.','Push the bar down until your arms are straight.','Squeeze your triceps for one second.','Go up with control to chest height.'],['Letting your elbows drift away.','Pushing with your whole body.']],
+muneca:['Barbell and bench',['Sit and rest your forearms on your thighs, palms up.','Let the bar go down by bending only your wrists.','Raise your wrists as high as you can.','Lower slowly.'],['Lifting your forearms.','Using so much weight that your wrists hurt.']],
+crunchp:['High cable and rope',['Kneel facing the cable with the rope at the sides of your head.','Keep your hips still.','Curl your abs, bringing your elbows to your thighs.','Go up slowly.'],['Pulling with your arms.','Moving your hips back instead of curling your abs.']],
+sentadilla:['Barbell and rack',['Rest the bar on your upper back, not on your neck.','Place your feet shoulder-width apart, toes slightly out.','Go down as if you were sitting, as far as you can keep your back straight.','Rise by pushing with your whole foot.'],['Letting your knees cave in.','Lifting your heels.','Lifting heavy without the safety bars.']],
+prensa:['Leg press machine',['Rest your whole back and place your feet shoulder-width apart.','Release the safeties and lower until your knees are well bent.','Push with your whole foot.','Finish without snapping your knees straight.'],['Lifting your hips off the seat on the way down.','Locking your knees at the top.']],
+extpierna:['Leg extension machine',['Adjust the pad just above your ankles.','Hold the sides of the seat.','Straighten your legs all the way up.','Lower slowly, without dropping the weight.'],['Kicking with momentum.','Lifting your hips off the seat.']],
+curlpierna:['Leg curl machine',['Lie face down with the pad behind your ankles.','Press your hips into the bench.','Bend your knees, bringing your heels to your glutes.','Lower slowly.'],['Lifting your hips.','Dropping the weight.']],
+rumano:['Barbell',['Stand holding the bar with your knees slightly bent.','Push your hips back with a straight back.','Lower the bar close to your legs until you feel a stretch behind them.','Come back by driving your hips forward.'],['Rounding your back by going too low.','Bending your knees as in a squat.']],
+hipthrust:['Barbell and bench',['Rest your upper back on the bench and the bar on your hips, with a pad.','Plant your feet, close to your body.','Raise your hips until you are straight from shoulders to knees.','Squeeze your glutes for one second and lower.'],['Arching your lower back at the top.','Pushing with your toes.']],
+talonesp:['Barbell or machine',['Stand with the weight resting on your upper back.','Raise your heels as high as you can.','Hold for one second at the top.','Lower slowly until you touch the floor.'],['Bouncing at the bottom.','Bending your knees to help.']],
+flexiones:['Nothing',['Place your hands slightly wider than your shoulders.','Form a straight line from head to heels.','Lower until your chest is close to the floor.','Push until your arms are straight.'],['Letting your hips drop.','Going only halfway down. If it is hard, rest your hands on a sturdy table.']],
+dominadas:['Fixed bar',['Hang with your hands wider than your shoulders.','Squeeze your abs and pull your shoulders down.','Pull until your chin passes the bar.','Lower slowly until your arms are straight.'],['Swinging to get up.','Not going all the way down.']],
+remoinv:['Sturdy table or low bar',['First check that the table holds your weight and does not tip over.','Lie underneath, grab the edge and straighten your body.','Pull your chest toward the edge.','Lower with control.'],['Letting your hips drop.','Using a light or glass table.']],
+pike:['Nothing',['Put your hands and feet down and raise your hips, like an upside-down V.','Lower your head to the floor by bending your elbows.','Keep your hips high.','Push until your arms are straight.'],['Dropping your hips and turning it into a regular push-up.','Hitting your head by going down too fast.']],
+fondosb:['Sturdy chair',['Set the chair against the wall.','Place your hands on the edge and move your hips forward.','Lower by bending your elbows to about 90 degrees.','Push until your arms are straight.'],['Going too low: it puts a lot of stress on your shoulders.','Moving your hips away from the chair.']],
+fondos:['Parallel bars',['Get up and hold yourself with straight arms.','Lean your torso slightly forward.','Lower until your elbows are at about 90 degrees.','Push all the way up.'],['Dropping down suddenly.','Continuing if your shoulder hurts.']],
+curlmoch:['Backpack with books or bottles',['Fill the backpack and weigh it so you know how much you are lifting.','Hold the handle with both hands and keep your elbows against your body.','Raise it to your chest by bending your elbows.','Lower slowly.'],['Swinging your back.','Leaving loose things inside.']],
+colgado:['Fixed bar',['Grab the bar at shoulder width.','Keep your body straight and your shoulders active.','Breathe normally and hold.','Step down with your feet, without jumping.'],['Hanging from something that is not well fixed.','Holding your breath.']],
+plancha:['Nothing',['Rest on your forearms, elbows under your shoulders.','Straighten your legs and rest on your toes.','Squeeze your abs and glutes in a straight line.','Breathe and hold.'],['Letting your lower back sag.','Raising your hips too much.']],
+crunch:['Nothing',['Lie down with your knees bent and your hands next to your head.','Lift your shoulders off the floor by squeezing your abs.','Breathe out on the way up.','Lower slowly.'],['Pulling your neck with your hands.','Using momentum to get up.']],
+sentlibre:['Nothing',['Place your feet shoulder-width apart.','Go down as if you were sitting and bring your arms forward.','Go as low as you can keep your back straight.','Rise by pushing with your whole foot.'],['Letting your knees come together.','Lifting your heels.']],
+zancadas:['Nothing',['Take a long step forward.','Lower until your back knee almost touches the floor.','Keep your torso upright.','Rise by pushing with your front leg. Do them all, then switch sides.'],['Taking a very short step.','Letting your knee cave inward.']],
+puente:['Nothing',['Lie face up with your knees bent.','Push with your heels and raise your hips.','Squeeze your glutes for one second at the top.','Lower slowly.'],['Arching your lower back.','Pushing with your toes.']],
+curldesl:['Socks or a towel on a smooth floor',['Lie face up with your heels on the towel and raise your hips.','Slide your feet until your legs are almost straight.','Pull your heels back toward you.','Keep your hips up the whole time.'],['Letting your hips drop.','Doing it too fast.']],
+talones:['Nothing, or a step',['Stand tall, near a wall for balance.','Raise your heels as high as you can.','Hold for one second.','Lower slowly.'],['Bouncing.','Leaning forward.']],
+elevpier:['Nothing',['Lie face up with your hands at your sides.','Keep your legs together and raise them straight until they point at the ceiling.','Lower slowly without touching the floor.','Press your lower back to the floor the whole time.'],['Arching your lower back.','Letting your legs drop.']],
+bicicleta:['Nothing',['Lie face up with your hands next to your head.','Lift your shoulders off the floor.','Bring one knee toward you while you straighten the other leg.','Keep switching legs, as if pedaling.'],['Pulling your neck.','Going so fast that you lose control.']],
+escalador:['Nothing',['Get into push-up position, with straight arms.','Bring one knee to your chest.','Switch legs quickly, as if you were running.','Keep your hips low and your abs tight.'],['Raising your hips.','Placing your hands too far forward.']],
+barquito:['Nothing',['Sit and lean back a little with a straight back.','Raise your legs until you form a V.','Reach your arms forward.','Breathe and hold. If it is hard, bend your knees.'],['Hunching your back.','Holding your breath.']],
+superman:['Nothing',['Lie face down with your arms stretched forward.','Raise your arms, chest and legs at the same time.','Hold for one second at the top.','Lower slowly.'],['Using momentum to get up.','Looking up and straining your neck.']],
+rodillas:['Nothing',['Stand tall with your feet hip-width apart.','Raise one knee to waist height.','Switch legs quickly, as if running in place.','Land softly, on the ball of your foot.'],['Leaning back.','Landing hard on your heel.']],
+jacks:['Nothing',['Stand with your feet together and your arms down.','Jump, opening your legs and raising your arms.','Jump again to come back.','Land softly, with your knees slightly bent.'],['Landing with stiff knees.','Raising your arms only halfway.']],
+sentsalto:['Nothing',['Go down as in a squat.','Jump as high as you can.','Land softly and go down again right away.','If your knees hurt, do the squat without the jump.'],['Landing with your knees caving in.','Landing with straight legs.']]};
+const FRASES_EN=['The tiredness leaves today. The pride stays.',"You don't have to do it perfectly. Just finish one more set.","Tomorrow's you will be glad you didn't stop.",'You already did the hardest part: starting.','Ranks are not given, they are forged.','Breathe for ten seconds and try one more set.','Half a workout is worth more than one that never started.','Nobody regrets having finished.','Every rep counts, even the slow ones.','The one who ranks up is the one who comes back tomorrow.'];
+/* Mismo orden que PREG[..].o: [texto, detalle] */
+const PREG_EN={src:['TikTok','Instagram','YouTube','A friend or relative','Searching online','Other'],metas:['Lose weight','Build muscle','Get stronger','Look better','Be healthier','Have more energy','Relieve stress','Sleep better','Gain confidence','Perform in my sport','Improve my posture','Build the habit'],
+exp:['I have never trained','Less than 3 months','I stopped and I am coming back','I train sometimes, with no plan','3 months to 1 year','1 to 3 years','More than 3 years'],
+place:[['At home, no equipment','With your body, a chair and a backpack'],['At home, with dumbbells','Dumbbells and your own body'],['At the gym','With barbells, dumbbells and machines'],['At a small gym','In a building, a hotel or a university'],['At a park with bars','Pull-ups, dips and more'],['Outdoors, no equipment','A court, the beach or any park']],
+freno:['I have little time',"I don't know which exercises to do",'I get bored and quit','I feel shy about starting','I am tired when I get home',"I don't see results",'I have no one to go with','The gym is expensive'],sex:['Man','Woman']};
+const FRENO_EN={tiempo:'Since you have little time, your routines have only 4 exercises.',nose:"You don't need to know anything: each exercise comes with its animation and steps.",aburre:'So you stick with it, every record brings you closer to the next rank.',pena:'We all start at Bronze. Go at your own pace, nobody is watching you here.',cansado:'On days when you are tired, do just half. That counts too.',nada:'Here you see your progress in every set: your body lights up with your strength.',solo:'Forja keeps you company: it shows you each exercise and counts your reps with the camera.',plata:'Forja is free, and you can rank up without paying for a gym.'};
+const TIPO_EN={ecto:['Ectomorph','Slim, narrow shoulders. Finds it hard to gain weight.','Eat enough and rest well: that is how your muscle grows.'],meso:['Mesomorph','Athletic, broad shoulders. Builds muscle easily.','Add weight little by little and you will notice changes quickly.'],endo:['Endomorph','Broad, with a thicker waist. Usually quite strong.','Add walks to your weight training and use your strength.']};
+const ESTADO_EN={del3:['Severe thinness','Your weight is far below a healthy level. See a doctor before training hard: first you need to regain weight.'],del2:['Moderate thinness','Lift light weights, do almost no cardio and eat more. A doctor or nutritionist can help you gain weight safely.'],del1:['Mild thinness','Prioritize weights, do little cardio and eat a bit more at each meal.'],normal:['Normal weight','You are at a good starting point: stay consistent and progress little by little.'],sobre:['Overweight','Combine your weights with 30-minute walks on your days off.'],ob1:['Obesity class 1','Start without jumps: weights and walks are easier on your knees.'],ob2:['Obesity class 2',"Start gently and without jumps. Get a doctor's approval before pushing to your limit."],ob3:['Obesity class 3','Start with walks and gentle exercises. Talk to a doctor before pushing to your limit.']};
+const Idioma=(()=>{
+  let en=false,obs=null;const D=new Map(),falta=new Set();
+  const mete=(a,b)=>{if(a&&b)D.set(a.toLowerCase(),b)};
+  /* español | inglés, uno por línea */
+  `lunes|^Monday
+martes|^Tuesday
+miércoles|^Wednesday
+jueves|^Thursday
+viernes|^Friday
+sábado|^Saturday
+domingo|^Sunday
+Bronce|^Bronze
+Plata|^Silver
+Oro|^Gold
+Esmeralda|^Emerald
+Rubí|^Ruby
+Diamante|^Diamond
+Leyenda|^Legend
+Sin rango|Unranked
+Pecho|Chest
+Espalda|Back
+Hombros|Shoulders
+Trapecio|Traps
+Bíceps|Biceps
+Tríceps|Triceps
+Antebrazos|Forearms
+Abdomen|Abs
+Glúteos|Glutes
+Cuádriceps|Quads
+Femorales|Hamstrings
+Pantorrillas|Calves
+Piernas|Legs
+Brazos|Arms
+Principiante|Beginner
+Intermedio|Intermediate
+Avanzado|Advanced
+Fácil|Easy
+Medio|Medium
+Difícil|Hard
+Rangos|Ranks
+Rango|Rank
+Entrenar|Train
+Rutinas|Routines
+Ejercicios|Exercises
+Ejercicio|Exercise
+Amigos|Friends
+Progreso|Progress
+Perfil|Profile
+Secciones|Sections
+Retroceder|Back
+Saltar|Skip
+Salir|Exit
+Siguiente|Next
+Anterior|Previous
+Empezar|Start
+Continuar|Continue
+Terminar|Finish
+Pausar|Pause
+Animar|Play
+Seguir|Resume
+Parar|Stop
+Contar|Count
+Listo|Done
+Quitar|Remove
+Borrar|Delete
+Añadir|Add
+Actualizar|Update
+Compartir|Share
+Guardar|Save
+Guardado|Saved
+Calcular|Calculate
+Sumar|Add
+Recuperar|Restore
+Entendido|Got it
+Menos|Less
+Más|More
+Hecha|Done
+segundos|seconds
+reps|reps
+kg por mano|kg per hand
+lb por mano|lb per hand
+Libre|Free workout
+Descansa|Rest
+meta|goal
+Tú|You
+hoy|today
+ayer|yesterday
+Mañana|Tomorrow
+Empuje|Push
+Jalón|Pull
+Arriba|Upper body
+Abajo|Lower body
+Barras|Bars
+Todo el cuerpo|Full body
+Pecho, hombros y tríceps|Chest, shoulders and triceps
+Espalda, bíceps y trapecio|Back, biceps and traps
+Un repaso completo, con poco descanso|A full workout, with short rests
+Casa|Home
+Mancuernas|Dumbbells
+Gimnasio|Gym
+Gimnasio pequeño|Small gym
+Parque con barras|Park with bars
+Aire libre|Outdoors
+Estar bien|Feel good
+Bajar de peso|Lose weight
+Ganar músculo|Build muscle
+Ganar fuerza|Get stronger
+Muévete casi todos los días: pesas de 2 a 3 veces y caminatas los demás. Termina cada serie con fuerzas para 2 o 3 repeticiones más.|Move almost every day: weights 2 to 3 times and walks on the others. Finish each set with 2 or 3 reps left in you.
+Entrena 3 días por semana y camina de 30 a 45 minutos los demás. Las pesas cuidan tu músculo mientras bajas; lo que comes decide cuánto bajas.|Train 3 days a week and walk 30 to 45 minutes on the others. Weights protect your muscle while you lose weight; what you eat decides how much you lose.
+Entrena de 3 a 4 días. Haz de 6 a 12 repeticiones por serie y sube el peso cuando las completes todas.|Train 3 to 4 days. Do 6 to 12 reps per set and add weight when you complete them all.
+Haz de 3 a 6 repeticiones pesadas en los ejercicios grandes y descansa de 2 a 3 minutos entre series.|Do 3 to 6 heavy reps on the big exercises and rest 2 to 3 minutes between sets.
+Pecho y brazos|Chest and arms
+Piernas y glúteos|Legs and glutes
+Espalda y postura|Back and posture
+Quemar grasa|Burn fat
+Zona media firme|A firm core
+Empuje con tu propio peso|Push with your own weight
+Fuerza de la cintura para abajo|Strength from the waist down
+Para los que pasan horas sentados|For people who sit for hours
+Sube tu pulso y suda|Raise your heart rate and sweat
+Un poco de todo|A bit of everything
+Cuerpo de frente|Front of the body
+Cuerpo de espaldas|Back of the body
+De frente|Front
+De espaldas|Back
+¿De dónde eres?|Where are you from?
+Así te pongo tu idioma y tus medidas.|This sets your language and units.
+País|Country
+Idioma|Language
+Idioma y medidas|Language and units
+Puedes cambiarlo cuando quieras en Perfil.|You can change it anytime in Profile.
+Peso en|Weight in
+Talla en|Height in
+Kilos|Kilos
+Libras|Pounds
+Centímetros|Centimeters
+Pies y pulgadas|Feet and inches
+¿Cómo nos conociste?|How did you hear about us?
+¿Qué quieres lograr?|What do you want to achieve?
+Marca todas las que quieras.|Choose as many as you like.
+¿Cuánto llevas entrenando?|How long have you been training?
+Así decido cuántas series ponerte.|This tells me how many sets to give you.
+2 series por ejercicio|2 sets per exercise
+3 series por ejercicio|3 sets per exercise
+4 series por ejercicio|4 sets per exercise
+¿Dónde vas a entrenar?|Where will you train?
+Puedes cambiarlo cuando quieras.|You can change it anytime.
+Tu semana|Your week
+Que no se te pase|Don't miss it
+¿Qué es lo que más te frena?|What holds you back the most?
+¿Cómo te llamas?|What's your name?
+Así te voy a saludar.|That's how I'll greet you.
+¿Con qué tabla de fuerza te medimos?|Which strength table should we use?
+Los límites de cada rango son distintos.|The limits of each rank are different.
+Tu peso y tu talla|Your weight and height
+Tu rango compara tu fuerza con tu peso.|Your rank compares your strength with your weight.
+¿Cómo está tu peso?|How is your weight?
+Los pesos son para tu talla. Te marqué el que te sale; cámbialo si no te representa.|The weights are for your height. I marked the one that matches; change it if it doesn't represent you.
+¿Cuál se parece más a tu cuerpo?|Which one looks most like your body?
+¿A qué peso quieres llegar?|What weight do you want to reach?
+Tu cuerpo tiene rango|Your body has a rank
+Cada músculo sube por separado. Cuanto más fuerte, mejor su color.|Each muscle ranks up on its own. The stronger it is, the better its color.
+Aprende cada ejercicio|Learn every exercise
+Ejercicio en movimiento|Exercise in motion
+De Bronce a Leyenda|From Bronze to Legend
+La cámara cuenta tus repeticiones y te da tu rango. Gratis.|The camera counts your reps and gives you your rank. Free.
+Ya tengo una copia de mis datos|I already have a backup
+Avance|Progress
+Toca el número para escribirlo exacto|Tap the number to type it exactly
+La app te avisa cuando toca la siguiente serie|The app tells you when the next set starts
+Usar este plan|Use this plan
+Hacer mi prueba de rango|Take my rank test
+La hago después|I'll do it later
+Tus datos se quedan en este celular.|Your data stays on this phone.
+Pon tus entrenamientos en el calendario de tu celular. Así te avisa aunque Forja esté cerrada.|Add your workouts to your phone's calendar. It will remind you even when Forja is closed.
+Agregar a mi calendario|Add to my calendar
+Según tus datos|Based on your data
+¿Qué es esto?|What is this?
+Prefiero no decirlo|I'd rather not say
+Que la cámara lo calcule|Let the camera work it out
+No sé, saltar|I don't know, skip
+Tu nombre o apodo|Your name or nickname
+No te conviene bajar más|You shouldn't lose more
+Para tu talla, tu peso ya está en el límite bajo. Mejor vamos por ganar músculo y fuerza.|For your height, your weight is already at the low end. Let's build muscle and strength instead.
+Cambiar a ganar músculo|Switch to building muscle
+Un buen ritmo es bajar cerca de medio kilo por semana.|A good pace is to lose about half a kilo per week.
+Un buen ritmo es bajar cerca de una libra por semana.|A good pace is to lose about one pound per week.
+Prefiero no poner meta|I'd rather not set a goal
+¿Estudias o trabajas?|Do you study or work?
+Estudio|Study
+Trabajo|Work
+Las dos cosas|Both
+Ninguna|Neither
+Tu horario de clases|Your class schedule
+Tu horario de trabajo|Your work schedule
+Entras|Start
+Sales|End
+¿Cuántos días quieres entrenar?|How many days do you want to train?
+Días por semana|Days per week
+Tu cuerpo crece cuando descansa: haz suaves uno o dos días.|Your body grows when it rests: go easy one or two days.
+Toca las letras para elegir qué días.|Tap the letters to choose which days.
+¿A qué hora te recordamos?|What time should we remind you?
+Hora del recordatorio|Reminder time
+A esa hora estás ocupado|You're busy at that time
+Haz tu prueba para prender el cuerpo.|Take your test to light up your body.
+Llegaste a lo máximo|You reached the top
+lo máximo|the top
+Toca un músculo para ver cómo subirlo|Tap a muscle to see how to rank it up
+Descubrir mi rango|Find out my rank
+Anotar una marca|Log a record
+Repetir mi prueba|Repeat my test
+Tus músculos|Your muscles
+La escalera|The ladder
+Cada rango tiene tres niveles: III, II y I. La cámara confirma tu rango: lo que anotas a mano te sube como máximo un rango más. Se calcula con tu mejor marca comparada con tu peso, así que bajar de peso sin perder fuerza también te sube. Son tablas de referencia hechas para la app, no una medición médica.|Each rank has three levels: III, II and I. The camera confirms your rank: what you log by hand raises you one more rank at most. It uses your best record compared with your weight, so losing weight without losing strength also ranks you up. These are reference tables made for the app, not a medical measurement.
+Aguanta todo lo que puedas.|Hold as long as you can.
+Haz todas las que puedas, seguidas.|Do as many as you can in a row.
+Cómo se hace|How to do it
+Otra forma de medir tu espalda. Con barra o mesa también mido tus bíceps:|Another way to measure your back. With a bar or table I also measure your biceps:
+Tengo una barra|I have a bar
+Usar una mesa|Use a table
+Sin equipo|No equipment
+No puedo hacer este ahora|I can't do this one now
+Terminaste tu prueba|You finished your test
+Llegaste hasta aquí|You got this far
+Todavía no hiciste ninguno|You haven't done any yet
+Repítela cada mes para ver cuánto subiste.|Repeat it every month to see how much you improved.
+Toca abajo los que te faltan cuando puedas hacerlos.|Tap the ones you're missing below when you can do them.
+Ver mi rango general|See my overall rank
+Prueba de rango|Rank test
+La cámara cuenta tus repeticiones completas y te da tu rango de verdad. Descansa 2 minutos entre cada uno. Se guarda solo: puedes seguir otro día.|The camera counts your full reps and gives you your real rank. Rest 2 minutes between exercises. It saves by itself: you can continue another day.
+La cámara ahora es más estricta.|The camera is stricter now.
+Revisa tu cuerpo completo, así que los ejercicios que hiciste antes tienes que repetirlos aquí.|It checks your whole body, so you need to repeat here the exercises you did before.
+Antes de empezar, habla con tu médico.|Before you start, talk to your doctor.
+Esta prueba es un esfuerzo al máximo.|This test is a maximum effort.
+Los 8 ejercicios|The 8 exercises
+Saltado|Skipped
+Pendiente|Pending
+Calienta 5 minutos antes. Si algo te duele o te mareas, para.|Warm up for 5 minutes first. If something hurts or you feel dizzy, stop.
+en total|in total
+No necesitas nada.|You don't need anything.
+Tiene saltos. Si te duelen las rodillas o recién empiezas, haz el nivel fácil.|It has jumps. If your knees hurt or you're just starting, do the easy level.
+Si algo te duele o te mareas, para.|If something hurts or you feel dizzy, stop.
+Tienes un entrenamiento sin terminar|You have an unfinished workout
+Primero, tu prueba|First, your test
+Un ejercicio por cada zona del cuerpo. La cámara cuenta y te da tu rango.|One exercise for each area of the body. The camera counts and gives you your rank.
+¿Dónde entrenas hoy?|Where are you training today?
+Hoy te toca|Today's workout
+Paquetes rápidos|Quick workouts
+Ya vienen armados y con reloj: tú solo sigues.|Ready-made and timed: you just follow along.
+Otras rutinas|Other routines
+Tú eliges los ejercicios|You choose the exercises
+Calienta 5 minutos antes. Si algo te duele, para. Con mucho peso, pide que alguien te cuide.|Warm up for 5 minutes first. If something hurts, stop. With heavy weight, ask someone to spot you.
+Elige el primer ejercicio de tu entrenamiento.|Choose the first exercise of your workout.
+Agregar ejercicio|Add exercise
+Contar con la cámara|Count with the camera
+Agregar serie|Add set
+Cambiar por otro|Swap for another
+Quitar este|Remove this one
+Invitar|Invite
+Pegar su link|Paste their link
+Todavía no tienes amigos aquí|You don't have friends here yet
+Añádelos y compitan por el mejor rango.|Add them and compete for the best rank.
+Toca Invitar y mándale el link por WhatsApp.|Tap Invite and send them the link on WhatsApp.
+Tu amigo lo abre y te añade. No necesita cuenta.|Your friend opens it and adds you. No account needed.
+Él te manda el suyo, lo abres y ya compiten.|They send you theirs, you open it and you're competing.
+Invitar a un amigo|Invite a friend
+Ya me mandó su link|I already got their link
+Se comparte tu nombre, tus rangos, tus mejores marcas con la cámara y tus días de la semana. Nunca tu peso.|Your name, ranks, best camera records and training days this week are shared. Never your weight.
+Al día|Up to date
+Sin datos de esta semana|No data for this week
+Gana quien entrena más días. Si empatan, quien suma más minutos.|Whoever trains more days wins. If tied, whoever has more minutes.
+Mejorar mi marca|Improve my record
+Superar|Beat it
+Retar|Challenge
+Aún no hay marcas|No records yet
+Aquí solo vale lo que cuenta la cámara, para que nadie haga trampa.|Only what the camera counts is valid here, so nobody can cheat.
+Hacer mi prueba|Take my test
+Semana|Week
+Retos|Challenges
+El avance de tu amigo se actualiza cuando te manda su link otra vez. Mándale el tuyo cada semana.|Your friend's progress updates when they send you their link again. Send them yours every week.
+Músculo por músculo|Muscle by muscle
+Marcas con la cámara|Camera records
+Sin marca|No record
+Mandarle mi avance|Send them my progress
+Quitar de mis amigos|Remove from my friends
+Su rango general|Their overall rank
+Aceptar el reto|Accept the challenge
+Añadir a mis amigos|Add to my friends
+¿Ya tienes Forja en tu pantalla de inicio? Copia el mensaje de tu amigo y pégalo ahí, en Amigos.|Do you already have Forja on your home screen? Copy your friend's message and paste it there, in Friends.
+Vas ganando|You're winning
+Van empatados|You're tied
+Todavía no lo hiciste con la cámara|You haven't done it with the camera yet
+Falta un paso: mándale tu link para que tú también le aparezcas.|One more step: send them your link so you show up for them too.
+Mandar mi link|Send my link
+Copia y mándale esto|Copy and send this
+Copiado. Pégalo en el chat de tu amigo|Copied. Paste it in your friend's chat
+Ese link no es de Forja o está cortado|That link isn't from Forja or it's incomplete
+Ese es tu propio link. Mándaselo a un amigo|That's your own link. Send it to a friend
+Ya tienes 100 amigos: quita uno para añadir otro|You already have 100 friends: remove one to add another
+Guardé la invitación. La verás al terminar de entrenar|Invitation saved. You'll see it when you finish training
+Pega el link de tu amigo|Paste your friend's link
+Copia su mensaje completo y pégalo aquí|Copy their whole message and paste it here
+Compite conmigo en Forja: mira mi rango y supérame.|Compete with me on Forja: see my rank and beat it.
+Un amigo|A friend
+Agua|Water
+Tomé un vaso|I drank a glass
+Elegir mi vaso|Choose my glass
+Otra cantidad|Other amount
+Quitar un vaso|Remove a glass
+Quitar 250 ml|Remove 250 ml
+Mi vaso|My glass
+Tu vaso, con la línea hasta donde lo llenas|Your glass, with the fill line
+Tu vaso con la línea|Your glass with the line
+Llénalo hasta la línea celeste.|Fill it up to the blue line.
+Cada vaso que tomas suma esto.|Each glass you drink adds this.
+¿No sabes cuánto entra en tu vaso? Escanéalo con la cámara y la IA te marca hasta dónde llenarlo.|Don't know how much your glass holds? Scan it with the camera and the AI marks how far to fill it.
+Escanear mi vaso|Scan my glass
+Medir con una botella|Measure with a bottle
+Ya sé cuánto es|I know how much it is
+Últimos 7 días|Last 7 days
+Mi meta|My goal
+Bajar la meta|Lower the goal
+Subir la meta|Raise the goal
+Es una guía para un día normal: unos 2 L para hombres y 1,6 L para mujeres. Con calor o ejercicio necesitas más. Si tienes un problema del riñón o del corazón, pregúntale a tu médico.|This is a guide for a normal day: about 2 L for men and 1.6 L for women. You need more in hot weather or when exercising. If you have a kidney or heart condition, ask your doctor.
+Llegaste a tu meta de agua|You reached your water goal
+Ya tomaste bastante hoy. No hace falta más|You've had plenty today. No need for more
+¿Cuánto tomaste?|How much did you drink?
+Mililitros|Milliliters
+Una botella personal trae 500 o 625|A personal bottle holds 500 or 625
+¿Cuánto entra en tu vaso?|How much does your glass hold?
+Es la forma más exacta. Usa una botella llena y sirve tu vaso hasta donde siempre lo llenas, hasta vaciarla.|This is the most accurate way. Use a full bottle and fill your glass as you usually do, until the bottle is empty.
+¿Cuánto trae la botella? Lo dice la etiqueta, en ml|How much does the bottle hold? It's on the label, in ml
+¿Cuántos vasos llenaste? Puede ser 2,5|How many glasses did you fill? It can be 2.5
+Llénalo hasta la línea celeste y toca «Tomé un vaso» cada vez que lo termines.|Fill it up to the blue line and tap "I drank a glass" each time you finish it.
+Es una medida aproximada. Para tenerla exacta, mídelo con una botella.|This is an approximate measure. For an exact one, measure it with a bottle.
+Escribe entre 10 y 3000 ml|Enter between 10 and 3000 ml
+Un vaso trae entre 50 y 1500 ml|A glass holds between 50 and 1500 ml
+Vaso guardado|Glass saved
+Revisa los números|Check the numbers
+Medir mi vaso|Measure my glass
+Pon tu vaso en la mesa. Al lado, pegada al vaso,|Put your glass on the table. Next to it, touching the glass,
+una tarjeta parada|a card standing up
+. Todas miden igual, y así sé el tamaño real.|. They're all the same size, so I can tell the real size.
+Usa tu DNI, o una tarjeta de tienda o de transporte. Si es del banco, ponla volteada y tapa los números.|Use an ID, a store card or a transit card. If it's a bank card, turn it around and cover the numbers.
+Baja el celular hasta la altura del vaso, de frente, no desde arriba.|Lower your phone to the height of the glass, straight on, not from above.
+Haz calzar la tarjeta con el marco amarillo y toma la foto.|Line up the card with the yellow frame and take the photo.
+La foto se queda en tu celular. No se manda a ningún lado. La primera vez se baja la IA, unos 45 MB: mejor con wifi.|The photo stays on your phone. It isn't sent anywhere. The first time, the AI is downloaded, about 45 MB: better on Wi-Fi.
+Prender la cámara|Turn on the camera
+No tengo permiso para la cámara|I don't have camera permission
+Actívala en los ajustes de tu celular y vuelve a intentar. También puedes medir tu vaso con una botella.|Turn it on in your phone's settings and try again. You can also measure your glass with a bottle.
+Aquí no se puede usar la cámara|The camera can't be used here
+Ábrela desde tu celular. Mientras tanto, puedes medir tu vaso con una botella.|Open it on your phone. Meanwhile, you can measure your glass with a bottle.
+Tarjeta|Card
+Vaso|Glass
+Calza la tarjeta en el marco amarillo|Line up the card with the yellow frame
+Tomar foto|Take photo
+La IA está mirando tu vaso. Puede demorar unos 10 segundos.|The AI is looking at your glass. It may take about 10 seconds.
+Revisa la medida|Check the measurement
+Foto de tu vaso con la medida|Photo of your glass with the measurement
+Vidrio|Glass
+Plástico|Plastic
+Taza|Mug
+Si un punto no calza, arrástralo. La línea celeste es hasta donde sirves: súbela o bájala.|If a point is off, drag it. The blue line is how far you fill it: move it up or down.
+No vi bien el vaso.|I couldn't see the glass well.
+Arrastra los puntos blancos a sus bordes. La línea celeste es hasta donde sirves: súbela o bájala.|Drag the white points to its edges. The blue line is how far you fill it: move it up or down.
+Otra foto|Retake
+Usar este vaso|Use this glass
+Esa medida no cuadra. Revisa los puntos|That measurement looks wrong. Check the points
+Buscar un ejercicio|Search for an exercise
+Buscar ejercicio|Search exercise
+Buscar por nombre o músculo|Search by name or muscle
+Todos|All
+Casa y gimnasio|Home and gym
+No encontré ninguno. Prueba con otro nombre o quita los filtros.|Nothing found. Try another name or clear the filters.
+No encontré ese ejercicio.|I couldn't find that exercise.
+Elige un ejercicio|Choose an exercise
+Nivel:|Level:
+Necesitas:|You need:
+Agregar a mi entrenamiento|Add to my workout
+Hacerlo ahora|Do it now
+Anotar marca|Log a record
+Evita estos errores|Avoid these mistakes
+Músculos que trabaja|Muscles worked
+Principal|Main
+También ayuda|Also helps
+Tu avance|Your progress
+Tu mejor marca es|Your best record is
+Todavía no tienes una marca aquí.|You don't have a record here yet.
+Este ejercicio ya no te sube más: prueba uno más difícil.|This exercise won't rank you up any further: try a harder one.
+Ya no te sube más. Prueba uno más difícil|It won't rank you up any further. Try a harder one
+Para subir más, haz la prueba con la cámara|To rank up further, take the camera test
+Si sientes dolor, para. Si tienes una lesión, consulta antes con un médico o fisioterapeuta.|If you feel pain, stop. If you have an injury, check with a doctor or physiotherapist first.
+Haz la prueba con la cámara para prenderlo.|Take the camera test to light it up.
+Cómo subirlo|How to rank it up
+Tu peso|Your weight
+Llegaste a tu meta.|You reached your goal.
+Anotar peso|Log weight
+Con tu segundo registro aparece la gráfica. Pésate una vez por semana, en la mañana.|The chart appears with your second entry. Weigh yourself once a week, in the morning.
+Historial|History
+Aquí van a aparecer tus entrenamientos.|Your workouts will appear here.
+entrenamiento esta semana|workout this week
+entrenamientos esta semana|workouts this week
+Gráfica de tu peso|Chart of your weight
+Nombre|Name
+Talla (cm)|Height (cm)
+Talla (pies y pulgadas)|Height (feet and inches)
+Peso meta (kg)|Goal weight (kg)
+Peso meta (lb)|Goal weight (lb)
+Descanso entre series|Rest between sets
+Guardar cambios|Save changes
+Tabla de fuerza|Strength table
+Hombre|Man
+Mujer|Woman
+Tus días|Your days
+Elige qué días entrenas y a qué hora.|Choose which days you train and at what time.
+Cambiar horario|Change schedule
+Agregar al calendario|Add to calendar
+Ver la presentación y rehacer mi plan|See the intro and redo my plan
+No borra tus marcas ni tu historial.|It doesn't delete your records or history.
+Sonido: apagado|Sound: off
+Sonido: prendido|Sound: on
+Prender sonido|Turn sound on
+Apagar sonido|Turn sound off
+Copia de seguridad|Backup
+Tus datos viven solo en este celular. Si borras los datos del navegador, se pierden. Copia el texto y guárdalo en tus notas.|Your data lives only on this phone. If you clear your browser data, it is lost. Copy the text and save it in your notes.
+Copiar mis datos|Copy my data
+Recuperar datos|Restore data
+Borrar todo y empezar de cero|Delete everything and start over
+Peso total (kg)|Total weight (kg)
+Peso total (lb)|Total weight (lb)
+Kg en cada mano|Kg in each hand
+Lb en cada mano|Lb in each hand
+Repeticiones|Reps
+repetición|rep
+Anota una serie que hiciste de verdad y con buena técnica.|Log a set you really did, with good form.
+A mano subes como máximo un rango; con la cámara, todos.|By hand you go up one rank at most; with the camera, all of them.
+Guardar marca|Save record
+Subiste de rango|You ranked up
+Buen trabajo|Good job
+Quedó en tu historial. A mano subes como máximo un rango más de lo que vio la cámara.|It's in your history. By hand you go up at most one rank above what the camera saw.
+Esta vez no hubo cambio de rango, pero la marca ya cuenta en tu historial.|No rank change this time, but the record now counts in your history.
+Confirmarlo con la cámara|Confirm it with the camera
+Rango general:|Overall rank:
+Completaste todo la última vez: hoy va con un poco más de peso.|You completed everything last time: today it's a bit heavier.
+La última vez pudiste con todo: hoy va un poco más.|You did it all last time: today it's a bit more.
+Presume tu rango|Show off your rank
+Tu rango general|Your overall rank
+Mantén presionada la imagen para guardarla.|Press and hold the image to save it.
+No se pudo crear la imagen|The image couldn't be created
+Descanso terminado. A la siguiente|Rest is over. On to the next one
+Descanso terminado|Rest is over
+A la siguiente serie|On to the next set
+Prepárate|Get ready
+Descansa. Sigue|Rest. Next
+Descansa. Sigue:|Rest. Next:
+¡Dale!|Go!
+No se guardó: te saltaste todos los ejercicios|Not saved: you skipped every exercise
+de entrenamiento|of training
+Quedó en tu historial. Los paquetes son para moverte; tu rango sube con la cámara o tus marcas.|It's in your history. Quick workouts are for moving; your rank goes up with the camera or your records.
+Muy bien. Terminaste|Well done. You finished
+¿Seguro que quieres salir?|Are you sure you want to leave?
+Seguir entrenando|Keep training
+Guardar lo que hice y salir|Save what I did and leave
+Salir sin guardar|Leave without saving
+Sí, abandonar|Yes, quit
+Pasar al siguiente ejercicio|Go to the next exercise
+Conté 1 completa|I counted 1 full rep
+Golpear la piedra|Hit the stone
+Golpea 3 veces para forjarla|Hit it 3 times to forge it
+Tu fuerza tiene rango|Your strength has a rank
+¡Más fuerte!|Harder!
+¡Una más!|One more!
+Elige al menos una|Choose at least one
+Dime si estudias o trabajas|Tell me if you study or work
+Escribe tu nombre|Enter your name
+Revisa tu peso: va en kilos|Check your weight: it's in kilos
+Revisa tu peso: va en libras|Check your weight: it's in pounds
+Revisa tu talla: va en centímetros|Check your height: it's in centimeters
+Revisa tu talla: pon pies y pulgadas, como 5.7|Check your height: enter feet and inches, like 5.7
+Tu meta tiene que ser menor que tu peso|Your goal has to be lower than your weight
+Tu plan quedó actualizado|Your plan has been updated
+Deja al menos un día|Keep at least one day
+Tus días y horario|Your days and schedule
+Guardar horario|Save schedule
+Horario guardado|Schedule saved
+Si ya lo tenías en tu calendario, borra el evento anterior y agrega este.|If you already had it in your calendar, delete the old event and add this one.
+Tipos de cuerpo|Body types
+Es una guía, no una etiqueta. Casi todos somos una mezcla, y tu cuerpo cambia cuando entrenas.|It's a guide, not a label. Most of us are a mix, and your body changes when you train.
+Es un cálculo aproximado con el ancho de tus hombros y cintura, tu peso y tu talla. La ropa suelta lo cambia. Si no te convence, elige tú.|It's an estimate based on the width of your shoulders and waist, your weight and your height. Loose clothes change it. If you're not convinced, choose yourself.
+Usar este|Use this one
+Elegir yo|I'll choose
+No conté ninguna completa|I didn't count any full reps
+Revisa el peso y toca ✓ para guardarla.|Check the weight and tap ✓ to save it.
+Toca ✓ para guardarla.|Tap ✓ to save it.
+Hacerlo otra vez|Do it again
+Puede ser el ángulo o la luz. Si es que todavía no te sale, no pasa nada.|It could be the angle or the light. If you just can't do one yet, that's fine.
+Probar otra vez|Try again
+Todavía no me sale|I can't do it yet
+Todos empiezan aquí. Entrena tu rutina y vuelve a probar en 2 semanas.|Everyone starts here. Train your routine and try again in 2 weeks.
+Siguiente ejercicio|Next exercise
+Es el promedio de tus 12 músculos.|It's the average of your 12 muscles.
+Los músculos sin rango bajan tu promedio.|Unranked muscles lower your average.
+Ver mi cuerpo|See my body
+Estado de peso|Weight status
+Compara tu peso con tu talla usando el índice de masa corporal, la tabla de la Organización Mundial de la Salud.|It compares your weight with your height using the body mass index, the World Health Organization table.
+No distingue músculo de grasa: alguien muy musculoso puede salir con sobrepeso y estar sano. Si tienes menos de 18 años se usa otra tabla.|It doesn't tell muscle from fat: a very muscular person can come out overweight and be healthy. If you're under 18, a different table applies.
+Es una guía, no un diagnóstico. Eso lo da un médico. Lo que elijas se queda en tu celular.|It's a guide, not a diagnosis. Only a doctor can give you that. What you choose stays on your phone.
+¿Primero descubrimos tu rango?|Shall we find out your rank first?
+Es una prueba con la cámara, con un ejercicio por cada zona del cuerpo. Después tus rutinas se ajustan a lo que te salió.|It's a camera test with one exercise for each area of the body. Your routines then adjust to your result.
+Hacer la prueba|Take the test
+Entrenar sin la prueba|Train without the test
+Tienes un entrenamiento sin terminar. Si empiezas otro, se pierde.|You have an unfinished workout. If you start another, it will be lost.
+Empezar otro|Start another
+Pon primero cuánto hiciste|First enter how much you did
+Ejercicio completo. Toca Siguiente|Exercise complete. Tap Next
+Completaste todo. Toca Terminar|All done. Tap Finish
+Marca al menos una serie como hecha|Mark at least one set as done
+No se van a guardar.|They won't be saved.
+Terminar igual|Finish anyway
+¿Cuánto pesas hoy?|How much do you weigh today?
+Peso (kg)|Weight (kg)
+Peso (lb)|Weight (lb)
+Guardar peso|Save weight
+Si ya anotaste hoy, se cambia por el nuevo.|If you already logged today, the new one replaces it.
+Borrar del historial|Delete from history
+¿Borrar este registro? Tus rangos se vuelven a calcular sin él.|Delete this entry? Your ranks will be recalculated without it.
+Datos copiados. Pégalos en tus notas|Data copied. Paste it in your notes
+Copia este texto|Copy this text
+Pega aquí el texto que copiaste|Paste here the text you copied
+Reemplaza lo que hay ahora en la app.|It replaces what is in the app now.
+¿Borrar todos tus datos? No se puede deshacer.|Delete all your data? This can't be undone.
+Borrar todo|Delete everything
+Revisa tu peso meta|Check your goal weight
+Cambios guardados|Changes saved
+Peso guardado|Weight saved
+Datos recuperados|Data restored
+Ese texto no es una copia de Forja|That text isn't a Forja backup
+Tu navegador no deja guardar datos|Your browser doesn't allow saving data
+Hora de entrenar|Time to train
+Tu rutina te espera en Forja|Your routine is waiting in Forja
+Entrenar con Forja|Train with Forja
+calorías, más o menos|calories, roughly
+Las calorías se calculan con tu peso y el tiempo que entrenaste. Puede variar bastante de una persona a otra.|Calories are based on your weight and how long you trained. It can vary quite a bit from person to person.
+tus hombros|your shoulders
+tus codos|your elbows
+tus manos|your hands
+tu cadera|your hips
+tus rodillas|your knees
+tus pies|your feet
+Párate de costado, con el pecho arriba|Stand sideways, with your chest up
+Apoya bien los pies en el piso|Keep your feet flat on the floor
+Baja más el pecho|Lower your chest more
+Ponte boca abajo, con las manos en el piso y las piernas estiradas|Get face down, with your hands on the floor and your legs straight
+Apoya las manos en el piso, debajo de los hombros|Put your hands on the floor, under your shoulders
+Estira las piernas: con las rodillas apoyadas no cuenta|Straighten your legs: with your knees down it doesn't count
+Pon el cuerpo recto, sin levantar ni hundir la cadera|Keep your body straight, without raising or dropping your hips
+Baja un poco más|Go a bit lower
+Apoya las manos en el borde de una silla, con los pies adelante y la cadera en el aire|Put your hands on the edge of a chair, with your feet forward and your hips in the air
+Apoya las manos en el borde de la silla|Put your hands on the edge of the chair
+Súbete a las barras con los brazos estirados|Get up on the bars with straight arms
+Sube más|Go higher
+Cuélgate de la barra con los brazos estirados|Hang from the bar with straight arms
+No balancees el cuerpo ni muevas el codo|Don't swing your body or move your elbow
+Párate con los brazos estirados hacia abajo|Stand with your arms straight down
+Párate derecho, de costado|Stand tall, sideways
+Baja más|Go lower
+Párate derecho, con los pies al ancho de los hombros|Stand tall, with your feet shoulder-width apart
+Párate derecho con la barra en la espalda|Stand tall with the bar on your back
+Sube más la cadera|Raise your hips more
+Échate boca arriba, con las rodillas dobladas y los pies en el piso|Lie face up, with your knees bent and your feet on the floor
+Dobla las rodillas y apoya los pies|Bend your knees and put your feet down
+Ponte boca abajo, apoyado en los antebrazos y las puntas de los pies|Get face down, resting on your forearms and toes
+Levanta el cuerpo, apoyado en los antebrazos|Lift your body, resting on your forearms
+Estira las piernas|Straighten your legs
+Sube más el pecho|Raise your chest more
+Échate boca abajo, con los brazos estirados hacia adelante|Lie face down, with your arms stretched forward
+Estira los brazos hacia adelante, por encima de la cabeza|Stretch your arms forward, past your head
+Échate boca arriba debajo de la mesa y agárrate del borde, con los brazos y las piernas estirados|Lie face up under the table and grab the edge, with your arms and legs straight
+Baja más la cabeza|Lower your head more
+Pon las manos y los pies en el piso, y sube la cadera como una V al revés|Put your hands and feet on the floor, and raise your hips like an upside-down V
+Apoya las manos en el piso|Put your hands on the floor
+Sube más los talones|Raise your heels more
+Párate derecho, con las piernas estiradas|Stand tall, with your legs straight
+Estira las piernas: solo se mueven los talones|Straighten your legs: only your heels move
+de costado|sideways
+de frente o de espaldas|facing or with your back
+Preparando la cámara|Getting the camera ready
+Preparando la IA|Getting the AI ready
+Actívala en los ajustes de tu celular para Forja o Safari y vuelve a intentar. También puedes anotarlo a mano.|Turn it on in your phone's settings for Forja or Safari and try again. You can also log it by hand.
+Ábrela desde la app instalada o desde el navegador de tu celular. Mientras tanto, anótalo a mano.|Open it from the installed app or your phone's browser. Meanwhile, log it by hand.
+Girar cámara|Flip camera
+Preparando la IA. La primera vez demora un poco.|Getting the AI ready. The first time takes a moment.
+No pude cargar la IA|I couldn't load the AI
+Revisa tu internet: la primera vez descarga unos 20 MB. Después funciona sin conexión.|Check your internet: the first time it downloads about 20 MB. After that it works offline.
+La cámara se detuvo|The camera stopped
+Cierra otras apps que la estén usando y vuelve a intentar.|Close other apps that are using it and try again.
+El video y el sonido no se graban ni salen de tu celular.|Video and sound are not recorded and never leave your phone.
+El micrófono solo sirve para notar cuándo te empieza a costar.|The microphone is only used to notice when it starts getting hard.
+Pon el celular|Place your phone
+echado|lying down
+(horizontal), apoyado contra algo firme en el piso, a unos 2 o 3 metros.|(landscape), leaning against something firm on the floor, about 2 to 3 meters away.
+Apoya el celular parado contra algo firme, a unos 2 o 3 metros.|Stand your phone against something firm, about 2 to 3 meters away.
+a la cámara.|to the camera.
+Tiene que verse tu|I need to see your
+cuerpo completo|whole body
+, de la cabeza a los pies. Sube el volumen: te voy hablando.|, from head to feet. Turn up the volume: I'll talk you through it.
+. Sube el volumen: te voy hablando.|. Turn up the volume: I'll talk you through it.
+El tiempo corre solo mientras tengas el cuerpo recto. Si te detienes 8 segundos, termino yo.|Time only runs while your body is straight. If you stop for 8 seconds, I'll end it.
+Empieza cuando escuches el sonido. Solo cuento las completas. Si te detienes 8 segundos, termino yo.|Start when you hear the sound. I only count full reps. If you stop for 8 seconds, I'll end it.
+No puedo girarlo, seguir así|I can't rotate it, continue
+Pon el celular echado, en horizontal. Si la pantalla no gira, quita el bloqueo de giro|Turn your phone sideways, in landscape. If the screen doesn't rotate, turn off the rotation lock
+No te veo. Ponte frente a la cámara, con buena luz|I can't see you. Get in front of the camera, in good light
+No te veo. Ponte frente a la cámara|I can't see you. Get in front of the camera
+Muy bien, cuerpo recto|Very good, body straight
+Endereza la cadera|Straighten your hips
+Pon el cuerpo recto|Straighten your body
+Quieto ahí un momento|Hold still for a moment
+¡Empieza!|Start!
+¡Bien!|Good!
+Tiene que subir todo el cuerpo, no solo los brazos|Your whole body has to go up, not just your arms
+Tiene que bajar todo el cuerpo, no solo los brazos|Your whole body has to go down, not just your arms
+Tiene que subir todo el cuerpo, no solo las piernas|Your whole body has to go up, not just your legs
+Tiene que bajar todo el cuerpo, no solo las piernas|Your whole body has to go down, not just your legs
+Tu tipo de cuerpo|Your body type
+Quédate vestido: con ropa pegada al cuerpo basta. No tomo ninguna foto y la imagen no sale de tu celular.|Keep your clothes on: tight clothing is enough. I don't take any photos and the image never leaves your phone.
+Apoya el celular parado, a la altura de tu cintura, a unos 2 metros.|Stand your phone at waist height, about 2 meters away.
+Párate de frente, con los brazos separados del cuerpo, como una A.|Stand facing it, with your arms away from your body, like an A.
+Quédate quieto 3 segundos. Mido el ancho de tus hombros y tu cintura.|Stay still for 3 seconds. I measure the width of your shoulders and waist.
+Aléjate un poco: tengo que verte de la cabeza a las rodillas|Step back a little: I need to see you from head to knees
+Párate derecho y de frente|Stand tall and facing me
+Separa los brazos del cuerpo, como una A|Move your arms away from your body, like an A
+No logro medirte bien. Usa ropa pegada y buena luz|I can't measure you well. Wear tight clothes and use good light
+Quieto, estoy midiendo|Stay still, I'm measuring`.split('\n').forEach(l=>{const i=l.indexOf('|');mete(l.slice(0,i),l.slice(i+1))});
+  for(const k in GUIA)if(GUIA_EN[k]){mete(GUIA[k][1],GUIA_EN[k][0]);[2,3].forEach(j=>GUIA[k][j].forEach((t,i)=>mete(t,GUIA_EN[k][j-1][i])))}
+  FRASES.forEach((t,i)=>mete(t,FRASES_EN[i]));for(const q of PREG)if(PREG_EN[q.k])q.o.forEach((o,i)=>{const e=[].concat(PREG_EN[q.k][i]);mete(o[1],e[0]);mete(o[2],e[1])});
+  for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
+  /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
+  const PAT=[
+  ['Hola, (.+)\\. Tu rango general','Hi, [1]. Your overall rank'],['(\\d+)% del camino a (.+)','[1]% of the way to {2}'],['(\\d+)% del camino al siguiente nivel','[1]% of the way to the next level'],
+  ['Seguir mi prueba \\((\\d) de 8\\)','Continue my test ([1] of 8)'],['(\\d+) de 12 con rango\\. Los que faltan bajan tu rango general: prueba con (.+)\\.','[1] of 12 ranked. The missing ones lower your overall rank: try {2}.'],
+  ['Hoy entrenas a las ([\\d:]+)\\.','You train today at [1].'],['Hoy descansas\\. Mañana entrenas a las ([\\d:]+)\\.','Rest day today. You train tomorrow at [1].'],['Hoy descansas\\. El (\\S+) entrenas a las ([\\d:]+)\\.','Rest day today. You train on {1} at [2].'],
+  ['Ejercicio (\\d+) de (\\d+)','Exercise [1] of [2]'],['Mide (.+?)\\. (.+)','Measures {1}. {2}'],['Animación: (.+)','Animation: {1}'],['(\\d+) de (\\d+)','[1] of [2]'],['(\\d+) a (\\d+)','[1] to [2]'],
+  ['(\\d+) ejercicios con movimiento y pasos claros, para casa o gimnasio\\.','[1] animated exercises with clear steps, for home or gym.'],['(.+), tu plan está listo','[1], your plan is ready'],['Empiezas con (.+)','You start with {1}'],
+  ['(.+)\\. (\\d+) ejercicios, (\\d+) series de cada uno','{1}. [2] exercises, [3] sets each'],['(\\d+) ejercicios, (\\d+) series de cada uno','[1] exercises, [2] sets each'],['(\\d+) segundos de descanso','[1] seconds of rest'],
+  ['(?:A las (.+?)\\. )?Meta: (.+?), de ([\\d.,]+) a ([\\d.,]+) (kg|lb)',(a,h,m,x,y,u)=>`${h?'At '+tr(h)+'. ':''}Goal: ${tr(m)}, from ${x} to ${y} ${u}`],['A las (.+?)\\. Meta: (.+)','At {1}. Goal: {2}'],['Meta: (.+)','Goal: {1}'],['Todos los días','Every day'],
+  ['A las (.+)','At {1}'],['(.+), a las (.+)\\.','{1}, at {2}.'],['A esa hora estás ocupado\\. Lo acomodé: (.+)\\.',"You're busy at that time. I moved it: {1}."],['[\\d:]{5} \\(.+\\)',a=>a.replace(/\(([^)]+)\)/g,(x,d)=>'('+tr(d)+')').replace(/\) y /g,') and ')],['Sigue (.+)','Next: {1}'],
+  ['De ([\\d.,]+) a ([\\d.,]+) (kg|lb)','[1] to [2] [3]'],['Desde ([\\d.,]+) (kg|lb)','From [1] [2]'],['Menos de ([\\d.,]+) (kg|lb)','Less than [1] [2]'],['Peso en (kg|lb)','Weight in [1]'],['Talla en cm','Height in cm'],['Talla en pies y pulgadas','Height in feet and inches'],['Peso meta en (kg|lb)','Goal weight in [1]'],
+  ['Con (.+) frente a la cámara llegas a (.+?) en (.+)','With {1} on camera you reach {2} in {3}'],['Con (.+) frente a la cámara llegas a (.+)','With {1} on camera you reach {2}'],['Con (.+) llegas a (.+?) en (.+)','With {1} you reach {2} in {3}'],['Con (.+) llegas a (.+)','With {1} you reach {2}'],
+  ['(.+) en cada mano','[1] in each hand'],['Tu mejor marca: (.+?)\\. (.+)','Your best record: {1}. {2}'],['Tu mejor marca: (.+?)\\.?','Your best record: {1}.'],['(Bronce|Plata|Oro|Esmeralda|Rubí|Diamante|Leyenda) (I{1,3})','{1} [2]'],['(.+) → (.+)','{1} → {2}'],['(.+): ((?:Sin rango|Bronce|Plata|Oro|Esmeralda|Rubí|Diamante|Leyenda).*)','{1}: {2}'],
+  ['(\\d+) min\\. (.+)','[1] min. {2}'],['de (\\d+) ejercicios','of [1] exercises'],['(\\d+) vueltas?',(a,n)=>n+(n==1?' round':' rounds')],['(\\d+) segundos de ejercicio y (\\d+) de descanso\\. (.+)','[1] seconds of exercise and [2] of rest. {3}'],['Necesitas: (.+)\\.','You need: {1}.'],
+  ['Empezar (.+)','Start {1}'],['Ir a (.+)','Go to {1}'],['Peso, serie (\\d+)','Weight, set [1]'],['(reps|s), serie (\\d+)','[1], set [2]'],['Serie (\\d+) hecha','Set [1] done'],['Borrar serie (\\d+)','Delete set [1]'],
+  ['hace (\\d+) días','[1] days ago'],['Actualizado (.+?)\\.?',(a,x)=>'Updated '+tr(x)+(/\.$/.test(a)?'.':'')],['Músculos donde va adelante cada uno\\. (.+)','Muscles where each of you leads. {1}'],['(\\d+) min de entrenamiento','[1] min of training'],['(\\d+) días?',(a,n)=>n+(n==1?' day':' days')],['(\\d+)\\. Tú','[1]. You'],
+  ['(.+) te reta','[1] challenges you'],['(.+) actualizó su avance','[1] updated their progress'],['(.+) quiere competir contigo','[1] wants to compete with you'],['Solo actualizar a (.+)','Just update [1]'],['Solo añadir a (.+)','Just add [1]'],['Tú tienes (.+)','You have {1}'],['Ya compites con (.+)',"You're now competing with [1]"],['¿Quitar a (.+) de tus amigos\\?','Remove [1] from your friends?'],
+  ['Te reto en Forja: hice (.+) de (.+)\\. ¿Me superas\\?','I challenge you on Forja: I did {1} of {2}. Can you beat me?'],
+  ['([\\d.,]+ (?:ml|L)) de ([\\d.,]+ (?:ml|L)), ([\\d.,]+) vasos?',(a,x,y,n)=>`${x} of ${y}, ${n} ${n=='1'?'glass':'glasses'}`],['([\\d.,]+ (?:ml|L)) de ([\\d.,]+ (?:ml|L))','[1] of [2]'],['de ([\\d.,]+ (?:ml|L))\\. Son ([\\d.,]+) vasos?',(a,x,n)=>`of ${x}. That's ${n} ${n=='1'?'glass':'glasses'}`],['de ([\\d.,]+ (?:ml|L))','of [1]'],['Tomé un vaso \\((\\d+) ml\\)','I drank a glass ([1] ml)'],['Tu vaso: (\\d+) ml','Your glass: [1] ml'],['Tu vaso es de (\\d+) ml','Your glass holds [1] ml'],['Hasta la línea: unos (\\d+) ml','Up to the line: about [1] ml'],
+  ['(\\d+) ejercicios?',(a,n)=>n+(n==1?' exercise':' exercises')],['(\\d+) series?',(a,n)=>n+(n==1?' set':' sets')],['(\\d+) repetición','[1] rep'],['(\\d+) segundos','[1] seconds'],['(Bajaste|Subiste) ([\\d.,]+) (kg|lb) desde el ([^.]+)\\.',(a,v,n,u,d)=>`You ${v=='Bajaste'?'lost':'gained'} ${n} ${u} since ${d}.`],['Te faltan ([\\d.,]+) (kg|lb) para tu meta de ([\\d.,]+)\\.','[1] [2] to go to your goal of [3].'],
+  ['Cuenta también la barra, que suele pesar (\\d+) (kg|lb)\\. (.+)','Count the bar too, which usually weighs [1] [2]. {3}'],['Esa meta es muy baja para tu talla\\. Elige una de (.+) o más\\.','That goal is too low for your height. Choose [1] or more.'],['¡Completaste (.+)!','You completed {1}!'],['(.+) (fácil|medio|difícil)','{1}, {2}'],
+  ['¿Seguro que quieres abandonar (.+)\\?','Are you sure you want to quit {1}?'],['Ya llevas (\\d+) series? hechas?\\.',(a,n)=>`You've done ${n} ${n==1?'set':'sets'} so far.`],['Aguantaste (\\d+) segundos\\. (.+)','You held for [1] seconds. {2}'],['Aguantaste (\\d+) segundos','You held for [1] seconds'],['Hiciste (\\d+) completas?\\. (.+)','You did [1] full. {2}'],['Conté (\\d+) completas','I counted [1] full reps'],
+  ['Te empezó a costar en la número (\\d+)\\. Para ganar músculo, haz series de (\\d+) a (\\d+)\\.','It started getting hard at number [1]. To build muscle, do sets of [2] to [3].'],['Te empezó a costar en la número (\\d+)\\.','It started getting hard at number [1].'],
+  ['Te pareces más a un (.+)',"You're closest to an {1}"],['Lo puse en tu serie (\\d+)\\. (.+)','I put it in your set [1]. {2}'],['¿Hacer otra vez (.+)\\? Se queda tu mejor marca\\.','Do {1} again? Your best record is kept.'],['Te faltan? (\\d+) ejercicios? de la prueba\\. (.+)',(a,n,x)=>`You have ${n} ${n==1?'exercise':'exercises'} left in the test. ${tr(x)}`],
+  ['¿Quitar (.+)\\?','Remove {1}?'],['Hay (\\d+) series? sin marcar\\. (.+)',(a,n,x)=>`There ${n==1?'is 1 unmarked set':`are ${n} unmarked sets`}. ${tr(x)}`],['Paquete guiado: (.+) en (\\d+) min\\.','Guided workout: {1} in [2] min.'],['[Uu]nas (\\d+) calorías',(a,n)=>(a[0]=='U'?'About ':'about ')+n+' calories'],['(Cámara|Marca|Prueba): (.+)',(a,k,x)=>({Cámara:'Camera',Marca:'Record',Prueba:'Test'})[k]+': '+tr(x)],['(.+) es','[1] is'],
+  ['Tiene que verse tu cuerpo completo: no veo (.+)',"I need to see your whole body: I can't see {1}"],['No muevas (.+)',"Don't move {1}"],['(.+): esa no contó',"{1}: that one didn't count"],['¡(\\d+)! Sigue así','[1]! Keep it up'],['(.+), (de costado|de frente o de espaldas) a la cámara','{1}, {2} to the camera'],['(.+), al','{1}, to'],
+  ['(.+), (de costado|de frente o de espaldas)','{1}, {2}'],['Menos','Less']
+  ].map(([a,b])=>[new RegExp('^'+a+'$'),b]);
+  const NADA=/\b(kg|lb|ml|min|reps?|cm|s|L|FORJA|Forja|III|II|I|TikTok|Instagram|YouTube)\b/g;
+  const caja=(c,v)=>{if(v[0]=='^')return v.slice(1);if(/[A-ZÁÉÍÓÚÑ]/.test(c[0]))return v[0].toUpperCase()+v.slice(1);return c[0]!=c[0].toUpperCase()&&!/^(I |I'|I$)/.test(v)?v[0].toLowerCase()+v.slice(1):v};
+  /* Devuelve null si no sabe traducirlo */
+  const busca=c=>{if(/^([A-Z]|(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \d+)$/.test(c)||!/[a-záéíóúñ]/i.test(c.replace(NADA,'')))return c;let v=D.get(c.toLowerCase());if(v)return caja(c,v);const f=c.match(/^([\s\S]+?)([.:,]+)$/);if(f&&(v=D.get(f[1].toLowerCase())))return caja(c,v)+f[2];
+    for(const[r,o]of PAT){const m=c.match(r);if(m)return typeof o=='string'?o.replace(/\{(\d)\}|\[(\d)\]/g,(x,a,b)=>a?tr(m[a]):m[b]):o(...m)}
+    if(f&&(v=busca(f[1]))!=null&&v!=f[1])return v+f[2];
+    for(const[sep,une]of[[0,' '],[' · ',' · ']]){const P=sep==0?c.replace(/([.!?])\s+/g,'$1\n').split('\n'):c.split(sep);if(P.length>1){const Q=P.map(x=>x&&busca(x));if(Q.every(x=>x!=null))return Q.join(une)}}
+    if(/, | y /.test(c)){const P=c.split(/, | y /),Q=P.map(busca);if(Q.every(x=>x!=null)){let i=0;return Q[0]+[...c.matchAll(/, | y /g)].map(s=>(s[0]==' y '?' and ':', ')+Q[++i]).join('')}}
+    return null};
+  const tr=c=>{const v=busca(c);if(v==null){falta.add(c);return c}return v};
+  /* lo ya traducido no se vuelve a tocar */
+  const hecho=new Set();
+  const T=s=>{if(!en||s==null||hecho.has(s))return s;const m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return s;const v=m[1]+tr(m[2].replace(/\s+/g,' '))+m[3];if(hecho.size>4000)hecho.clear();hecho.add(v);return v};
+  const ATR=['placeholder','aria-label','alt'];
+  const nodo=n=>{if(n.nodeType==3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest('[data-nt]'))return;const v=T(n.data);if(v!=n.data)n.data=v}
+    else if(n.nodeType==1){if(n.matches('[data-nt]'))return;atr(n);n.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(atr);const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(nodo)}};
+  const atr=e=>{for(const a of ATR){const x=e.getAttribute(a);if(x){const v=T(x);if(v!=x)e.setAttribute(a,v)}}};
+  const pon=l=>{en=l=='en';document.documentElement.lang=en?'en':'es';if(obs)obs.disconnect();if(!en)return;if(!obs)obs=new MutationObserver(M=>{for(const m of M){
+      /* las figuras en movimiento se redibujan todo el tiempo y no tienen texto */
+      if(m.target instanceof SVGElement)continue;if(m.type=='childList')m.addedNodes.forEach(nodo);else if(m.type=='attributes')atr(m.target);else nodo(m.target)}});
+    nodo(document.body);obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATR})};
+  return{T,pon,mete,falta,en:()=>en,loc:()=>en?'en-US':'es-PE'}})();
+const T=Idioma.T;
+/* Nombre de cada país en el idioma elegido, en orden alfabético */
+const listaPaises=()=>{let d=null;try{d=new Intl.DisplayNames([Idioma.en()?'en':'es'],{type:'region'})}catch(e){}return PAISES.map(c=>[c,d?d.of(c):c]).sort((a,b)=>a[1].localeCompare(b[1],Idioma.en()?'en':'es'))};
