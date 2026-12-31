@@ -1,7 +1,7 @@
 // Permite usar la app sin internet. Primero busca la versión nueva; si no hay red, usa la guardada.
-const C = 'forja-4';
+const C = 'forja-5';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'bienvenida.js', 'sonido.js', 'musica.mp3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'bienvenida.js', 'sonido.js', 'camara.js', 'musica.mp3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
@@ -9,8 +9,12 @@ self.addEventListener('activate', e => {
     .then(k => Promise.all(k.filter(x => x.startsWith('forja-') && x !== C).map(x => caches.delete(x))))
     .then(() => self.clients.claim()));
 });
+// Al tocar un aviso, abrir la app.
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window' }).then(l => l.length ? l[0].focus() : self.clients.openWindow('./'))); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // La IA de la cámara pesa unos 20 MB: se baja una sola vez y se guarda aparte.
+  if (/\/ia\//.test(new URL(e.request.url).pathname)) return e.respondWith(caches.open('ia-forja-1').then(c => c.match(e.request).then(h => h || fetch(e.request).then(r => { if (r.ok) e.waitUntil(c.put(e.request, r.clone())); return r; }))));
   e.respondWith(fetch(e.request).then(r => {
     if (r.ok) { const copy = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(e.request, copy))); }
     return r;

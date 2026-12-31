@@ -19,7 +19,7 @@ const Son=(()=>{
   const aplica=()=>{if(!ctx||!buf||!quiere)return;if(!fuente){fuente=ctx.createBufferSource();fuente.buffer=buf;fuente.loop=true;fuente.loopStart=ANTES;fuente.loopEnd=ANTES+CICLO_S;fuente.connect(filtro);fuente.start(0,ANTES)}
     const[f,g]=NIVEL[quiere],t=ctx.currentTime;filtro.frequency.cancelScheduledValues(t);filtro.frequency.setTargetAtTime(f,t,.25);vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(g,t,.12)};
   document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend().catch(()=>{}):ctx.resume().catch(()=>{})});
-  return{
+  return{abrir,
     mudo:v=>{mudo=v;if(ctx)sal.gain.setTargetAtTime(v?0:1,ctx.currentTime,.03)},
     fx:(n,a)=>{if(mudo||!abrir())return;try{FX[n](a||0)}catch(e){}},
     baja:()=>{if(!mp3)mp3=fetch('musica.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{mp3=null})},
