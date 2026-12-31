@@ -1,7 +1,7 @@
 // Permite usar la app sin internet. Primero busca la versión nueva; si no hay red, usa la guardada.
-const C = 'forja-2';
+const C = 'forja-3';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'bienvenida.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {

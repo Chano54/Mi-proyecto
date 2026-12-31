@@ -5,6 +5,7 @@ App gratis de ejercicio con rangos por músculo: Bronce, Plata, Oro, Esmeralda, 
 - `index.html`: pantallas, rutinas y cálculo de rangos.
 - `figuras.js`: dibujo del cuerpo y animación de cada ejercicio.
 - `ejercicios.js`: explicación de los 36 ejercicios y frases motivadoras.
+- `bienvenida.js`: logo y preguntas de la primera vez. Las respuestas cambian el plan (series, descanso, días y largo de la rutina).
 - `sw.js` y `manifest.webmanifest`: permiten instalarla en el celular y usarla sin internet.
 - No usa servidor ni cuentas. Los datos se guardan en el celular de cada persona.
 
