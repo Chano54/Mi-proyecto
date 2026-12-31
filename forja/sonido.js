@@ -19,7 +19,7 @@ const Son=(()=>{
   const aplica=()=>{if(!ctx||!buf||!quiere)return;if(!fuente){fuente=ctx.createBufferSource();fuente.buffer=buf;fuente.loop=true;fuente.loopStart=ANTES;fuente.loopEnd=ANTES+CICLO_S;fuente.connect(filtro);fuente.start(0,ANTES)}
     const[f,g]=NIVEL[quiere],t=ctx.currentTime;filtro.frequency.cancelScheduledValues(t);filtro.frequency.setTargetAtTime(f,t,.25);vol.gain.cancelScheduledValues(t);vol.gain.setTargetAtTime(g,t,.12)};
   document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend().catch(()=>{}):ctx.resume().catch(()=>{})});
-  return{abrir,
+  return{abrir,callado:()=>mudo,
     mudo:v=>{mudo=v;if(ctx)sal.gain.setTargetAtTime(v?0:1,ctx.currentTime,.03)},
     fx:(n,a)=>{if(mudo||!abrir())return;try{FX[n](a||0)}catch(e){}},
     baja:()=>{if(!mp3)mp3=fetch('musica.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{mp3=null})},
@@ -28,3 +28,5 @@ const Son=(()=>{
       if(!abrir())return;if(buf)return aplica();Son.baja();if(mp3&&!mp3.listo){mp3.listo=1;mp3.then(d=>d&&new Promise((s,e)=>ctx.decodeAudioData(d,s,e))).then(b=>{if(b){buf=b;aplica()}}).catch(()=>{})}},
     estado:()=>({ctx:ctx&&ctx.state,suena:!!fuente,quiere,mudo,seg:buf&&buf.duration})
   }})();
+/* Voz del celular */
+const di=t=>{if(Son.callado())return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ \(.*\)/,''));u.lang='es-PE';const v=s.getVoices().find(x=>/^es/i.test(x.lang)&&/PE|MX|US|419/.test(x.lang))||s.getVoices().find(x=>/^es/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang}s.speak(u)}catch(e){}};
