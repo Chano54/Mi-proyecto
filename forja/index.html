@@ -430,7 +430,7 @@ requestAnimationFrame(anim);
 draw();
 /* Logo al abrir: completo la primera vez, corto después */
 {const s=$('#splash'),largo=obi===0;if(S.cur&&S.p)s.remove();else{s.className=largo?'':'corto';s.innerHTML=LOGO+'<b>FORJA</b>'+(largo?'<p>Tu fuerza tiene rango</p>':'');let ya=false;const fin=()=>{if(ya)return;ya=true;pasar(()=>{s.remove();if(largo){draw()}})};s.onclick=fin;setTimeout(fin,largo?2700:750)}}
-if('serviceWorker'in navigator&&/^http/.test(location.protocol)&&self===top)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+if('serviceWorker'in navigator&&/^http/.test(location.protocol)&&window.self===window.top)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
