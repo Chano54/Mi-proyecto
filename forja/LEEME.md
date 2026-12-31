@@ -4,8 +4,9 @@ App gratis de ejercicio con rangos por músculo: Bronce, Plata, Oro, Esmeralda, 
 
 - `index.html`: pantallas, rutinas y cálculo de rangos.
 - `figuras.js`: dibujo del cuerpo y animación de cada ejercicio.
-- `ejercicios.js`: explicación de los 36 ejercicios y frases motivadoras.
+- `ejercicios.js`: explicación de los 44 ejercicios y frases motivadoras.
 - `bienvenida.js`: logo y preguntas de la primera vez. Las respuestas cambian el plan (series, descanso, días y largo de la rutina).
+- `paquetes.js`: paquetes rápidos por zona y nivel, con su reloj. El tiempo total se calcula solo.
 - `camara.js` e `ia/`: cuenta repeticiones con la cámara dentro del celular. `ia/` es MediaPipe, de Google, con licencia Apache 2.0.
 - `sonido.js` y `musica.mp3`: efectos y música original hecha para la app (sin derechos de terceros).
 - `sw.js` y `manifest.webmanifest`: permiten instalarla en el celular y usarla sin internet.

@@ -86,7 +86,16 @@ sentlibre:{a:[98,69,2,104,70,100,132],b:[75,104,38,144,66,100,132]},
 zancadas:{a:[98,78,0,103,76,128,132],b:[98,100,2,104,98,128,132],l2:[64,127],t2b:PIEP},
 puente:{a:[102,128,-90,103,132,130,131],b:[97,106,-119.400,103,132,130,131],hd:0,hd2:29},
 curldesl:{a:[97,108,-117,103,132,154,131],b:[97,107,-118,103,132,122,131],hd:27},
-talones:{a:[100,68,0,105,69,100,132],b:[100,60,0,105,61,100,124],t:PIE,t2:[12,13]}
+talones:{a:[100,68,0,105,69,100,132],b:[100,60,0,105,61,100,124],t:PIE,t2:[12,13]},
+/* l2 y l2b: la otra pierna, cuando se mueve distinto. alza: cuánto suben los pies a mitad de camino */
+elevpier:{a:[96,128,-90,96,133,159,128],b:[96,128,-90,96,133,104,65],arco:'p',t:[4,-12],t2:[12,2]},
+bicicleta:{a:[100,126,-62,68,82,160,112],b:[100,126,-62,68,82,116,100],l2:[116,100],l2b:[160,112],t:[6,-11],t2b:[6,-11]},
+escalador:{a:[90.3,90,81.5,138,134,40,128],b:[90.3,90,81.5,138,134,90,126],l2:[90,126],l2b:[40,128],alza:12,t:PIEP,t2b:PIEP},
+barquito:{a:[92,126,-46,112,92,146,92],b:[92,126,-43,113,91,147,89],t:[9,-9]},
+superman:{a:[98,130,90,186,131,35,130],b:[98,129,74,180,96,37,113],t:[-12,3]},
+rodillas:{a:[100,68,0,122,58,100,132],b:[100,66,0,100,84,118,112],l2:[118,112],l2b:[100,132],t:PIE,t2b:PIE},
+jacks:{f:1,a:[68,20,70,9,132,0],b:[70,14,-22,36,129,0],arco:'b'},
+sentsalto:{a:[75,104,38,120,100,100,132],b:[100,56,0,92,92,98,119],t:PIE,t2:[7,11]}
 };
 const L={torso:44,bra:24,ant:23,mus:32,pan:32};
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -107,7 +116,7 @@ const equipo=(q,m,o)=>{const[x,y]=m.map(n1);
   if(q=='mochila')return`<path d="M${x-6} ${y+3}C${x-6} ${y-5} ${x+6} ${y-5} ${x+6} ${y+3}" stroke="#d8d3dc" stroke-width="2.500" fill="none"/><rect x="${x-11}" y="${y+2}" width="22" height="25" rx="7" fill="#8d8693"/><rect x="${x-7}" y="${y+13}" width="14" height="9" rx="3" fill="#6c6672"/>`;
   if(q=='cable')return`<path d="M${o.c[0]} ${o.c[1]}L${x} ${y}" stroke="#8d8693" stroke-width="2"/><circle cx="${x}" cy="${y}" r="4" fill="#d8d3dc"/>`;return''};
 const figura=(id,t,mus)=>{const o=POSE[id],M=m=>mus[m]?(mus[m]>=.85?F.mus:F.mus2):0;
-  const v=o.a.map((x,i)=>lerp(x,o.b[i],t));let s=o.p||'';const E=o.e||1;
+  const v=o.a.map((x,i)=>lerp(x,o.b[i],t)),sube=(o.alza||0)*Math.sin(Math.PI*t);v[6]-=sube;let s=o.p||'';const E=o.e||1;
   if(o.f){const cad=v[0],h=cad-44-v[5],hy=h;
     const br=z=>{const p=[100+17*z,hy];const f=(w,hh)=>ik([100+17,w],hh,L.bra,L.ant,o.e||-1);let g;if(o.arco)g=f(o.a[0]-44,[100+o.a[1],o.a[2]]).map((x,i)=>giro(x,f(o.b[0]-44,[100+o.b[1],o.b[2]])[i],t));else g=f(hy,[100+v[1],v[2]]);if(z<0)g=g.map(x=>Math.PI-x);return huesos(p,g,L.bra,L.ant)};
     for(const z of[-1,1]){const c=[100+7*z,cad],g=huesos(c,ik(c,[100+v[3]*z,v[4]],L.mus,L.pan,-z),L.mus,L.pan);s+=seg2(g[0],g[1],F.piel,13)+seg2(g[1],g[2],F.piel,10)+seg2(g[0],[lerp(g[0][0],g[1][0],.6),lerp(g[0][1],g[1][1],.6)],F.short,15)+seg2([g[2][0],g[2][1]+1],[g[2][0]+3*z,g[2][1]+(o.aire?6:4)],F.zap,8)}
@@ -122,7 +131,7 @@ const figura=(id,t,mus)=>{const o=POSE[id],M=m=>mus[m]?(mus[m]>=.85?F.mus:F.mus2
   const br=huesos(H,ang(3,hombroDe,L.bra,L.ant,E,o.arco=='b'),L.bra,L.ant),pi=huesos(C,ang(5,c=>c,L.mus,L.pan,-1,o.arco=='p'),L.mus,L.pan);
   const T1=o.t||PIE,T2=o.t2||T1,T=[lerp(T1[0],T2[0],t),lerp(T1[1],T2[1],t)];
   const pierna=(g,T,dx,p,sh)=>{const m=q=>[q[0]+dx,q[1]-(dx?1:0)];const[a,b,c]=g.map(m);const l=Math.hypot(...T);return seg2(a,b,p,14)+seg2(b,c,p,10)+seg2(a,[lerp(a[0],b[0],.58),lerp(a[1],b[1],.58)],sh,16)+seg2([c[0]+T[0]*-.1,c[1]+T[1]*.45],[c[0]+T[0]*(l-2)/l,c[1]+T[1]*.8],F.zap,7)};
-  const g2=o.l2?huesos(C,ik(C,o.l2,L.mus,L.pan,-1),L.mus,L.pan):pi;
+  const g2=o.l2?huesos(C,ik(C,o.l2b?o.l2.map((x,i)=>lerp(x,o.l2b[i],t)-(i?sube:0)):o.l2,L.mus,L.pan,-1),L.mus,L.pan):pi;
   s+=pierna(g2,o.l2?o.t2b:T,o.l2?0:4,F.piel2,F.short2);
   /* brazo de atrás */
   s+=`<g transform="translate(4 -1)">${seg2(br[0],br[1],F.piel2,9)+seg2(br[1],br[2],F.piel2,7)}</g>`;
@@ -145,5 +154,5 @@ const figura=(id,t,mus)=>{const o=POSE[id],M=m=>mus[m]?(mus[m]>=.85?F.mus:F.mus2
   s+=seg2(H,[lerp(H[0],br[1][0],.12),lerp(H[1],br[1][1],.12)],M('hombros')||F.polo,12)+`<circle cx="${n1(br[2][0])}" cy="${n1(br[2][1])}" r="4.500" fill="${F.piel}"/>`;
   return s};
 /* Ejercicios de piso: el cuadro grande se recorta para no dejar aire arriba */
-const BAJO=['banca','bancadb','curlpierna','hipthrust','flexiones','pike','plancha','crunch','puente','curldesl'];
+const BAJO=['banca','bancadb','curlpierna','hipthrust','flexiones','pike','plancha','crunch','puente','curldesl','elevpier','bicicleta','escalador','barquito','superman'];
 const cuadro=(id,t,mus,label)=>`<svg viewBox="${label&&BAJO.includes(id)?'6 24 188 118':'6 -44 188 186'}"${label&&BAJO.includes(id)?' class="bajo"':''} ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${PISO}<g>${figura(id,t,mus)}</g></svg>`;
