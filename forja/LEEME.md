@@ -2,7 +2,9 @@
 
 App gratis de ejercicio con rangos por músculo: Bronce, Plata, Oro, Esmeralda, Rubí, Diamante y Leyenda, cada uno con niveles III, II y I.
 
-- `index.html`: toda la app (diseño, ejercicios, rutinas y cálculo de rangos).
+- `index.html`: pantallas, rutinas y cálculo de rangos.
+- `figuras.js`: dibujo del cuerpo y animación de cada ejercicio.
+- `ejercicios.js`: explicación de los 36 ejercicios y frases motivadoras.
 - `sw.js` y `manifest.webmanifest`: permiten instalarla en el celular y usarla sin internet.
 - No usa servidor ni cuentas. Los datos se guardan en el celular de cada persona.
 
