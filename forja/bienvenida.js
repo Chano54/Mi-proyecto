@@ -11,7 +11,13 @@ const PREG=[
 {k:'sex',t:'¿Con qué tabla de fuerza te medimos?',s:'Los límites de cada rango son distintos.',o:[['h','Hombre'],['m','Mujer']]},
 {k:'cuerpo',t:'Tu peso y tu talla',s:'Tu rango compara tu fuerza con tu peso.'},
 {k:'target',t:'¿A qué peso quieres llegar?'},
+{k:'reto',t:'¿Cuántas flexiones seguidas te salen?',s:'Con esto sale tu primer rango. Si puedes, haz la prueba ahora.'},
+{k:'rango'},
 {k:'plan'}
 ];
 const FRENO={tiempo:'Como tienes poco tiempo, tus rutinas son de solo 4 ejercicios.',nose:'No tienes que saber nada: cada ejercicio trae su animación y sus pasos.',aburre:'Para que no lo dejes, cada marca te acerca al siguiente rango.',pena:'Todos empezamos en Bronce. Ve a tu ritmo, aquí nadie te mira.'};
 const LOGO='<svg class="logo" viewBox="0 0 38 42" aria-hidden="true"><path class="l1" d="M19 1 36 11 19 21 2 11z" fill="#efb92f"/><path class="l2" d="M2 11 19 21v20L2 31z" fill="#e6385a"/><path class="l3" d="M36 11 19 21v20l17-10z" fill="#861630"/></svg>';
+/* Gema en bruto que la persona forja a golpes: de piedra a gema en 3 golpes */
+const FORJADO=[['#5d5863','#48434e','#36323b'],['#a5552a','#7c3518','#54200d'],['#f07a2c','#c9431c','#8a2412'],['#efb92f','#e6385a','#861630']];
+const gemaForja=n=>{const c=FORJADO[n];return `<svg class="logo" viewBox="0 0 38 42" aria-hidden="true"><path d="${n?'M19 1 36 11 19 21 2 11z':'M17 3 33 9 21 20 4 13z'}" fill="${c[0]}"/><path d="${n>1?'M2 11 19 21v20L2 31z':'M4 13 21 20 18 38 2 29z'}" fill="${c[1]}"/><path d="${n>1?'M36 11 19 21v20l17-10z':'M33 9 21 20 18 38 35 30z'}" fill="${c[2]}"/></svg>`};
+const MARTILLO='<svg id="mart" viewBox="0 0 80 80" aria-hidden="true"><path d="M34 40 70 76" stroke="#8b5a35" stroke-width="8" stroke-linecap="round"/><path d="M8 40 40 8l14 14-32 32z" fill="#b9b3bf"/><path d="M8 40 40 8l5 5-32 32z" fill="#e6e1ea"/></svg>';
