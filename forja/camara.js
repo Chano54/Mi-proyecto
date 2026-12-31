@@ -13,7 +13,13 @@ dominadas:{j:BRAZO,de:140,a:85,vista:'de frente o de espaldas',corta:'Sube más'
 curldb:{j:BRAZO,de:140,a:75,corta:'Sube más'},
 sentlibre:{j:PIERNA,de:155,a:110,corta:'Baja más'},sentadilla:{j:PIERNA,de:155,a:110,corta:'Baja más'},
 puente:{j:TRONCO,de:135,a:160,echado:1,corta:'Sube más la cadera'},
-plancha:{j:TRONCO,quieto:150,acostado:1,echado:1}
+plancha:{j:TRONCO,quieto:150,acostado:1,echado:1},
+/* ve: puntos que tienen que verse, si no son los de j. */
+/* mueve: aquí el ángulo no se ve bien, así que se mide cuánto sube o baja el cuerpo desde donde empezó.
+   p: puntos que se miran. ref: tramo del cuerpo con el que se compara. s: 1 sube, -1 baja. de/a: parte de ese tramo */
+remoinv:{j:BRAZO,mueve:{p:['hombro'],ref:['hombro','cadera'],s:1},de:.12,a:.42,acostado:1,echado:1,ve:['hombro','cadera'],corta:'Sube más el pecho'},
+pike:{j:BRAZO,mueve:{p:['hombro'],ref:['hombro','cadera'],s:-1},de:.05,a:.16,uve:1,echado:1,ve:['hombro','cadera'],corta:'Baja más la cabeza'},
+talones:{j:PIERNA,mueve:{p:['hombro','cadera'],ref:['hombro','tobillo'],s:1},de:.01,a:.036,parado:1,extra:['hombro'],corta:'Sube más los talones'}
 };
 const angulo=(a,b,c)=>{const x=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x),g=Math.abs(x*180/Math.PI);return g>180?360-g:g};
 /* Cuenta una repetición solo si se hace el recorrido completo: ida y vuelta */
@@ -76,21 +82,27 @@ const Cam=(()=>{
   /* Puntos corregidos por la forma de la imagen, para que los ángulos salgan bien */
   const pt=(l,i,cv)=>({x:l[i].x*cv.width,y:l[i].y*cv.height});
   const contar=({id,nombre,alFin,sale,fig})=>{const c=CAM[id],q=c.quieto,vista=c.vista||'de costado';
-    abre({titulo:nombre,fig,audio:!q,[c.echado?'echado':'junto']:[...c.j,...(c.extra||[])],boton:'Prender la cámara',sale,nota:`El video y el sonido no se graban ni salen de tu celular.${q?'':' El micrófono solo sirve para notar cuándo te empieza a costar.'}`,
+    abre({titulo:nombre,fig,audio:!q,[c.echado?'echado':'junto']:c.ve||[...c.j,...(c.extra||[])],boton:'Prender la cámara',sale,nota:`El video y el sonido no se graban ni salen de tu celular.${q?'':' El micrófono solo sirve para notar cuándo te empieza a costar.'}`,
       pasos:['Apoya el celular parado contra algo firme, a unos 2 o 3 metros.',`Ponte ${vista}, para que la cámara te vea completo.`,q?'Ponte en posición. El tiempo corre solo mientras tengas el cuerpo recto.':'Ponte en posición y empieza cuando escuches el sonido. Cuento solo las completas.','Toca Parar al acabar. Si te detienes 8 segundos, termino yo.'],
-      corre:({msg,num,boton,cv,cerrar})=>{const k=new Contador(c);let lado=0,listo=0,va=false,ultRep=0,ultMal=0,voz=0,sordo=0,prev=0,aviso=0,visto=0;
+      corre:({msg,num,boton,cv,cerrar})=>{const k=new Contador(c);let lado=0,listo=0,va=false,ultRep=0,ultMal=0,voz=0,sordo=0,prev=0,aviso=0,visto=0,B=[],cero=null,largo=1;
         const fin=()=>{const n=q?Math.floor(k.seg):k.n,duro=q?0:esfuerzo(k.reps);cerrar();n?Son.fx('gana'):0;alFin(n,duro)};boton.onclick=fin;boton.hidden=false;num(q?'0 s':'0');
         return(l,t)=>{const dt=prev?Math.min(200,t-prev):0;prev=t;if(va){const x=nivel();if(t>sordo&&x>voz)voz=x}
           if(va&&!q&&k.n&&t-ultRep>8000)return fin();if(va&&q&&k.seg>=1&&t-ultRep>4000)return fin();
           if(l)visto=t;if(!l){pinta(cv,null);listo=0;return t-visto>1500?msg('No te veo bien. Prueba con más luz o cambia un poco el ángulo'):0}
-          const nec=[...c.j,...(c.extra||[])],vis=s=>nec.reduce((a,p)=>a+(l[LADO[p][s]].visibility||0),0)/nec.length;if(vis(1-lado)>vis(lado)+.12)lado=1-lado;
+          const nec=c.ve||[...c.j,...(c.extra||[])],vis=s=>nec.reduce((a,p)=>a+(l[LADO[p][s]].visibility||0),0)/nec.length;if(vis(1-lado)>vis(lado)+.12)lado=1-lado;
           const ix=c.j.map(p=>LADO[p][lado]),falta=nec.find(p=>{const o=l[LADO[p][lado]];return(o.visibility||0)<.4||o.x<-.02||o.x>1.02||o.y<-.02||o.y>1.02});
           if(falta){pinta(cv,l);listo=0;if(t-aviso>900)msg('Aléjate un poco: no veo '+NOMBRE[falta]);return}
-          const a=angulo(...ix.map(i=>pt(l,i,cv)));
+          const P=p=>pt(l,LADO[p][lado],cv),mv=c.mueve,alto=mv&&mv.p.reduce((x,p)=>x+P(p).y,0)/mv.p.length,a=mv?(cero==null?0:(cero-alto)*mv.s/largo):angulo(...ix.map(i=>pt(l,i,cv)));
+          if(c.uve&&!va&&P('cadera').y>P('hombro').y){pinta(cv,l);listo=0;return msg('Sube la cadera, como una V al revés')}
+          if(c.parado&&Math.abs(P('hombro').x-P('cadera').x)>Math.abs(P('hombro').y-P('cadera').y)*.5){pinta(cv,l);listo=0;return msg('Párate derecho')}
           if(c.acostado){const h=pt(l,LADO.hombro[lado],cv),d=pt(l,LADO.cadera[lado],cv);if(Math.abs(h.y-d.y)>Math.abs(h.x-d.x)*1.1){pinta(cv,l);listo=0;return msg(va?'Vuelve a la posición':'Ponte en posición, de costado a la cámara')}}
           if(q){const ok=a>=q;pinta(cv,l,ix,ok);if(ok){if(!va){va=true;Son.fx('tic')}k.seg+=dt/1000;ultRep=t;msg('Muy bien, cuerpo recto')}else msg(va?'Endereza la cadera':'Pon el cuerpo recto');return num(Math.floor(k.seg)+' s')}
+          if(!va&&mv){/* 1 segundo quieto para saber desde qué altura empieza */
+            const g=mv.ref.map(P),L=Math.hypot(g[0].x-g[1].x,g[0].y-g[1].y);pinta(cv,l,ix,true);B=B.filter(b=>t-b.t<1000);B.push({t,y:alto,L});
+            if(t-B[0].t<800)return msg('Quieto ahí un momento');const Y=B.map(b=>b.y).sort((x,y)=>x-y);if(Y[Y.length-1]-Y[0]>L*Math.max(.012,c.de*.6))return msg('Quieto ahí un momento');
+            cero=Y[Y.length>>1];largo=B.map(b=>b.L).sort((x,y)=>x-y)[B.length>>1];va=true;ultRep=t;sordo=t+500;Son.fx('aviso');return msg('¡Empieza!')}
           if(!va){const p=(a-c.de)/(c.a-c.de);pinta(cv,l,ix,p<=.1);if(p>.1){listo=0;return msg('Ponte en la posición inicial')}listo=listo||t;if(t-listo<900)return msg('Quieto ahí un momento');va=true;ultRep=t;sordo=t+500;Son.fx('aviso');return msg('¡Empieza!')}
-          const ev=k.push(a,t);pinta(cv,l,ix,k.fuera);
+          if(mv&&Math.abs(a)<c.de)cero+=(alto-cero)*.03;const ev=k.push(a,t);pinta(cv,l,ix,k.fuera);
           if(ev=='rep'){k.reps[k.reps.length-1].v=voz;voz=0;ultRep=t;sordo=t+450;num(k.n);Son.fx('paso',(k.n-1)%7);aviso=t;msg(k.n%5?'¡Bien!':'¡'+k.n+'! Sigue así');$c('#cn').animate&&$c('#cn').animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:220})}
           else if(ev=='corta'){ultMal=t;aviso=t;msg(c.corta+': esa no contó')}}}})};
   const cuerpo=({kg,h,alFin,sale})=>abre({titulo:'Tu tipo de cuerpo',masc:true,boton:'Prender la cámara',sale,

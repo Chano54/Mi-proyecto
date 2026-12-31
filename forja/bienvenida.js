@@ -11,10 +11,9 @@ const PREG=[
 {k:'name',t:'¿Cómo te llamas?',s:'Así te voy a saludar.'},
 {k:'sex',t:'¿Con qué tabla de fuerza te medimos?',s:'Los límites de cada rango son distintos.',o:[['h','Hombre'],['m','Mujer']]},
 {k:'cuerpo',t:'Tu peso y tu talla',s:'Tu rango compara tu fuerza con tu peso.'},
+{k:'estado',t:'¿Cómo está tu peso?',s:'Los kilos son para tu talla. Te marqué el que te sale; cámbialo si no te representa.'},
 {k:'tipo',t:'¿Cuál se parece más a tu cuerpo?'},
 {k:'target',t:'¿A qué peso quieres llegar?'},
-{k:'reto',t:'¿Cuántas flexiones seguidas te salen?',s:'Con esto sale tu primer rango. Si puedes, haz la prueba ahora.'},
-{k:'rango'},
 {k:'plan'}
 ];
 const FRENO={tiempo:'Como tienes poco tiempo, tus rutinas son de solo 4 ejercicios.',nose:'No tienes que saber nada: cada ejercicio trae su animación y sus pasos.',aburre:'Para que no lo dejes, cada marca te acerca al siguiente rango.',pena:'Todos empezamos en Bronce. Ve a tu ritmo, aquí nadie te mira.',cansado:'Los días que llegues cansado, haz solo la mitad. Eso también cuenta.',nada:'Aquí ves tu avance en cada serie: tu cuerpo se va pintando con tu fuerza.',solo:'Forja te acompaña: te muestra cada ejercicio y cuenta tus repeticiones con la cámara.',plata:'Forja es gratis, y puedes subir de rango sin pagar un gimnasio.'};
@@ -26,6 +25,9 @@ const MARTILLO='<svg id="mart" viewBox="0 0 80 80" aria-hidden="true"><path d="M
 const SERIES={nunca:2,cero:2,vuelvo:2,aveces:3,medio:3,pro:4,exp:4};
 /* Tipos de cuerpo: guía para dar un consejo, no una etiqueta. x: ancho del dibujo */
 const TIPO={ecto:['Ectomorfo','Delgado, hombros angostos. Le cuesta subir de peso.','Come suficiente y descansa bien: así tu músculo crece.',.84],meso:['Mesomorfo','Atlético, hombros anchos. Gana músculo con facilidad.','Sube el peso poco a poco y vas a notar cambios rápido.',1],endo:['Endomorfo','Ancho, cintura gruesa. Suele tener buena fuerza.','Suma caminatas a tus pesas y aprovecha tu fuerza.',1.2]};
+/* Estado de peso según el índice de masa corporal (tabla de la OMS para adultos): [nombre, desde, hasta, consejo] */
+const ESTADO={del3:['Delgadez severa',0,16,'Tu peso está muy por debajo de lo sano. Ve a un médico antes de entrenar fuerte: primero toca recuperar peso.'],del2:['Delgadez moderada',16,17,'Haz pesas suaves, casi nada de cardio y come más. Un médico o nutricionista te puede ayudar a subir bien.'],del1:['Delgadez leve',17,18.5,'Dale prioridad a las pesas, haz poco cardio y come un poco más en cada comida.'],normal:['Peso normal',18.5,25,'Estás en un buen punto de partida: mantén el orden y sube de a pocos.'],sobre:['Sobrepeso',25,30,'Combina tus pesas con caminatas de 30 minutos los días libres.'],ob1:['Obesidad grado 1',30,35,'Empieza sin saltos: pesas y caminatas cuidan mejor tus rodillas.'],ob2:['Obesidad grado 2',35,40,'Empieza suave y sin saltos. Pide el visto bueno de un médico antes de exigirte al máximo.'],ob3:['Obesidad grado 3',40,999,'Empieza con caminatas y ejercicios suaves. Habla con un médico antes de exigirte al máximo.']};
+const estadoDe=(kg,h)=>{const m=kg/(h/100)**2;return Object.keys(ESTADO).find(k=>m<ESTADO[k][2])};
 const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'],LETRA='LMMJVSD';
 /* Días repartidos para descansar entre entrenamientos, según cuántos quiera */
 const REPARTO={1:[0],2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
