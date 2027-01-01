@@ -816,6 +816,20 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Por qué puede ayudarte a avanzar más rápido|Why it can help you progress faster
+A todo lo gratis se le suma esto:|On top of everything free, you get:
+Refuerzo donde más te falta|Extra work where you need it most
+Una rutina que sube contigo|A routine that grows with you
+Las series suben de a pocos y cada 4 semanas hay una suave para recuperarte.|Sets go up little by little, with an easy week every 4 weeks to recover.
+Tus días, no los de todos|Your days, not everyone's
+Sabes qué te frena|You know what's holding you back
+Ves a qué ritmo subes y qué músculo te está atrasando.|See how fast you're improving and which muscle is slowing you down.
+Paquetes sin límite|Unlimited packs
+Si un día tienes ganas de más, no esperas a mañana.|If you want more one day, you don't wait until tomorrow.
+2 protectores de racha al mes|2 streak protectors a month
+Un mal día no te hace empezar de cero.|One bad day doesn't send you back to zero.
+Y encima, sin anuncios|And on top of that, no ads
+Entrenas y ves tu resultado al toque.|You train and see your result right away.
 3 días de entrenamiento y 1 de descanso|3 training days and 1 rest day
 Tus días se usan en el plan personalizado. El plan gratis es igual para todos: 3 días de entrenamiento y 1 de descanso.|Your days are used in the personalized plan. The free plan is the same for everyone: 3 training days and 1 rest day.
 Es un cálculo con tus datos, no una promesa. Con el plan personalizado tú eliges tus días y todo se arma a tu medida.|This is an estimate from your data, not a promise. With the personalized plan you choose your days and everything is built around you.
@@ -828,6 +842,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
   ['Llega a (.+) entre el (.+) y el (.+)','Reach [1] between [2] and [3]'],['Nota el cambio entre el (.+) y el (.+)','Notice the change between [1] and [2]'],['De (.+) a (.+): mira en qué fecha puedes llegar\\.','From [1] to [2]: see what date you could get there.'],['De (.+) a (.+), semana a semana\\.','From [1] to [2], week by week.'],
+  ['De (\\d+) a (\\d+) semanas con tu plan\\.','[1] to [2] weeks with your plan.'],['Más trabajo para (.+), para que no te frenen\\.','More work for {1}, so they don\'t hold you back.'],
   ['Refuerzo para (.+)\\.','Extra work for {1}.'],['Entrenas todos los días, sin descanso, con lo que tienes: (.+)\\.','You train every day, no rest days, with what you have: {1}.'],['Entrenas (.+), con lo que tienes: (.+)\\.','You train on {1}, with what you have: {2}.'],['Ahorras (\\d+)%','You save [1]%'],['Son (\\$[\\d.]+) al mes\\. El precio tachado es lo que pagarías mes a mes\\.',"That's [1] a month. The crossed-out price is what you'd pay month by month."],
   ['Día (\\d+), semana (\\d+) de (\\d+)','Day [1], week [2] of [3]'],['Día (\\d+) completo','Day [1] complete'],['Día (\\d+): (.+)','Day [1]: {2}'],['Día (\\d+)','Day [1]'],['Empezar el día (\\d+)','Start day [1]'],['Semana (\\d+)','Week [1]'],['Terminaste tus (\\d+) semanas','You finished your [1] weeks'],['(\\d+) semanas, desde hoy\\. Hoy es tu día 1\\.','[1] weeks, starting today. Today is your day 1.'],
   ['Sumé (.+) para reforzar (.+), uno de tus puntos más bajos\\.','I added {1} to strengthen your {2}, one of your weakest spots.'],['Al terminar, camina (\\d+) minutos a paso rápido\\.','When you finish, walk briskly for [1] minutes.'],
