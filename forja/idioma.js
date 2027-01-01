@@ -223,7 +223,7 @@ Los pesos son para tu talla. Te marqué el que te sale; cámbialo si no te repre
 ¿A qué peso quieres llegar?|What weight do you want to reach?
 Tu cuerpo tiene rango|Your body has a rank
 Cada músculo sube por separado. Cuanto más fuerte, mejor su color.|Each muscle ranks up on its own. The stronger it is, the better its color.
-Aprende cada ejercicio|Learn every exercise
+Entrena donde sea|Train anywhere
 Ejercicio en movimiento|Exercise in motion
 De Bronce a Leyenda|From Bronze to Legend
 La cámara cuenta tus repeticiones y te da tu rango. Gratis.|The camera counts your reps and gives you your rank. Free.
@@ -1088,7 +1088,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   ['Seguir mi prueba \\((\\d) de 8\\)','Continue my test ([1] of 8)'],['(\\d+) de 12 con rango\\. Los que faltan bajan tu rango general: prueba con (.+)\\.','[1] of 12 ranked. The missing ones lower your overall rank: try {2}.'],
   ['Hoy entrenas a las ([\\d:]+)\\.','You train today at [1].'],['Hoy descansas\\. Mañana entrenas a las ([\\d:]+)\\.','Rest day today. You train tomorrow at [1].'],['Hoy descansas\\. El (\\S+) entrenas a las ([\\d:]+)\\.','Rest day today. You train on {1} at [2].'],
   ['Ejercicio (\\d+) de (\\d+)','Exercise [1] of [2]'],['Mide (.+?)\\. (.+)','Measures {1}. {2}'],['Animación: (.+)','Animation: {1}'],['(\\d+) de (\\d+)','[1] of [2]'],['(\\d+) a (\\d+)','[1] to [2]'],
-  ['(\\d+) ejercicios con movimiento y pasos claros, para casa o gimnasio\\.','[1] animated exercises with clear steps, for home or gym.'],['(.+), tu plan está listo','[1], your plan is ready'],['Empiezas con (.+)','You start with {1}'],
+  ['En tu casa sin equipo, en el gimnasio o en el parque\\. (\\d+) ejercicios con movimiento y pasos claros\\.','At home with no equipment, at the gym or in the park. [1] animated exercises with clear steps.'],['(.+), tu plan está listo','[1], your plan is ready'],['Empiezas con (.+)','You start with {1}'],
   ['(.+)\\. (\\d+) ejercicios, (\\d+) series de cada uno','{1}. [2] exercises, [3] sets each'],['(\\d+) ejercicios, (\\d+) series de cada uno','[1] exercises, [2] sets each'],['(\\d+) segundos de descanso','[1] seconds of rest'],
   ['(?:A las (.+?)\\. )?Meta: (.+?), de ([\\d.,]+) a ([\\d.,]+) (kg|lb)',(a,h,m,x,y,u)=>`${h?'At '+tr(h)+'. ':''}Goal: ${tr(m)}, from ${x} to ${y} ${u}`],['A las (.+?)\\. Meta: (.+)','At {1}. Goal: {2}'],['Meta: (.+)','Goal: {1}'],['Todos los días','Every day'],
   ['A las (.+)','At {1}'],['(.+), a las (.+)\\.','{1}, at {2}.'],['A esa hora estás ocupado\\. Lo acomodé: (.+)\\.',"You're busy at that time. I moved it: {1}."],['[\\d:]{5} \\(.+\\)',a=>a.replace(/\(([^)]+)\)/g,(x,d)=>'('+tr(d)+')').replace(/\) y /g,') and ')],['Sigue (.+)','Next: {1}'],
