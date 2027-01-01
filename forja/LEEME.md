@@ -4,6 +4,8 @@ App gratis de ejercicio con rangos por músculo: Bronce, Plata, Oro, Esmeralda, 
 
 - `index.html`: pantallas, rutinas y cálculo de rangos.
 - `figuras.js`: dibujo del cuerpo y animación de cada ejercicio.
+- `comida.js`: alimentos, platos y recetas. `fotos/`: foto de cada uno, `fotos/lista.js` dice cuáles hay y `fotos/creditos.html` quién tomó cada una.
+- `escaner.js`: lector de código de barras. Pregunta los datos a Open Food Facts. `ia/zxing.js` es el lector ZXing (licencia Apache 2.0), para celulares que no traen uno.
 - `ejercicios.js`: explicación de los 44 ejercicios y frases motivadoras.
 - `bienvenida.js`: logo y preguntas de la primera vez. Las respuestas cambian el plan (series, descanso, días y largo de la rutina).
 - `paquetes.js`: paquetes rápidos por zona y nivel, con su reloj. El tiempo total se calcula solo.

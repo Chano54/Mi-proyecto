@@ -1,7 +1,7 @@
 /* Términos y política de privacidad. Se leen dentro de la app y en terminos.html y privacidad.html.
    LEGAL_V: si un cambio es importante, súbelo y Forja vuelve a pedir que se acepte.
    CORREO: correo de soporte. Mientras esté vacío no se muestra nada de contacto. */
-const LEGAL_V=1,CORREO='';
+const LEGAL_V=2,CORREO='';
 const LEGAL={
 terminos:{es:['Términos y condiciones',[
 ['Qué es Forja','Una app para entrenar, ver tu rango por músculo y seguir tu avance. Al usarla aceptas estos términos.'],
@@ -25,9 +25,9 @@ privacidad:{es:['Política de privacidad',[
 ['En corto','Tus datos se guardan en tu celular. Forja no tiene cuentas, no tiene anuncios y no vende tus datos.'],
 ['Qué guardas en Forja','Tu nombre o apodo, sexo, talla, peso, metas, estado de peso y tipo de cuerpo, tu horario, tus marcas, tus entrenamientos, tu edad si la pones, lo que comes y el agua que tomas, y los resúmenes que te mandan tus amigos. Se usan solo para armar tu plan, tus rangos y tus recordatorios.'],
 ['Dónde se guardan','En la memoria del navegador o de la app, en tu propio celular. No los recibimos en ningún servidor. Por eso, si borras los datos del navegador, se pierden.'],
-['La cámara','Cuenta tus repeticiones, mira tu forma y mide tu vaso de agua. Todo se calcula dentro del celular: no grabamos, no guardamos y no enviamos el video. Solo se prende si das permiso.'],
+['La cámara','Cuenta tus repeticiones, mira tu forma y mide tu vaso de agua. Todo se calcula dentro del celular: no grabamos, no guardamos y no enviamos el video. Solo se prende si das permiso. Si le tomas foto a tu comida, esa foto sí se guarda, pero en tu celular.'],
 ['Lo que compartes tú','Si mandas tu link a un amigo, ese link lleva tu nombre, tus rangos, tus mejores marcas y tu semana de entrenamiento. Nunca lleva tu peso. Si agregas tus horarios a un calendario, los guarda ese calendario.'],
-['Otras empresas','La página está alojada en GitHub y usa letras de Google. Como en cualquier página web, ellos ven datos de tu conexión, como tu dirección IP. No les mandamos tus datos de Forja.'],
+['Otras empresas','La página está alojada en GitHub y usa letras de Google. Como en cualquier página web, ellos ven datos de tu conexión, como tu dirección IP. No les mandamos tus datos de Forja. Si escaneas un código de barras, mandamos solo ese número a Open Food Facts, una base de datos abierta, para saber qué producto es.'],
 ['Ver, llevarte o borrar tus datos','En Perfil puedes copiar todos tus datos o borrarlos con "Borrar todo y empezar de cero". Se borran al instante.'],
 ['Menores','Forja es para personas de 14 años o más.'],
 ['Si esto cambia','Si más adelante hay cuentas, anuncios o pagos, cambiaremos esta política y te pediremos permiso otra vez antes de usar tus datos de otra forma.']]],
@@ -35,9 +35,9 @@ en:['Privacy policy',[
 ['In short','Your data is stored on your phone. Forja has no accounts, no ads and does not sell your data.'],
 ['What you store in Forja','Your name or nickname, sex, height, weight, goals, weight status and body type, your schedule, your records, your workouts, your age if you enter it, what you eat and drink, and the summaries your friends send you. They are only used to build your plan, your ranks and your reminders.'],
 ['Where it is stored','In the memory of the browser or app, on your own phone. We do not receive it on any server. That is why it is lost if you clear your browser data.'],
-['The camera','It counts your reps, looks at your form and measures your glass of water. Everything is calculated on the phone: we do not record, store or send the video. It only turns on if you allow it.'],
+['The camera','It counts your reps, looks at your form and measures your glass of water. Everything is calculated on the phone: we do not record, store or send the video. It only turns on if you allow it. If you take a photo of your food, that photo is stored, but only on your phone.'],
 ['What you share','If you send your link to a friend, it contains your name, your ranks, your best records and your training week. It never contains your weight. If you add your schedule to a calendar, that calendar stores it.'],
-['Other companies','The page is hosted on GitHub and uses Google fonts. As with any web page, they see connection data such as your IP address. We do not send them your Forja data.'],
+['Other companies','The page is hosted on GitHub and uses Google fonts. As with any web page, they see connection data such as your IP address. We do not send them your Forja data. If you scan a barcode, we send only that number to Open Food Facts, an open database, to find out which product it is.'],
 ['See, take or delete your data','In Profile you can copy all your data or delete it with "Delete everything and start over". It is deleted instantly.'],
 ['Minors','Forja is for people aged 14 or older.'],
 ['If this changes','If there are accounts, ads or payments later on, we will change this policy and ask for your permission again before using your data in any other way.']]]}};

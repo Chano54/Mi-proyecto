@@ -818,6 +818,76 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Escanear comida|Scan food
+Escanear|Scan
+Código de barras|Barcode
+Para productos con etiqueta: yogur, galletas, atún. Sale con sus calorías.|For packaged products: yogurt, cookies, tuna. You get the calories.
+Foto de mi plato|Photo of my plate
+Guardas la foto y eliges qué es. Todavía no lo reconozco solo.|You save the photo and choose what it is. I can't recognize it on my own yet.
+Prendiendo la cámara|Turning on the camera
+Escribir el número|Type the number
+Pon el código dentro del marco|Place the barcode inside the frame
+Acércalo un poco y busca más luz|Move it a little closer and find more light
+También puedes escribir los números que están debajo de las barras.|You can also type the numbers below the bars.
+No pude bajar el lector|I couldn't download the reader
+Revisa tu internet y vuelve a intentar, o escribe los números que están debajo de las barras.|Check your internet and try again, or type the numbers below the bars.
+Buscando el producto|Looking for the product
+Borrar de mis productos|Remove from my products
+Escribe el número|Type the number
+Son los 8, 12 o 13 números debajo de las barras.|They are the 8, 12 or 13 numbers below the bars.
+Número del código de barras|Barcode number
+Buscar|Search
+Ese número no cuadra. Revísalo|That number doesn't add up. Check it
+Ese producto no está|That product isn't listed
+No hay conexión|No connection
+Le faltan datos|Some data is missing
+La lista la llena gente de todo el mundo y faltan varios de aquí. Puedes copiar la etiqueta una vez y Forja lo recuerda.|The list is filled in by people around the world and some products are missing. Copy the label once and Forja remembers it.
+No pude buscar el producto. Puedes copiar la etiqueta una vez y Forja lo recuerda.|I couldn't look up the product. Copy the label once and Forja remembers it.
+En 100 g o 100 ml tiene|In 100 g or 100 ml it has
+Calorías (kcal)|Calories (kcal)
+Proteína (g)|Protein (g)
+Carbohidratos (g)|Carbs (g)
+Grasa (g)|Fat (g)
+¿Cuánto trae una porción, en gramos?|How many grams is one serving?
+Guardar producto|Save product
+Ponle un nombre|Give it a name
+Revisa los números de la etiqueta|Check the numbers on the label
+La porción va de 1 a 1000 gramos|The serving must be 1 to 1000 grams
+Tu foto|Your photo
+¿Qué es?|What is it?
+Todavía no reconozco la comida sola. Búscala abajo y tu foto se queda guardada con ella.|I can't recognize food on my own yet. Find it below and your photo is saved with it.
+Quitar la foto|Remove the photo
+¿Borrar este producto? Lo que ya anotaste se queda.|Remove this product? What you already logged stays.
+No pude abrir esa foto. Prueba con otra|I couldn't open that photo. Try another one
+Escanear tu comida: código de barras y foto|Scan your food: barcode and photo
+Escanear en vez de escribir|Scan instead of typing
+Lees el código de barras de un producto y sale con sus calorías.|Read a product's barcode and get its calories.
+Listo por hoy|Done for today
+Toca descansar|Rest day
+Ya hiciste lo de hoy. Come bien y duerme.|You did today's work. Eat well and sleep.
+El músculo crece cuando paras.|Muscle grows when you stop.
+Vamos|Let's go
+¿Qué comiste?|What did you eat?
+1 porción|1 serving
+Novedades|What's new
+Cómo va creciendo Forja, versión por versión.|How Forja keeps growing, version by version.
+Comida de verdad|Real food
+Fotos reales de la comida, lector de código de barras y productos que guardas tú.|Real food photos, a barcode reader and products you save yourself.
+Dibujos nuevos|New drawings
+El cuerpo y los ejercicios, dibujados otra vez desde cero, en hombre y en mujer.|The body and the exercises, redrawn from scratch, for men and women.
+Comida y Forja Plus|Food and Forja Plus
+Menú del día con platos peruanos, recetas y el plan personalizado.|Daily menu with Peruvian dishes, recipes and the personalized plan.
+Cámara más estricta|Stricter camera
+Revisa tu cuerpo completo antes de contar una repetición.|It checks your whole body before counting a rep.
+Amigos, agua y paquetes|Friends, water and packs
+Compara rangos con tus amigos, mide tu vaso y haz rutinas con tiempo.|Compare ranks with friends, measure your glass and do timed routines.
+La primera versión|The first version
+Rangos por músculo, del Bronce a la Leyenda.|A rank for each muscle, from Bronze to Legend.
+Versión 5|Version 5
+Versión 4|Version 4
+Versión 3|Version 3
+Versión 2|Version 2
+Versión 1|Version 1
 Comida|Food
 Anotar|Log
 Proteína|Protein
@@ -843,7 +913,7 @@ Ver la guía otra vez|See the guide again
 Son aproximaciones: cambian según la receta, la marca y el tamaño del plato.|These are estimates: they change with the recipe, the brand and the size of the serving.
 Sirven para orientarte, no reemplazan a un nutricionista.|They are a guide and don't replace a nutritionist.
 Busca un plato o alimento|Search a dish or food
-¿No está, o en tu casa lo hacen distinto?|Not here, or made differently at home?
+¿No está tu comida?|Can't find your food?
 Crea tu plato con sus ingredientes y Forja suma lo que aporta.|Create your dish from its ingredients and Forja adds up what it has.
 Crear mi plato|Create my dish
 Lo tuyo y lo más común|Yours and the most common
@@ -852,8 +922,9 @@ No encontré esa comida. Prueba con otro nombre o crea tu plato.|I couldn't find
 Con Forja Plus abres los ingredientes, las cantidades y los pasos de cada una.|With Forja Plus you open the ingredients, amounts and steps of each one.
 Añadir a mi día|Add to my day
 Ingredientes|Ingredients
-En mi casa lo hacen distinto|At home we make it differently
-Cambiar la receta|Change the recipe
+Editar ingredientes|Edit ingredients
+Lo que tiene|What's in it
+Créditos de las fotos|Photo credits
 Mi receta|My recipe
 ¿Cómo se llama?|What is it called?
 ¿Para cuántos platos alcanza?|How many plates does it make?
