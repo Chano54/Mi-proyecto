@@ -1086,7 +1086,7 @@ Escanear|Scan
 Código de barras|Barcode
 Para productos con etiqueta: yogur, galletas, atún. Sale con sus calorías.|For packaged products: yogurt, cookies, tuna. You get the calories.
 Foto de mi plato|Photo of my plate
-Guardas la foto y eliges qué es. Todavía no lo reconozco solo.|You save the photo and choose what it is. I can't recognize it on my own yet.
+Miro tu foto y te digo qué puede ser. Tú confirmas y eliges cuánto.|I look at your photo and tell you what it could be. You confirm and choose how much.
 Prendiendo la cámara|Turning on the camera
 Escribir el número|Type the number
 Pon el código dentro del marco|Place the barcode inside the frame
@@ -1118,7 +1118,16 @@ Revisa los números de la etiqueta|Check the numbers on the label
 La porción va de 1 a 1000 gramos|The serving must be 1 to 1000 grams
 Tu foto|Your photo
 ¿Qué es?|What is it?
-Todavía no reconozco la comida sola. Búscala abajo y tu foto se queda guardada con ella.|I can't recognize food on my own yet. Find it below and your photo is saved with it.
+Mirando tu foto|Looking at your photo
+La primera vez se baja la IA, unos 40 MB. Mejor con wifi. Si no quieres esperar, búscala abajo.|The first time it downloads the AI, about 40 MB. Better on wifi. If you don't want to wait, search below.
+¿Es alguno de estos?|Is it one of these?
+Toca el que es. Puedo fallar: si no está, búscalo abajo.|Tap the right one. I can be wrong: if it isn't here, search below.
+No pude usar la IA|I couldn't use the AI
+Mira tu conexión. Mientras tanto, búscala abajo y tu foto se queda guardada con ella.|Check your connection. Meanwhile, search below and your photo is saved with it.
+No sé qué es|I don't know what it is
+Búscala abajo y tu foto se queda guardada con ella. La próxima vez que comas lo mismo me será más fácil.|Search below and your photo is saved with it. Next time you eat the same thing, it will be easier for me.
+Reconoce tu plato|Recognizes your plate
+Tómale foto a tu comida y te digo qué puede ser.|Take a photo of your food and I'll tell you what it could be.
 Quitar la foto|Remove the photo
 ¿Borrar este producto? Lo que ya anotaste se queda.|Remove this product? What you already logged stays.
 No pude abrir esa foto. Prueba con otra|I couldn't open that photo. Try another one
