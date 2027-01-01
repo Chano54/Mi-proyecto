@@ -759,7 +759,9 @@ Precio|Price
 Un año|One year
 Un mes|One month
 Desbloquear mi plan|Unlock my plan
-Forja está en prueba: hoy se abre gratis y no te pide ningún pago.|Forja is in testing: today it unlocks for free and doesn't ask for any payment.
+Forja está en prueba: hoy se abre gratis y no te pide ningún pago. Los anuncios de la versión gratis llegan con el lanzamiento.|Forja is in testing: today it unlocks for free and doesn't ask for any payment. Ads in the free version arrive at launch.
+Plan personalizado|Personalized plan
+Paquetes ilimitados|Unlimited packs
 Mi plan|My plan
 Este es el plan gratis: el mismo para todos los que entrenan en tu mismo lugar. Son 3 días de entrenamiento y 1 de descanso.|This is the free plan: the same for everyone who trains in the same kind of place. It's 3 training days and 1 rest day.
 Anotar mi peso de hoy|Log today's weight
