@@ -709,7 +709,7 @@ Desbloquear con el plan|Unlock with the plan
 Cambiar diseño|Change design
 Ya hiciste tu paquete de hoy|You already did today's workout pack
 Gratis tienes uno al día. A las 12 de la noche se renueva.|You get one free per day. It renews at midnight.
-Todavía puedes hacer tu rutina del día o cualquier ejercicio.|You can still do your routine of the day or any exercise.
+Todavía puedes hacer tu rutina del día.|You can still do your routine of the day.
 Quiero paquetes sin límite|I want unlimited packs
 Mañana sigo|I'll continue tomorrow
 Ya vienen armados y con reloj: tú solo sigues. Haz todos los que quieras.|Ready-made and timed: you just follow along. Do as many as you want.
@@ -818,6 +818,46 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Mis rutinas|My routines
+Sin ejercicios todavía|No exercises yet
+Mi rutina|My routine
+Arma la tuya con los ejercicios que más te gustan.|Build your own with the exercises you like most.
+Crear rutina|Create routine
+Crear rutina nueva|Create new routine
+Arma tus propias rutinas|Build your own routines
+Con Forja Plus eliges los ejercicios, los ordenas y guardas hasta 5 rutinas.|With Forja Plus you pick the exercises, order them and save up to 5 routines.
+Guardar en favoritos|Save to favorites
+Guardado en favoritos|Saved to favorites
+Quitado de favoritos|Removed from favorites
+Favoritos|Favorites
+Ver mis favoritos|See my favorites
+Los ejercicios y las recetas que guardas con el corazón.|The exercises and recipes you save with the heart.
+Todavía no guardas ejercicios.|You haven't saved any exercises yet.
+Todavía no guardas recetas.|You haven't saved any recipes yet.
+Toca el corazón que está arriba en cada ejercicio y aparece aquí.|Tap the heart at the top of any exercise and it shows up here.
+Toca el corazón que está arriba en cada receta y aparece aquí.|Tap the heart at the top of any recipe and it shows up here.
+Ver ejercicios|See exercises
+Añadir a rutina|Add to routine
+¿A qué rutina?|Which routine?
+Ya está en esta rutina|It's already in this routine
+Añadido a tu rutina|Added to your routine
+Series de cada ejercicio|Sets per exercise
+Todavía no tiene ejercicios. Añade el primero.|No exercises yet. Add the first one.
+Añadir ejercicio|Add exercise
+Borrar rutina|Delete routine
+¿Borrar esta rutina? Tu historial se queda.|Delete this routine? Your history stays.
+Subir|Move up
+Bajar|Move down
+Hacer un ejercicio suelto|Do a single exercise
+Hasta 5 rutinas hechas por ti|Up to 5 routines you build
+Favoritos: ejercicios y recetas|Favorites: exercises and recipes
+Ya tienes 5 rutinas|You already have 5 routines
+Ya tienes 5 rutinas. Borra una para crear otra.|You already have 5 routines. Delete one to create another.
+Cada rutina lleva hasta 12 ejercicios|Each routine holds up to 12 exercises
+Versión 6|Version 6
+Tus propias rutinas|Your own routines
+Arma hasta 5 con los ejercicios que quieras y ordénalas a tu gusto.|Build up to 5 with any exercises you want, in the order you like.
+Guarda ejercicios y recetas con el corazón. Están en tu perfil.|Save exercises and recipes with the heart. They're in your profile.
 Escanear comida|Scan food
 Escanear|Scan
 Código de barras|Barcode
@@ -1029,6 +1069,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['(\\d+) ejercicios?, (\\d+) min',(a,n,m)=>n+(n==1?' exercise, ':' exercises, ')+m+' min'],['Tienes (\\d+) de (\\d+) rutinas\\.','You have [1] of [2] routines.'],['Dura unos (\\d+) minutos\\.','Takes about [1] minutes.'],
   ['(\\d+) de (\\d+) kcal','[1] of [2] kcal'],['de (\\d+) kcal','of [1] kcal'],['(\\d+) de (\\d+) g','[1] of [2] g'],['unas (\\d+) kcal','about [1] kcal'],['Te quedan unas (\\d+) kcal para hoy\\.','You have about [1] kcal left today.'],['Pasaste tu meta por (\\d+) kcal\\. Un día no cambia nada, sigue normal\\.','You went over your goal by [1] kcal. One day changes nothing, carry on as usual.'],['Añadir a tu (.+)','Add to {1}'],['Qué comer en tu (.+)','What to eat for {1}'],['[Ss]nack (\\d)','Snack [1]'],['(.+)[,:] (\\d+) g','{1}, [2] g'],['Para 1 persona\\. Lista en (\\d+) minutos\\.','For 1 person. Ready in [1] minutes.'],['(\\d+) recetas paso a paso','[1] step-by-step recipes'],['(\\d+) recetas y qué comer hoy','[1] recipes and what to eat today'],
   ['Llega a (.+) entre el (.+) y el (.+)','Reach [1] between [2] and [3]'],['Nota el cambio entre el (.+) y el (.+)','Notice the change between [1] and [2]'],['De (.+) a (.+): mira en qué fecha puedes llegar\\.','From [1] to [2]: see what date you could get there.'],['De (.+) a (.+), semana a semana\\.','From [1] to [2], week by week.'],
   ['De (\\d+) a (\\d+) semanas con tu plan\\.','[1] to [2] weeks with your plan.'],['Más trabajo para (.+), para que no te frenen\\.','More work for {1}, so they don\'t hold you back.'],
