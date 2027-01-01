@@ -58,7 +58,7 @@ const PREG_EN={src:['TikTok','Instagram','YouTube','A friend or relative','Searc
 exp:['I have never trained','Less than 3 months','I stopped and I am coming back','I train sometimes, with no plan','3 months to 1 year','1 to 3 years','More than 3 years'],
 place:[['At home, no equipment','With your body, a chair and a backpack'],['At home, with dumbbells','Dumbbells and your own body'],['At the gym','With barbells, dumbbells and machines'],['At a small gym','In a building, a hotel or a university'],['At a park with bars','Pull-ups, dips and more'],['Outdoors, no equipment','A court, the beach or any park']],
 freno:['I have little time',"I don't know which exercises to do",'I get bored and quit','I feel shy about starting','I am tired when I get home',"I don't see results",'I have no one to go with','The gym is expensive'],sex:['Man','Woman']};
-const FRENO_EN={tiempo:'Since you have little time, your routines have only 4 exercises.',nose:"You don't need to know anything: each exercise comes with its animation and steps.",aburre:'So you stick with it, every record brings you closer to the next rank.',pena:'We all start at Bronze. Go at your own pace, nobody is watching you here.',cansado:'On days when you are tired, do just half. That counts too.',nada:'Here you see your progress in every set: your body lights up with your strength.',solo:'Forja keeps you company: it shows you each exercise and counts your reps with the camera.',plata:'Forja is free, and you can rank up without paying for a gym.'};
+const FRENO_EN={tiempo:'Since you have little time, try the quick packs: they start at 5 minutes.',nose:"You don't need to know anything: each exercise comes with its animation and steps.",aburre:'So you stick with it, every record brings you closer to the next rank.',pena:'We all start at Bronze. Go at your own pace, nobody is watching you here.',cansado:'On days when you are tired, do just half. That counts too.',nada:'Here you see your progress in every set: your body lights up with your strength.',solo:'Forja keeps you company: it shows you each exercise and counts your reps with the camera.',plata:'Forja is free, and you can rank up without paying for a gym.'};
 const TIPO_EN={ecto:['Ectomorph','Slim, narrow shoulders. Finds it hard to gain weight.','Eat enough and rest well: that is how your muscle grows.'],meso:['Mesomorph','Athletic, broad shoulders. Builds muscle easily.','Add weight little by little and you will notice changes quickly.'],endo:['Endomorph','Broad, with a thicker waist. Usually quite strong.','Add walks to your weight training and use your strength.']};
 const ESTADO_EN={del3:['Severe thinness','Your weight is far below a healthy level. See a doctor before training hard: first you need to regain weight.'],del2:['Moderate thinness','Lift light weights, do almost no cardio and eat more. A doctor or nutritionist can help you gain weight safely.'],del1:['Mild thinness','Prioritize weights, do little cardio and eat a bit more at each meal.'],normal:['Normal weight','You are at a good starting point: stay consistent and progress little by little.'],sobre:['Overweight','Combine your weights with 30-minute walks on your days off.'],ob1:['Obesity class 1','Start without jumps: weights and walks are easier on your knees.'],ob2:['Obesity class 2',"Start gently and without jumps. Get a doctor's approval before pushing to your limit."],ob3:['Obesity class 3','Start with walks and gentle exercises. Talk to a doctor before pushing to your limit.']};
 const Idioma=(()=>{
@@ -668,8 +668,8 @@ Tiene que verse tu|I need to see your
 cuerpo completo|whole body
 , de la cabeza a los pies. Sube el volumen: te voy hablando.|, from head to feet. Turn up the volume: I'll talk you through it.
 . Sube el volumen: te voy hablando.|. Turn up the volume: I'll talk you through it.
-El tiempo corre solo mientras tengas el cuerpo recto. Si te detienes 8 segundos, termino yo.|Time only runs while your body is straight. If you stop for 8 seconds, I'll end it.
-Empieza cuando escuches el sonido. Solo cuento las completas. Si te detienes 8 segundos, termino yo.|Start when you hear the sound. I only count full reps. If you stop for 8 seconds, I'll end it.
+El tiempo corre solo mientras tengas el cuerpo recto. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.|Time only runs while your body is straight. If you stop for 5 seconds, the count closes and the next one starts from zero.
+Empieza cuando escuches el sonido. Solo cuento las completas. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.|Start when you hear the sound. I only count full reps. If you stop for 5 seconds, the count closes and the next one starts from zero.
 No puedo girarlo, seguir así|I can't rotate it, continue
 Pon el celular echado, en horizontal. Si la pantalla no gira, quita el bloqueo de giro|Turn your phone sideways, in landscape. If the screen doesn't rotate, turn off the rotation lock
 No te veo. Ponte frente a la cámara, con buena luz|I can't see you. Get in front of the camera, in good light
@@ -693,12 +693,148 @@ Aléjate un poco: tengo que verte de la cabeza a las rodillas|Step back a little
 Párate derecho y de frente|Stand tall and facing me
 Separa los brazos del cuerpo, como una A|Move your arms away from your body, like an A
 No logro medirte bien. Usa ropa pegada y buena luz|I can't measure you well. Wear tight clothes and use good light
-Quieto, estoy midiendo|Stay still, I'm measuring`.split('\n').forEach(l=>{const i=l.indexOf('|');mete(l.slice(0,i),l.slice(i+1))});
+Quieto, estoy midiendo|Stay still, I'm measuring
+Diseños|Designs
+Cambian los colores de tu cuerpo en el inicio y en la imagen que compartes. Para ver el rango de un músculo, tócalo.|They change your body's colors on the home screen and in the image you share. To see a muscle's rank, tap it.
+Normal|Normal
+Cada músculo con el color de su rango|Each muscle in its rank color
+Magma|Magma
+Roca negra con lava viva adentro|Black rock with live lava inside
+Glaciar|Glacier
+Hielo partido, frío y limpio|Cracked ice, cold and clean
+Galaxia|Galaxy
+Nebulosas y estrellas|Nebulas and stars
+Usar este diseño|Use this design
+Desbloquear con el plan|Unlock with the plan
+Cambiar diseño|Change design
+Ya hiciste tu paquete de hoy|You already did today's workout pack
+Gratis tienes uno al día. A las 12 de la noche se renueva.|You get one free per day. It renews at midnight.
+Todavía puedes hacer tu rutina del día o cualquier ejercicio.|You can still do your routine of the day or any exercise.
+Quiero paquetes sin límite|I want unlimited packs
+Mañana sigo|I'll continue tomorrow
+Ya vienen armados y con reloj: tú solo sigues. Haz todos los que quieras.|Ready-made and timed: you just follow along. Do as many as you want.
+Ya vienen armados y con reloj: tú solo sigues. Ya hiciste el de hoy. A las 12 de la noche tienes otro.|Ready-made and timed: you just follow along. You've done today's. You get another at midnight.
+Ya vienen armados y con reloj: tú solo sigues. Tienes uno gratis cada día.|Ready-made and timed: you just follow along. You get one free every day.
+Toca un músculo para ver su rango y cómo subirlo|Tap a muscle to see its rank and how to raise it
+Empieza tu racha|Start your streak
+Ya cumpliste hoy.|You're done for today.
+Hoy es descanso: tu racha no se pierde.|Today is a rest day: your streak is safe.
+Entrena hoy para no perderla.|Train today to keep it.
+Entrena hoy y prende la llama.|Train today and light the flame.
+Tu racha se cortó. Hoy puedes empezar otra|Your streak ended. You can start a new one today
+Un protector salvó tu racha|A protector saved your streak
+Es tu récord.|It's your record.
+Suma un día cada vez que entrenas: una rutina, un paquete o la cámara.|You add a day every time you train: a routine, a pack or the camera.
+Los días de descanso de tu plan no la cortan.|Rest days in your plan don't break it.
+Si faltas un día que te tocaba, vuelve a cero.|If you miss a training day, it goes back to zero.
+Proteger mi racha|Protect my streak
+Protectores|Protectors
+Tu plan personalizado|Your personalized plan
+Desbloquear mi plan personalizado|Unlock my personalized plan
+Mira en qué fecha puedes notar el cambio.|See the date you could notice the change.
+Ver mi fecha|See my date
+Tu peso semana a semana|Your weight week by week
+Es un cálculo con tu peso de hoy y un ritmo sano, no una promesa. Lo que comes es lo que más decide, y también dormir bien y no faltar.|This is an estimate based on your weight today and a healthy pace, not a promise. What you eat matters most, along with sleeping well and not skipping.
+Es lo que suele tomar notar más fuerza y músculo si no faltas, comes bien y duermes. No es una promesa: cada cuerpo responde distinto.|That's how long it usually takes to notice more strength and muscle if you don't skip, eat well and sleep. It's not a promise: every body responds differently.
+En verde, lo primero que vamos a reforzar.|In green, what we'll work on first.
+Hecho con tus datos|Made with your data
+Las series suben de a pocos y cada 4 semanas hay una suave.|Sets go up little by little, with an easy week every 4 weeks.
+Qué cambia|What changes
+Gratis|Free
+Plan|Plan
+Rangos, cámara, amigos y racha|Ranks, camera, friends and streak
+Sí|Yes
+No|No
+Rutina para cada día|A routine for each day
+Igual para todos|Same for all
+A tu medida|Made for you
+Tu avance semana a semana hacia tu fecha|Your week-by-week progress toward your date
+1 al día|1 a day
+Sin límite|Unlimited
+Protectores de racha|Streak protectors
+2 al mes|2 a month
+Cuándo subes de rango y qué te frena|When you'll rank up and what's holding you back
+Diseños Magma, Glaciar y Galaxia|Magma, Glacier and Galaxy designs
+Precio|Price
+Un año|One year
+Un mes|One month
+Desbloquear mi plan|Unlock my plan
+Forja está en prueba: hoy se abre gratis y no te pide ningún pago.|Forja is in testing: today it unlocks for free and doesn't ask for any payment.
+Mi plan|My plan
+Este es el plan gratis: el mismo para todos los que entrenan en tu mismo lugar. Son 3 días de entrenamiento y 1 de descanso.|This is the free plan: the same for everyone who trains in the same kind of place. It's 3 training days and 1 rest day.
+Anotar mi peso de hoy|Log today's weight
+Empezamos con calma para aprender bien cada ejercicio.|We start easy to learn each exercise well.
+Mantén las series y busca una repetición más.|Keep the same sets and aim for one more rep.
+Semana suave: una serie menos para recuperarte.|Easy week: one less set so you can recover.
+Subimos: una serie más en cada ejercicio.|We go up: one more set on each exercise.
+Hoy tu cuerpo se recupera. Tu racha no se pierde. Puedes hacer esto:|Your body recovers today. Your streak is safe. You can do this:
+Ese día tu cuerpo se recupera. Tu racha no se pierde. Puedes hacer esto:|Your body recovers that day. Your streak is safe. You can do this:
+Sal a caminar 20 o 30 minutos, sin apuro.|Go for a 20 or 30 minute walk, no rush.
+Estira piernas, espalda y hombros por 10 minutos.|Stretch your legs, back and shoulders for 10 minutes.
+Duerme 8 horas: ahí es cuando crece el músculo.|Sleep 8 hours: that's when muscle grows.
+Toma tu agua del día completa.|Drink all your water for the day.
+Come proteína en cada comida: huevo, pollo, pescado o menestras.|Eat protein at every meal: eggs, chicken, fish or beans.
+Anota tu peso si ya pasó una semana.|Log your weight if a week has gone by.
+Da un paseo en bicicleta, suave.|Take an easy bike ride.
+Juega o baila un rato, sin llegar a cansarte.|Play or dance for a while, without tiring yourself out.
+Mira cómo se hace el ejercicio que más te cuesta.|Review how to do the exercise you find hardest.
+Empieza otra vuelta: tus rutinas parten de lo que ya logras.|Start another round: your routines build on what you can already do.
+Empezar de nuevo|Start again
+Descansa. Mañana seguimos.|Rest up. We continue tomorrow.
+Ver todos los días|See all days
+Ya lo completaste.|You already completed it.
+Todavía no toca. Cuando llegue el día lo puedes empezar.|Not yet. You can start it when the day comes.
+Tu plan está listo|Your plan is ready
+Ver mi plan|See my plan
+Trabaja:|Works:
+También ayudan:|Also helping:
+Ver rangos|See ranks
+Todavía no tienes rango aquí.|You don't have a rank here yet.
+Llegaste al rango más alto.|You reached the highest rank.
+Mídelo con|Measure it with
+Estás aquí|You are here
+Ya lo pasaste|Already passed
+Con tu primera marca ya entras|Your first record gets you in
+Este ejercicio no alcanza. Elige uno más difícil|This exercise isn't enough. Choose a harder one
+Ya lo haces: confírmalo con la cámara|You can already do it: confirm it with the camera
+Todo en una sola serie, sin parar. Si paras, vuelves a empezar de cero. Para subir más de un rango, la cámara tiene que verlo.|All in a single set, without stopping. If you stop, you start again from zero. To climb more than one rank, the camera has to see it.
+Tiene que ser todo en una sola serie, sin parar. Si paras, vuelves a empezar de cero.|It has to be all in a single set, without stopping. If you stop, you start again from zero.
+Anota una sola serie, hecha sin parar y con buena técnica. No sumes varias.|Log a single set, done without stopping and with good form. Don't add several together.
+Hacerlo con la cámara|Do it with the camera
+Ver cuándo subo y qué me frena|See when I rank up and what's holding me back
+A tu ritmo|At your pace
+Haz un ejercicio de este músculo y aquí te digo a qué ritmo subes.|Do an exercise for this muscle and I'll tell you here how fast you're improving.
+Vas subiendo. Sigue así.|You're improving. Keep it up.
+Tu marca está quieta. Prueba descansar un día más o sumar una serie.|Your record isn't moving. Try one more rest day or adding a set.
+Qué te frena|What's holding you back
+Nada por ahora: los músculos que lo ayudan van parejos.|Nothing for now: the muscles that help it are keeping up.
+Tu versión|Your version
+Tienes el plan personalizado desbloqueado. Mientras Forja está en prueba, es gratis.|You have the personalized plan unlocked. It's free while Forja is in testing.
+Volver a la versión gratis|Go back to the free version
+¿Volver a la versión gratis? Tus marcas y tu racha se quedan.|Go back to the free version? Your records and your streak stay.
+Volver a la gratis|Go back to free
+Estás usando la versión gratis.|You're using the free version.
+Ver el plan personalizado|See the personalized plan
+Descanso|Rest
+3 días de entrenamiento y 1 de descanso|3 training days and 1 rest day
+Tus días se usan en el plan personalizado. El plan gratis es igual para todos: 3 días de entrenamiento y 1 de descanso.|Your days are used in the personalized plan. The free plan is the same for everyone: 3 training days and 1 rest day.
+Es un cálculo con tus datos, no una promesa. Con el plan personalizado tú eliges tus días y todo se arma a tu medida.|This is an estimate from your data, not a promise. With the personalized plan you choose your days and everything is built around you.
+Seguir con el plan gratis|Continue with the free plan
+3 sí y 1 no|3 on, 1 off
+Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');mete(l.slice(0,i),l.slice(i+1))});
   for(const k in GUIA)if(GUIA_EN[k]){mete(GUIA[k][1],GUIA_EN[k][0]);[2,3].forEach(j=>GUIA[k][j].forEach((t,i)=>mete(t,GUIA_EN[k][j-1][i])))}
   FRASES.forEach((t,i)=>mete(t,FRASES_EN[i]));for(const q of PREG)if(PREG_EN[q.k])q.o.forEach((o,i)=>{const e=[].concat(PREG_EN[q.k][i]);mete(o[1],e[0]);mete(o[2],e[1])});
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['Llega a (.+) entre el (.+) y el (.+)','Reach [1] between [2] and [3]'],['Nota el cambio entre el (.+) y el (.+)','Notice the change between [1] and [2]'],['De (.+) a (.+): mira en qué fecha puedes llegar\\.','From [1] to [2]: see what date you could get there.'],['De (.+) a (.+), semana a semana\\.','From [1] to [2], week by week.'],
+  ['Refuerzo para (.+)\\.','Extra work for {1}.'],['Entrenas todos los días, sin descanso, con lo que tienes: (.+)\\.','You train every day, no rest days, with what you have: {1}.'],['Entrenas (.+), con lo que tienes: (.+)\\.','You train on {1}, with what you have: {2}.'],['Ahorras (\\d+)%','You save [1]%'],['Son (\\$[\\d.]+) al mes\\. El precio tachado es lo que pagarías mes a mes\\.',"That's [1] a month. The crossed-out price is what you'd pay month by month."],
+  ['Día (\\d+), semana (\\d+) de (\\d+)','Day [1], week [2] of [3]'],['Día (\\d+) completo','Day [1] complete'],['Día (\\d+): (.+)','Day [1]: {2}'],['Día (\\d+)','Day [1]'],['Empezar el día (\\d+)','Start day [1]'],['Semana (\\d+)','Week [1]'],['Terminaste tus (\\d+) semanas','You finished your [1] weeks'],['(\\d+) semanas, desde hoy\\. Hoy es tu día 1\\.','[1] weeks, starting today. Today is your day 1.'],
+  ['Sumé (.+) para reforzar (.+), uno de tus puntos más bajos\\.','I added {1} to strengthen your {2}, one of your weakest spots.'],['Al terminar, camina (\\d+) minutos a paso rápido\\.','When you finish, walk briskly for [1] minutes.'],
+  ['(\\d+) días? de racha','[1]-day streak'],['Tu récord es (\\d+)\\.','Your record is [1].'],['Te quedan (\\d) de (\\d) protectores este mes\\. Se usan solos si faltas\\.','You have [1] of [2] protectors left this month. They work on their own if you miss a day.'],
+  ['(\\d+) seguidas','[1] in a row'],['(\\d+) segundos sin parar','[1] seconds without stopping'],['Te faltan (\\d+) segundos','[1] more seconds to go'],['Te faltan? (\\d+)','[1] more to go'],['(.+): tus rangos','{1}: your ranks'],['Hoy estás en (.+?)\\.','Today you are {1}.'],['Te faltan? (\\d) rangos? para Leyenda\\.',(a,n)=>`${n} ${n==1?'rank':'ranks'} to go until Legend.`],
+  ['A este ritmo llegas a (.+) cerca del (.+)\\.',"At this pace you'll reach {1} around [2]."],['Tu avance en (.+)','Your progress in {1}'],['Necesito marcas de 3 días distintos, en 2 semanas o más, para calcular tu fecha\\. Llevas (\\d+)\\.','I need records from 3 different days, over 2 weeks or more, to estimate your date. You have [1].'],
+  ['(.+) está en (.+), más abajo que (.+), y los dos trabajan en (.+)\\. Refuérzalo dos veces por semana\\.','{1}: {2}. That is lower than your {3}, and both work in {4}. Strengthen it twice a week.'],['(.+)\\. Repeticiones seguidas\\. Es un cálculo con tus propias marcas\\.','{1}. Reps in a row. Estimated from your own records.'],['(.+)\\. En segundos sin parar\\. Es un cálculo con tus propias marcas\\.','{1}. In seconds without stopping. Estimated from your own records.'],['(.+)\\. En (kg|lb), lo máximo que podrías levantar una vez\\. Es un cálculo con tus propias marcas\\.','{1}. In [2], the most you could lift once. Estimated from your own records.'],
   ['Hola, (.+)\\. Tu rango general','Hi, [1]. Your overall rank'],['(\\d+)% del camino a (.+)','[1]% of the way to {2}'],['(\\d+)% del camino al siguiente nivel','[1]% of the way to the next level'],
   ['Seguir mi prueba \\((\\d) de 8\\)','Continue my test ([1] of 8)'],['(\\d+) de 12 con rango\\. Los que faltan bajan tu rango general: prueba con (.+)\\.','[1] of 12 ranked. The missing ones lower your overall rank: try {2}.'],
   ['Hoy entrenas a las ([\\d:]+)\\.','You train today at [1].'],['Hoy descansas\\. Mañana entrenas a las ([\\d:]+)\\.','Rest day today. You train tomorrow at [1].'],['Hoy descansas\\. El (\\S+) entrenas a las ([\\d:]+)\\.','Rest day today. You train on {1} at [2].'],

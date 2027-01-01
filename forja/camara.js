@@ -111,7 +111,7 @@ const Cam=(()=>{
   const pt=(l,i,cv)=>({x:l[i].x*cv.width,y:l[i].y*cv.height});
   const contar=({id,nombre,alFin,sale,fig})=>{const c=CAM[id],q=c.quieto,vista=c.vista||'de costado',nec=[...new Set([...c.ve,...(c.mueve?[]:c.j)])],ini=c.ini+', '+vista+' a la cámara';
     abre({titulo:nombre,fig,audio:!q,[c.echado?'echado':'junto']:nec,boton:'Prender la cámara',sale,nota:`El video y el sonido no se graban ni salen de tu celular.${q?'':' El micrófono solo sirve para notar cuándo te empieza a costar.'}`,
-      pasos:[c.echado?'Pon el celular <b>echado</b> (horizontal), apoyado contra algo firme en el piso, a unos 2 o 3 metros.':'Apoya el celular parado contra algo firme, a unos 2 o 3 metros.',`${c.ini}, <b>${vista}</b> a la cámara.`,`Tiene que verse tu <b>cuerpo completo</b>${nec.includes('tobillo')?', de la cabeza a los pies':''}. Sube el volumen: te voy hablando.`,q?'El tiempo corre solo mientras tengas el cuerpo recto. Si te detienes 8 segundos, termino yo.':'Empieza cuando escuches el sonido. Solo cuento las completas. Si te detienes 8 segundos, termino yo.'],
+      pasos:[c.echado?'Pon el celular <b>echado</b> (horizontal), apoyado contra algo firme en el piso, a unos 2 o 3 metros.':'Apoya el celular parado contra algo firme, a unos 2 o 3 metros.',`${c.ini}, <b>${vista}</b> a la cámara.`,`Tiene que verse tu <b>cuerpo completo</b>${nec.includes('tobillo')?', de la cabeza a los pies':''}. Sube el volumen: te voy hablando.`,q?'El tiempo corre solo mientras tengas el cuerpo recto. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.':'Empieza cuando escuches el sonido. Solo cuento las completas. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.'],
       corre:({msg,num,boton,otro,cv,cerrar})=>{const k=new Contador(c);let lado=0,listo=0,va=false,ultRep=0,voz=0,sordo=0,prev=0,aviso=0,visto=0,mal=0,B=[],cero=null,largo=1,base=null,quieto={},tam='',girar=!!c.echado,dicho='',hablo=0,desde=0,ulTxt='';
         const fin=()=>{const n=q?Math.floor(k.seg):k.n,duro=q?0:esfuerzo(k.reps);cerrar();n?Son.fx('gana'):0;alFin(n,duro)};boton.onclick=fin;boton.hidden=false;num(q?'0 s':'0');
         /* Escribe y además lo dice en voz alta: de lejos no se lee la pantalla */
@@ -119,7 +119,8 @@ const Cam=(()=>{
         /* Algo no está bien: si dura un momento, la repetición en curso se borra */
         const malo=(x,t,l)=>{pinta(cv,l);listo=0;if(!va)B=[];mal=mal||t;if(!va||t-mal>350){if(k.fuera||k.max>.5)k.borra(t);else k.s=null;di2(x,t)}};
         return(l,t)=>{const dt=prev?Math.min(200,t-prev):0;prev=t;if(va){const x=nivel();if(t>sordo&&x>voz)voz=x}
-          if(va&&!q&&t-ultRep>(k.n?8000:20000))return fin();if(va&&q&&k.seg>=1&&t-ultRep>8000)return fin();
+          /* Seguidas: 5 segundos sin moverse cierran la cuenta. Si va a mitad de una repetición lenta, espero más */
+          if(va&&!q&&t-ultRep>(k.n?k.max>.25?8000:5000:20000))return fin();if(va&&q&&k.seg>=1&&t-ultRep>5000)return fin();
           if(tam!=cv.width+'x'+cv.height){tam=cv.width+'x'+cv.height;B=[];base=null;quieto={};if(va&&!k.n&&!k.seg)va=false}
           if(girar&&!va){if(cv.width>cv.height){girar=false;otro.hidden=true}else{otro.hidden=false;otro.textContent='No puedo girarlo, seguir así';otro.onclick=()=>{girar=false;otro.hidden=true};pinta(cv,l);return di2('Pon el celular echado, en horizontal. Si la pantalla no gira, quita el bloqueo de giro',t)}}
           if(l)visto=t;if(!l){pinta(cv,null);listo=0;return t-visto>1500?malo('No te veo. Ponte frente a la cámara, con buena luz',t,null):0}
