@@ -1118,6 +1118,10 @@ Revisa los números de la etiqueta|Check the numbers on the label
 La porción va de 1 a 1000 gramos|The serving must be 1 to 1000 grams
 Tu foto|Your photo
 ¿Qué es?|What is it?
+No es ninguno|None of these
+¿Qué es, entonces?|What is it, then?
+Escríbelo y elígelo abajo. Con tu corrección, la IA aprende en tu celular.|Type it and pick it below. Your correction teaches the AI on your phone.
+Añadido. La IA tendrá en cuenta tu corrección|Added. The AI will take your correction into account
 Mirando tu foto|Looking at your photo
 La primera vez se baja la IA, unos 40 MB. Mejor con wifi. Si no quieres esperar, búscala abajo.|The first time it downloads the AI, about 40 MB. Better on wifi. If you don't want to wait, search below.
 ¿Es alguno de estos?|Is it one of these?
