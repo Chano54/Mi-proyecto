@@ -850,9 +850,9 @@ Borrar rutina|Delete routine
 ¿Borrar esta rutina? Tu historial se queda.|Delete this routine? Your history stays.
 Subir|Move up
 Bajar|Move down
-Hacer sueltos los ejercicios de las rutinas gratis|Do single exercises from the free routines
-Hacer suelto cualquier ejercicio|Do any exercise on its own
-Con candado: para hacerlos sueltos necesitas Forja Plus. Ver cómo se hacen es gratis.|With a lock: you need Forja Plus to do them on their own. Seeing how they're done is free.
+Ejercicios sueltos sin equipo|Single exercises with no equipment
+Ejercicios sueltos con pesas, máquinas o barra|Single exercises with weights, machines or a bar
+Los que no piden equipo son gratis. Los del candado son de Forja Plus, pero puedes ver cómo se hacen.|Exercises with no equipment are free. The locked ones are part of Forja Plus, but you can see how they're done.
 Hasta 5 rutinas hechas por ti|Up to 5 routines you build
 Favoritos: ejercicios y recetas|Favorites: exercises and recipes
 Ya tienes 5 rutinas|You already have 5 routines
