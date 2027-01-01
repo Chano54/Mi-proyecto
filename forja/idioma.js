@@ -818,6 +818,167 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Tu semana pasada, en resumen|Your last week, summed up
+Qué músculo subió y qué mejorar esta semana.|Which muscle went up and what to improve this week.
+Antes de cada rutina tienes un calentamiento de 3 minutos. Si algo te duele, para. Con mucho peso, pide que alguien te cuide.|Before every routine you get a 3-minute warm-up. If something hurts, stop. With heavy weight, ask someone to spot you.
+Primero, calienta|First, warm up
+3 minutos suaves, según lo que te toca hoy.|3 easy minutes, based on today's workout.
+Calentar|Warm up
+Ya calenté|Already did
+Calentar 3 minutos antes|Warm up for 3 minutes first
+Saltar el calentamiento|Skip the warm-up
+Terminar aquí|Finish here
+Suave|Easy
+Sigue:|Next:
+Mantén y respira|Hold and breathe
+Primero un lado|One side first
+Ahora el otro lado|Now the other side
+Cambia de lado|Switch sides
+Marcha en el sitio|March in place
+Sube una rodilla y luego la otra, sin saltar.|Lift one knee, then the other, without jumping.
+Círculos con los brazos|Arm circles
+Sube los brazos por los lados y bájalos despacio.|Raise your arms out to the sides and lower them slowly.
+Bisagra de cadera|Hip hinge
+Lleva la cadera hacia atrás con la espalda recta y vuelve.|Push your hips back with a straight back, then return.
+Media sentadilla|Half squat
+Baja solo hasta la mitad, suave.|Go only halfway down, gently.
+Abre y cierra|Step jacks
+Un paso al costado y los brazos hasta los hombros. Sin saltar.|Step to the side and raise your arms to shoulder height. No jumping.
+Talón atrás|Heel to glute
+Lleva un talón hacia el glúteo y luego el otro.|Bring one heel toward your glute, then the other.
+Pantorrilla en la pared|Wall calf stretch
+Empuja la pared con el talón de atrás pegado al piso.|Push the wall with your back heel flat on the floor.
+Muslo de pie|Standing quad stretch
+Lleva el talón al glúteo y junta las rodillas. Si te mueves, apóyate en la pared.|Bring your heel to your glute and keep your knees together. If you wobble, lean on a wall.
+Manos hacia los pies|Hands toward your feet
+Baja hasta donde llegues, con las rodillas un poco sueltas.|Go down as far as you can, with your knees slightly soft.
+Zancada larga|Long lunge
+Una rodilla en el piso. Empuja la cadera hacia adelante.|One knee on the floor. Push your hips forward.
+Postura del niño|Child's pose
+Siéntate en tus talones y estira los brazos adelante.|Sit on your heels and stretch your arms forward.
+Cobra|Cobra
+Boca abajo, sube el pecho con las manos. La cadera no se despega.|Face down, lift your chest with your hands. Your hips stay on the floor.
+Brazos al techo|Arms to the ceiling
+Estírate hacia arriba como si quisieras tocar el techo.|Stretch up as if you wanted to touch the ceiling.
+Pecho abierto|Open chest
+Abre los brazos y llévalos un poco hacia atrás.|Open your arms and bring them slightly back.
+Estirar 3 minutos|Stretch for 3 minutes
+Listo. Tu cuerpo te lo agradece|Done. Your body thanks you
+Anuncio|Ad
+Ver mi resultado|See my result
+Resumen de tu semana|Your week in review
+Qué hiciste, qué músculo subió y qué mejorar.|What you did, which muscle went up and what to improve.
+Tu antes y después|Your before and after
+Guarda tu foto de hoy para compararla después.|Save today's photo to compare it later.
+Semana anterior|Previous week
+Semana siguiente|Next week
+Esta semana|This week
+La semana pasada|Last week
+días que entrenaste|days you trained
+días entrenados|days trained
+serie|set
+series|sets
+Lo que más subió|What went up the most
+lo que más subió|went up the most
+Marcas que superaste|Records you beat
+Agua y comida|Water and food
+de agua al día|of water a day
+calorías al día|calories a day
+Solo cuentan los días que anotaste.|Only the days you logged count.
+Para cerrar bien la semana|To finish the week strong
+Qué mejorar|What to improve
+Cumpliste todo. Sigue así.|You did it all. Keep it up.
+Compartir mi semana|Share my week
+Esa semana no entrenaste.|You didn't train that week.
+Todavía no entrenas esta semana. Hoy es buen día para empezar.|You haven't trained yet this week. Today is a good day to start.
+Anota tu agua: con eso el resumen sale más completo.|Log your water: it makes your review more complete.
+minutos|minutes
+kcal quemadas|kcal burned
+marca superada|record beaten
+marcas superadas|records beaten
+Tu punto de partida|Your starting point
+Hoy no vas a notar nada. En unas semanas, esta foto es la que te dice cuánto cambiaste.|You won't notice anything today. In a few weeks, this photo will show how much you changed.
+Tomar mi foto de antes|Take my before photo
+Tomar mi foto de hoy|Take today's photo
+Guardar mi foto de antes|Save my before photo
+De cuerpo entero, con ropa deportiva.|Full body, in workout clothes.
+Siempre en el mismo lugar, con la misma luz.|Always in the same place, with the same light.
+Solo se guarda en este celular. Forja no la recibe ni la comparte.|It is only stored on this phone. Forja doesn't receive or share it.
+Tu resultado|Your result
+Tu resultado está listo|Your result is ready
+Tu antes y después, y todo lo que hiciste: cuánto cambió tu peso, cuánta agua tomaste, cuántas calorías comiste y cuántas quemaste.|Your before and after, plus everything you did: how much your weight changed, how much water you drank, and how many calories you ate and burned.
+Terminaste tu plan. Míralo completo.|You finished your plan. See all of it.
+Ver mi resultado completo|See my full result
+Ver cómo voy|See how I'm doing
+Verlo con Forja Plus|See it with Forja Plus
+Antes|Before
+Después|After
+Tus fotos|Your photos
+Tu foto de antes|Your before photo
+Tu foto de antes quedó guardada|Your before photo is saved
+Foto guardada|Photo saved
+No pude guardar esa foto. Prueba con otra|I couldn't save that photo. Try another one
+Borrar esta foto|Delete this photo
+¿Borrar esta foto? No se puede recuperar.|Delete this photo? It can't be recovered.
+Borrar la foto|Delete photo
+No se pudo borrar|Couldn't delete it
+Tu foto del primer día junto a la de hoy, y un resumen con tu peso, el agua que tomaste y las calorías que comiste y quemaste.|Your first-day photo next to today's, and a review with your weight, the water you drank and the calories you ate and burned.
+Guardar tus fotos de avance|Save your progress photos
+Tu antes y después, con el resumen de todo|Your before and after, with a full review
+Forja está en prueba: hoy se abre gratis y no te pide ningún pago.|Forja is in testing: today it unlocks for free and doesn't ask for any payment.
+Se renueva solo hasta que lo canceles. Puedes cancelar cuando quieras desde las suscripciones de tu celular.|It renews automatically until you cancel. You can cancel any time from your phone's subscriptions.
+Restaurar mi compra|Restore my purchase
+Todavía no hay compras|No purchases yet
+Forja está en prueba y nadie ha pagado nada, así que no hay qué restaurar. Forja Plus se abre gratis.|Forja is in testing and nobody has paid anything, so there is nothing to restore. Forja Plus unlocks for free.
+Cuando Forja esté en las tiendas, aquí recuperas tu compra si cambias de celular o la instalas otra vez.|Once Forja is in the app stores, you can recover your purchase here if you change phones or reinstall it.
+Buscando tu compra|Looking for your purchase
+No encontré una compra con esta cuenta|I didn't find a purchase on this account
+Listo. Recuperaste Forja Plus|Done. Forja Plus is back
+No pude revisar. Mira tu conexión|I couldn't check. Look at your connection
+Ábrelo desde los ajustes de tu celular|Open it from your phone's settings
+No se hizo ningún cobro|You were not charged
+No se pudo completar el pago. Prueba otra vez|The payment didn't go through. Try again
+Tienes Forja Plus. Gracias por apoyar la app.|You have Forja Plus. Thanks for supporting the app.
+Administrar mi suscripción|Manage my subscription
+Esto es todo lo que hiciste.|This is everything you did.
+Te mantuviste en|You stayed at
+Bajaste|You lost
+Subiste|You gained
+Anota tu peso una vez por semana para ver el cambio.|Log your weight once a week to see the change.
+Entrenaste|You trained
+vez|time
+veces|times
+Quemaste entrenando|You burned while training
+Más o menos. Cambia de una persona a otra.|More or less. It varies from person to person.
+Comiste|You ate
+Lo que más anotaste:|What you logged the most:
+Tomaste|You drank
+litros de agua|liters of water
+El músculo que más subió|The muscle that went up the most
+Tu plan, en números|Your plan in numbers
+Lo que llevas|Your progress so far
+de cambio en tu peso|change in your weight
+menos en tu peso|less on the scale
+más en tu peso|more on the scale
+entrenamiento|workout
+entrenamientos|workouts
+kcal que comiste|kcal eaten
+de agua|of water
+mi rango|my rank
+Cerrar|Close
+Comparte tu avance|Share your progress
+Resumen de tu avance|Review of your progress
+Terminaste tu plan|You finished your plan
+Mira tu antes y después, con el resumen de todo.|See your before and after, with a full review.
+Empezar otro plan|Start another plan
+¿Empezar otro plan desde hoy? Tu historial, tus rangos y tus fotos se quedan.|Start another plan today? Your history, ranks and photos stay.
+Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Copy the text and save it in your notes. Progress photos are not included: they are too big.
+Tus datos viven solo en este celular. Si borras los datos del navegador, se pierden. Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Your data lives only on this phone. If you clear your browser data, it is lost. Copy the text and save it in your notes. Progress photos are not included: they are too big.
+Versión 7|Version 7
+Calienta y estira|Warm up and stretch
+3 minutos antes y 3 después, según lo que entrenas.|3 minutes before and 3 after, based on what you train.
+Cuánto entrenaste, qué músculo subió y qué mejorar. Lo puedes compartir.|How much you trained, which muscle went up and what to improve. You can share it.
+Guarda tu foto de hoy y compárala cuando termines tu plan.|Save today's photo and compare it when you finish your plan.
 Tu presupuesto|Your budget
 ¿Cuánto puedes gastar en comida?|How much can you spend on food?
 Para hoy|For today
@@ -1131,6 +1292,13 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['De ([\\d.,]+) a ([\\d.,]+ (?:kg|lb))','From [1] to [2]'],
+  ['Prepárate\\. (.+)','Get ready. {1}'],['Sigue (.+)','Next: {1}'],['Un plan con tus días y más trabajo para (.+)\\. Y sin este anuncio\\.','A plan with your days and more work for {1}. And without this ad.'],['Ver mi resultado en (\\d)','See my result in [1]'],
+  ['Te faltan? (\\d+) días? para cumplir tu semana\\.',(a,n)=>n+(n==1?' day':' days')+' left to complete your week.'],['Te falt(?:ó|aron) (\\d+) días?\\. Si no tienes tiempo, haz un paquete de (\\d+) minutos\\.',(a,n,m)=>'You missed '+n+(n==1?' day':' days')+'. If you are short on time, do a '+m+'-minute pack.'],
+  ['(.+) casi no trabajó\\. Prueba con (.+)\\.','{1} barely got any work. Try {2}.'],['Tomaste (.+) de agua al día\\. Tu meta es (.+)\\.','You drank [1] of water a day. Your goal is [2].'],['Avanzó (\\d+)% de un nivel','Moved up [1]% of a level'],['Hace (\\d+) semanas','[1] weeks ago'],
+  ['Tu foto de antes es del (.+)\\.','Your before photo is from [1].'],['Tu plan termina en (\\d+) días?\\.',(a,n)=>'Your plan ends in '+n+(n==1?' day.':' days.')],['Tu plan termina en (\\d+) días?\\. Mientras, puedes ver cómo vas\\.',(a,n)=>'Your plan ends in '+n+(n==1?' day':' days')+'. Meanwhile, you can see how you are doing.'],
+  ['Llevas (\\d+) semanas?',(a,n)=>n+(n==1?' week':' weeks')+' in'],['([\\d,.]+) minutos en total\\. Tu mejor racha: (\\d+) días\\.','[1] minutes in total. Your best streak: [2] days.'],['En (\\d+) días? que anotaste: unas ([\\d,.]+) al día\\.',(a,n,m)=>'On '+n+(n==1?' day':' days')+' you logged: about '+m+' a day.'],['En (\\d+) días? que anotaste?: unas ([\\d,.]+) al día\\.','On [1] days you logged: about [2] a day.'],
+  ['En (\\d+) días?\\. Son ([\\d,.]+) bid(?:ón|ones) de 20 litros\\.',(a,n,m)=>'In '+n+(n==1?' day':' days')+'. That is '+m+(m=='1'?' jug':' jugs')+' of 20 liters.'],['En (\\d+) días?\\. Son (.+) al día\\.',(a,n,m)=>'In '+n+(n==1?' day':' days')+'. That is '+m+' a day.'],['antes: (.+)','before: {1}'],
   ['(\\d+) unidades','[1] units'],['([\\d.]+) (oz|lb)','[1] [2]'],['Tu porción: (\\d+) g','Your portion: [1] g'],['Tu porción: (\\d+) g\\. Lista en (\\d+) minutos\\.','Your portion: [1] g. Ready in [2] minutes.'],
   ['(\\d+) ejercicios?, (\\d+) min',(a,n,m)=>n+(n==1?' exercise, ':' exercises, ')+m+' min'],['Tienes (\\d+) de (\\d+) rutinas\\.','You have [1] of [2] routines.'],['Dura unos (\\d+) minutos\\.','Takes about [1] minutes.'],
   ['(\\d+) de (\\d+) kcal','[1] of [2] kcal'],['de (\\d+) kcal','of [1] kcal'],['(\\d+) de (\\d+) g','[1] of [2] g'],['unas (\\d+) kcal','about [1] kcal'],['Te quedan unas (\\d+) kcal para hoy\\.','You have about [1] kcal left today.'],['Pasaste tu meta por (\\d+) kcal\\. Un día no cambia nada, sigue normal\\.','You went over your goal by [1] kcal. One day changes nothing, carry on as usual.'],['Añadir a tu (.+)','Add to {1}'],['Qué comer en tu (.+)','What to eat for {1}'],['[Ss]nack (\\d)','Snack [1]'],['(.+)[,:] (\\d+) g','{1}, [2] g'],['Para 1 persona\\. Lista en (\\d+) minutos\\.','For 1 person. Ready in [1] minutes.'],['(\\d+) recetas paso a paso','[1] step-by-step recipes'],['(\\d+) recetas y qué comer hoy','[1] recipes and what to eat today'],
