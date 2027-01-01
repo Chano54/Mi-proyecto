@@ -1118,6 +1118,20 @@ Revisa los números de la etiqueta|Check the numbers on the label
 La porción va de 1 a 1000 gramos|The serving must be 1 to 1000 grams
 Tu foto|Your photo
 ¿Qué es?|What is it?
+No veo comida en esta foto|I don't see food in this photo
+Prueba con otra foto, más cerca del plato. Si sí es comida, búscala abajo.|Try another photo, closer to the plate. If it is food, search for it below.
+¿Quieres que esto ayude a que Forja reconozca mejor la comida?|Do you want this to help Forja recognize food better?
+Tu corrección le enseña a la IA, y a todos les va a acertar más.|Your correction teaches the AI, so it gets it right more often for everyone.
+Se envía la foto del plato, lo que dijo la IA y lo que corregiste. Sin tu nombre, tu peso ni tus otros datos. Lo cambias cuando quieras en tu perfil.|We send the photo of the plate, what the AI said and what you corrected. Without your name, weight or other data. You can change it any time in your profile.
+Sí, quiero ayudar a la comunidad|Yes, I want to help the community
+No, gracias|No, thanks
+Leer la política de privacidad|Read the privacy policy
+Gracias por ayudar|Thanks for helping
+Listo. Ya no se envía nada|Done. Nothing is sent anymore
+Tus correcciones de comida ayudan a entrenar la IA de Forja.|Your food corrections help train the Forja AI.
+Tus correcciones de comida no se envían.|Your food corrections are not sent.
+Dejar de ayudar|Stop helping
+Ayudar a la comunidad|Help the community
 No es ninguno|None of these
 ¿Qué es, entonces?|What is it, then?
 Escríbelo y elígelo abajo. Con tu corrección, la IA aprende en tu celular.|Type it and pick it below. Your correction teaches the AI on your phone.

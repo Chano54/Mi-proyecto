@@ -9,14 +9,17 @@ const Ojo=(()=>{
   const u=f=>new URL('ia/'+f,location.href).href;
   const carga=()=>ia||(ia=(async()=>{const{ImageClassifier}=await import('./ia/vision_bundle.mjs'),w={wasmLoaderPath:u('vision_wasm_internal.js'),wasmBinaryPath:u('vision_wasm_internal.wasm')};
     const uno=(f,s)=>ImageClassifier.createFromOptions(w,{baseOptions:{modelAssetPath:u(f),delegate:'CPU'},runningMode:'IMAGE',maxResults:40,scoreThreshold:s});
-    return[await uno('comida.tflite',.008),await uno('cosas.tflite',.05)]})().catch(e=>{ia=null;throw e}));
+    return[await uno('comida.tflite',.008),await uno('cosas.tflite',.01)]})().catch(e=>{ia=null;throw e}));
   const ve=(m,cv)=>{const r=m.classify(cv).classifications[0];return r?r.categories.map(c=>[c.index,c.score]):[]};
   /* Parecido entre dos fotos, de 0 a 1, según lo que el modelo vio en cada una */
   const igual=(a,b)=>{const B=Object.fromEntries(b);let s=0,x=0,y=0;for(const[j,v]of a){s+=v*(B[j]||0);x+=v*v}for(const[,v]of b)y+=v*v;return x&&y?s/Math.sqrt(x*y):0};
   /* visto: [[número, cuánto]]; antes: [[comida, visto]] de fotos que la persona ya marcó. Devuelve las comidas más probables */
   const junta=(a,b,antes=[])=>{const s={},va=(k,v)=>s[k]=(s[k]||0)+v;
-    for(const[j,v]of a)for(const[k,w]of PLATOS[j]||[])va(k,v*w);for(const[j,v]of b)for(const[k,w]of COSAS[j]||[])va(k,v*w*.6);
+    for(const[j,v]of a)for(const[k,w]of PLATOS[j]||[])va(k,v*w);for(const[j,v]of b)if(v>.05)for(const[k,w]of COSAS[j]||[])va(k,v*w*.6);
     const c={};for(const[k,f]of antes){const q=igual(a,f);if(q>.6&&q>(c[k]||0))c[k]=q}for(const k in c)va(k,c[k]);
     const L=Object.entries(s).sort((x,y)=>y[1]-x[1]);return L.length&&L[0][1]>=.1?L.filter(x=>x[1]>=Math.max(.02,L[0][1]*.06)).slice(0,4).map(x=>x[0]):[]};
-  const mira=async(cv,antes)=>{const[p,c]=await carga(),a=ve(p,cv),b=ve(c,cv);return{huella:a.slice(0,12).map(([j,v])=>[j,Math.round(v*1e3)/1e3]),son:junta(a,b,antes)}};
+  /* ¿La foto es de otra cosa? Del modelo general: 0 a 397 son animales (107 a 126, cangrejos y caracoles, pueden ser comida) y 398 a 916 son objetos; COCINA son los que salen junto a la comida */
+  const COCINA=new Set([415,438,440,441,463,467,469,473,478,503,504,505,509,512,521,532,544,550,567,572,582,588,599,618,631,647,651,653,659,666,692,711,720,725,728,737,738,762,766,773,790,809,813,827,828,849,859,868,876,891,898,899,907,909,910]);
+  const ajeno=(b,hay)=>{let a=0,o=0;for(const[j,v]of b)if(j<398){if(j<107||j>126)a+=v}else if(j<917&&!COCINA.has(j))o+=v;return a>.6||!hay&&(a>.35||o>.55)};
+  const mira=async(cv,antes)=>{const[p,c]=await carga(),a=ve(p,cv),b=ve(c,cv);s=junta(a,b,antes);if(ajeno(b,s.length))return{nada:1,son:[],huella:[]};return{huella:a.slice(0,12).map(([j,v])=>[j,Math.round(v*1e3)/1e3]),son:s}};
   return{mira,junta,igual,carga}})();
