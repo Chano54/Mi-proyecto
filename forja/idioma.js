@@ -366,39 +366,34 @@ Copia su mensaje completo y pégalo aquí|Copy their whole message and paste it 
 Compite conmigo en Forja: mira mi rango y supérame.|Compete with me on Forja: see my rank and beat it.
 Un amigo|A friend
 Agua|Water
-Tomé un vaso|I drank a glass
-Elegir mi vaso|Choose my glass
-Otra cantidad|Other amount
 Quitar un vaso|Remove a glass
-Quitar 250 ml|Remove 250 ml
+Añadir un vaso|Add a glass
+Mi meta al día|My daily goal
+Vasos|Glasses
+Litros|Liters
+Escanear otro vaso|Scan another glass
+Escanea tu vaso para un cálculo más preciso|Scan your glass for a more accurate count
+Por ahora cuento 250 ml por vaso, así que es un aproximado. Si lo escaneas, sumo lo que entra en el tuyo y te acercas más a lo que de verdad tomaste.|For now I count 250 ml per glass, so it's an estimate. If you scan it, I add what yours holds and you get closer to what you really drank.
+Tu agua, vaso por vaso|Your water, glass by glass
+Toca más o menos y el vaso se llena. Pon tu meta en vasos o en litros.|Tap plus or minus and the glass fills up. Set your goal in glasses or liters.
 Mi vaso|My glass
 Tu vaso, con la línea hasta donde lo llenas|Your glass, with the fill line
 Tu vaso con la línea|Your glass with the line
 Llénalo hasta la línea celeste.|Fill it up to the blue line.
 Cada vaso que tomas suma esto.|Each glass you drink adds this.
-¿No sabes cuánto entra en tu vaso? Escanéalo con la cámara y la IA te marca hasta dónde llenarlo.|Don't know how much your glass holds? Scan it with the camera and the AI marks how far to fill it.
 Escanear mi vaso|Scan my glass
 Medir con una botella|Measure with a bottle
-Ya sé cuánto es|I know how much it is
 Últimos 7 días|Last 7 days
-Mi meta|My goal
 Bajar la meta|Lower the goal
 Subir la meta|Raise the goal
 Es una guía para un día normal: unos 2 L para hombres y 1,6 L para mujeres. Con calor o ejercicio necesitas más. Si tienes un problema del riñón o del corazón, pregúntale a tu médico.|This is a guide for a normal day: about 2 L for men and 1.6 L for women. You need more in hot weather or when exercising. If you have a kidney or heart condition, ask your doctor.
 Llegaste a tu meta de agua|You reached your water goal
 Ya tomaste bastante hoy. No hace falta más|You've had plenty today. No need for more
-¿Cuánto tomaste?|How much did you drink?
-Mililitros|Milliliters
-Una botella personal trae 500 o 625|A personal bottle holds 500 or 625
-¿Cuánto entra en tu vaso?|How much does your glass hold?
 Es la forma más exacta. Usa una botella llena y sirve tu vaso hasta donde siempre lo llenas, hasta vaciarla.|This is the most accurate way. Use a full bottle and fill your glass as you usually do, until the bottle is empty.
 ¿Cuánto trae la botella? Lo dice la etiqueta, en ml|How much does the bottle hold? It's on the label, in ml
 ¿Cuántos vasos llenaste? Puede ser 2,5|How many glasses did you fill? It can be 2.5
-Llénalo hasta la línea celeste y toca «Tomé un vaso» cada vez que lo termines.|Fill it up to the blue line and tap "I drank a glass" each time you finish it.
+Llénalo hasta la línea celeste y toca el + cada vez que lo termines.|Fill it up to the blue line and tap + each time you finish it.
 Es una medida aproximada. Para tenerla exacta, mídelo con una botella.|This is an approximate measure. For an exact one, measure it with a bottle.
-Escribe entre 10 y 3000 ml|Enter between 10 and 3000 ml
-Un vaso trae entre 50 y 1500 ml|A glass holds between 50 and 1500 ml
-Vaso guardado|Glass saved
 Revisa los números|Check the numbers
 Medir mi vaso|Measure my glass
 Pon tu vaso en la mesa. Al lado, pegada al vaso,|Put your glass on the table. Next to it, touching the glass,
@@ -1356,7 +1351,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   ['hace (\\d+) días','[1] days ago'],['Actualizado (.+?)\\.?',(a,x)=>'Updated '+tr(x)+(/\.$/.test(a)?'.':'')],['Músculos donde va adelante cada uno\\. (.+)','Muscles where each of you leads. {1}'],['(\\d+) min de entrenamiento','[1] min of training'],['(\\d+) días?',(a,n)=>n+(n==1?' day':' days')],['(\\d+)\\. Tú','[1]. You'],
   ['(.+) te reta','[1] challenges you'],['(.+) actualizó su avance','[1] updated their progress'],['(.+) quiere competir contigo','[1] wants to compete with you'],['Solo actualizar a (.+)','Just update [1]'],['Solo añadir a (.+)','Just add [1]'],['Tú tienes (.+)','You have {1}'],['Ya compites con (.+)',"You're now competing with [1]"],['¿Quitar a (.+) de tus amigos\\?','Remove [1] from your friends?'],
   ['Te reto en Forja: hice (.+) de (.+)\\. ¿Me superas\\?','I challenge you on Forja: I did {1} of {2}. Can you beat me?'],
-  ['([\\d.,]+ (?:ml|L)) de ([\\d.,]+ (?:ml|L)), ([\\d.,]+) vasos?',(a,x,y,n)=>`${x} of ${y}, ${n} ${n=='1'?'glass':'glasses'}`],['([\\d.,]+ (?:ml|L)) de ([\\d.,]+ (?:ml|L))','[1] of [2]'],['de ([\\d.,]+ (?:ml|L))\\. Son ([\\d.,]+) vasos?',(a,x,n)=>`of ${x}. That's ${n} ${n=='1'?'glass':'glasses'}`],['de ([\\d.,]+ (?:ml|L))','of [1]'],['Tomé un vaso \\((\\d+) ml\\)','I drank a glass ([1] ml)'],['Tu vaso: (\\d+) ml','Your glass: [1] ml'],['Tu vaso es de (\\d+) ml','Your glass holds [1] ml'],['Hasta la línea: unos (\\d+) ml','Up to the line: about [1] ml'],
+  ['([\\d.,]+) de (\\d+) vasos','[1] of [2] glasses'],['de (\\d+) vasos','of [1] glasses'],['(\\d+) vasos?',(a,n)=>n+(n=='1'?' glass':' glasses')],['([\\d.,]+ (?:ml|L)) de ([\\d.,]+ (?:ml|L))','[1] of [2]'],['de ([\\d.,]+ (?:ml|L))','of [1]'],['Tu vaso: (\\d+) ml','Your glass: [1] ml'],['Tu vaso es de (\\d+) ml','Your glass holds [1] ml'],['Hasta la línea: unos (\\d+) ml','Up to the line: about [1] ml'],
   ['(\\d+) ejercicios?',(a,n)=>n+(n==1?' exercise':' exercises')],['(\\d+) series?',(a,n)=>n+(n==1?' set':' sets')],['(\\d+) repetición','[1] rep'],['(\\d+) segundos','[1] seconds'],['(Bajaste|Subiste) ([\\d.,]+) (kg|lb) desde el ([^.]+)\\.',(a,v,n,u,d)=>`You ${v=='Bajaste'?'lost':'gained'} ${n} ${u} since ${d}.`],['Te faltan ([\\d.,]+) (kg|lb) para tu meta de ([\\d.,]+)\\.','[1] [2] to go to your goal of [3].'],
   ['Cuenta también la barra, que suele pesar (\\d+) (kg|lb)\\. (.+)','Count the bar too, which usually weighs [1] [2]. {3}'],['Esa meta es muy baja para tu talla\\. Elige una de (.+) o más\\.','That goal is too low for your height. Choose [1] or more.'],['¡Completaste (.+)!','You completed {1}!'],['(.+) (fácil|medio|difícil)','{1}, {2}'],
   ['¿Seguro que quieres abandonar (.+)\\?','Are you sure you want to quit {1}?'],['Ya llevas (\\d+) series? hechas?\\.',(a,n)=>`You've done ${n} ${n==1?'set':'sets'} so far.`],['Aguantaste (\\d+) segundos\\. (.+)','You held for [1] seconds. {2}'],['Aguantaste (\\d+) segundos','You held for [1] seconds'],['Hiciste (\\d+) completas?\\. (.+)','You did [1] full. {2}'],['Conté (\\d+) completas','I counted [1] full reps'],
