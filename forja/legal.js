@@ -23,7 +23,7 @@ en:['Terms and conditions',[
 ['Changes','Forja may change or stop working for a while. If we change something important in these terms, we will ask you again. The laws of Peru apply, along with your consumer rights in your country.']]]},
 privacidad:{es:['Política de privacidad',[
 ['En corto','Tus datos se guardan en tu celular. Forja no tiene cuentas, no tiene anuncios y no vende tus datos.'],
-['Qué guardas en Forja','Tu nombre o apodo, sexo, talla, peso, metas, estado de peso y tipo de cuerpo, tu horario, tus marcas, tus entrenamientos, el agua que tomas y los resúmenes que te mandan tus amigos. Se usan solo para armar tu plan, tus rangos y tus recordatorios.'],
+['Qué guardas en Forja','Tu nombre o apodo, sexo, talla, peso, metas, estado de peso y tipo de cuerpo, tu horario, tus marcas, tus entrenamientos, tu edad si la pones, lo que comes y el agua que tomas, y los resúmenes que te mandan tus amigos. Se usan solo para armar tu plan, tus rangos y tus recordatorios.'],
 ['Dónde se guardan','En la memoria del navegador o de la app, en tu propio celular. No los recibimos en ningún servidor. Por eso, si borras los datos del navegador, se pierden.'],
 ['La cámara','Cuenta tus repeticiones, mira tu forma y mide tu vaso de agua. Todo se calcula dentro del celular: no grabamos, no guardamos y no enviamos el video. Solo se prende si das permiso.'],
 ['Lo que compartes tú','Si mandas tu link a un amigo, ese link lleva tu nombre, tus rangos, tus mejores marcas y tu semana de entrenamiento. Nunca lleva tu peso. Si agregas tus horarios a un calendario, los guarda ese calendario.'],
@@ -33,7 +33,7 @@ privacidad:{es:['Política de privacidad',[
 ['Si esto cambia','Si más adelante hay cuentas, anuncios o pagos, cambiaremos esta política y te pediremos permiso otra vez antes de usar tus datos de otra forma.']]],
 en:['Privacy policy',[
 ['In short','Your data is stored on your phone. Forja has no accounts, no ads and does not sell your data.'],
-['What you store in Forja','Your name or nickname, sex, height, weight, goals, weight status and body type, your schedule, your records, your workouts, the water you drink and the summaries your friends send you. They are only used to build your plan, your ranks and your reminders.'],
+['What you store in Forja','Your name or nickname, sex, height, weight, goals, weight status and body type, your schedule, your records, your workouts, your age if you enter it, what you eat and drink, and the summaries your friends send you. They are only used to build your plan, your ranks and your reminders.'],
 ['Where it is stored','In the memory of the browser or app, on your own phone. We do not receive it on any server. That is why it is lost if you clear your browser data.'],
 ['The camera','It counts your reps, looks at your form and measures your glass of water. Everything is calculated on the phone: we do not record, store or send the video. It only turns on if you allow it.'],
 ['What you share','If you send your link to a friend, it contains your name, your ranks, your best records and your training week. It never contains your weight. If you add your schedule to a calendar, that calendar stores it.'],

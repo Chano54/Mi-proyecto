@@ -1,7 +1,7 @@
 // Permite usar la app sin internet. Primero busca la versión nueva; si no hay red, usa la guardada.
-const C = 'forja-14';
+const C = 'forja-15';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'bienvenida.js', 'idioma.js', 'sonido.js', 'camara.js', 'paquetes.js', 'plan.js', 'legal.js', 'terminos.html', 'privacidad.html', 'piel-magma.webp', 'piel-hielo.webp', 'piel-galaxia.webp', 'gema-magma.webp', 'gema-hielo.webp', 'gema-galaxia.webp', 'amigos.js', 'agua.js', 'musica.mp3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
+  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'figuras.js', 'ejercicios.js', 'bienvenida.js', 'idioma.js', 'sonido.js', 'camara.js', 'paquetes.js', 'plan.js', 'legal.js', 'comida.js', 'terminos.html', 'privacidad.html', 'piel-magma.webp', 'piel-hielo.webp', 'piel-galaxia.webp', 'gema-magma.webp', 'gema-hielo.webp', 'gema-galaxia.webp', 'amigos.js', 'agua.js', 'musica.mp3', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'])));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {

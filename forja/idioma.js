@@ -818,6 +818,97 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Comida|Food
+Anotar|Log
+Proteína|Protein
+Carbohidratos|Carbs
+Grasa|Fat
+Desayuno|Breakfast
+Almuerzo|Lunch
+Cena|Dinner
+Snack|Snack
+Snacks al día|Snacks a day
+Menos snacks|Fewer snacks
+Más snacks|More snacks
+Cambiar mi meta de calorías|Change my calorie goal
+Poner mi edad para ajustar mi meta|Add my age to adjust my goal
+Ver recetas|See recipes
+Recetas|Recipes
+Todas|All
+Lo elegí por las calorías y la proteína que te faltan hoy.|I picked these based on the calories and protein you have left today.
+Ver otras ideas|See other ideas
+Ideas según lo que te falta hoy|Ideas based on what you have left today
+Forja Plus mira tus calorías y tu proteína, y te propone qué comer, con receta.|Forja Plus looks at your calories and protein, and suggests what to eat, with the recipe.
+Ver la guía otra vez|See the guide again
+Son aproximaciones: cambian según la receta, la marca y el tamaño del plato.|These are estimates: they change with the recipe, the brand and the size of the serving.
+Sirven para orientarte, no reemplazan a un nutricionista.|They are a guide and don't replace a nutritionist.
+Busca un plato o alimento|Search a dish or food
+¿No está, o en tu casa lo hacen distinto?|Not here, or made differently at home?
+Crea tu plato con sus ingredientes y Forja suma lo que aporta.|Create your dish from its ingredients and Forja adds up what it has.
+Crear mi plato|Create my dish
+Lo tuyo y lo más común|Yours and the most common
+Lo más común|Most common
+No encontré esa comida. Prueba con otro nombre o crea tu plato.|I couldn't find that food. Try another name or create your dish.
+Con Forja Plus abres los ingredientes, las cantidades y los pasos de cada una.|With Forja Plus you open the ingredients, amounts and steps of each one.
+Añadir a mi día|Add to my day
+Ingredientes|Ingredients
+En mi casa lo hacen distinto|At home we make it differently
+Cambiar la receta|Change the recipe
+Mi receta|My recipe
+¿Cómo se llama?|What is it called?
+¿Para cuántos platos alcanza?|How many plates does it make?
+Si anotas toda la olla, pon cuántos salen.|If you enter the whole pot, say how many plates it makes.
+Gramos|Grams
+Quitar|Remove
+Añadir ingrediente|Add ingredient
+Las cantidades van en gramos.|Amounts are in grams.
+Cada plato tiene|Each plate has
+Guardar mi plato|Save my dish
+Borrar este plato|Delete this dish
+Porciones|Servings
+O en gramos|Or in grams
+¿En qué comida?|Which meal?
+Añadir|Add
+Añadido|Added
+Quitado|Removed
+Borrado|Deleted
+Escribe entre 1 y 5000 gramos|Enter between 1 and 5000 grams
+Mi meta de calorías|My calorie goal
+Tu edad|Your age
+Es un cálculo con tu peso, tu talla, tu edad y los días que entrenas. Si estás embarazada, tienes una enfermedad o te preocupa tu relación con la comida, habla con un médico o nutricionista.|This is calculated from your weight, height, age and training days. If you are pregnant, have a medical condition or worry about your relationship with food, talk to a doctor or nutritionist.
+Listo|Done
+Es para mantener tu peso.|This is to maintain your weight.
+Es un poco menos de lo que gastas, para bajar de a pocos sin perder fuerza.|This is a little less than you burn, to lose weight slowly without losing strength.
+Es un poco más de lo que gastas, para ganar músculo.|This is a little more than you burn, to build muscle.
+Tu peso está por debajo de lo sano, así que la meta es para subir.|Your weight is below the healthy range, so the goal is to gain.
+Con menos de 18 años tu cuerpo todavía crece: no te pongo una meta para bajar.|Under 18 your body is still growing, so I don't set a weight-loss goal.
+Si quieres hacerlo, ve con un nutricionista.|If you want to lose weight, see a nutritionist.
+Pon tu edad para ajustarla a tu meta.|Add your age to match it to your goal.
+Usar la que me calcula Forja|Use the one Forja calculates
+Escribe una edad entre 14 y 99|Enter an age between 14 and 99
+Busca un ingrediente|Search an ingredient
+No encontré ese ingrediente. Prueba con uno parecido.|I couldn't find that ingredient. Try a similar one.
+Son 30 ingredientes como máximo|30 ingredients at most
+Ponle un nombre a tu plato|Give your dish a name
+Falta la cantidad de un ingrediente|One ingredient has no amount
+¿Borrar este plato? Lo que ya anotaste se queda.|Delete this dish? What you already logged stays.
+Ese plato ya no está en tu lista. ¿Quitarlo de hoy?|That dish is no longer in your list. Remove it from today?
+1 plato|1 plate
+Tu día|Your day
+Aquí ves cuánto llevas hoy y cuánto te queda. Toca tu meta si la quieres cambiar.|Here you see how much you've had today and how much is left. Tap your goal to change it.
+Tus snacks|Your snacks
+Con estos botones eliges cuántos snacks comes al día. Puedes cambiarlo cuando quieras.|Use these buttons to choose how many snacks you eat a day. You can change it anytime.
+Anota lo que comes|Log what you eat
+Toca el más, busca tu comida y elige cuánto fue.|Tap the plus, search your food and choose how much it was.
+Platillos con su imagen, sus pasos y lo que aportan.|Dishes with a picture, steps and nutrition.
+Entendido|Got it
+Anotar tu comida y ver tus calorías|Log your food and see your calories
+Recetas con imagen y pasos|Recipes with pictures and steps
+Ideas de qué comer según lo que te falta|Ideas of what to eat based on what you have left
+Tus propios platos, con la receta de tu casa|Your own dishes, with your home recipe
+Con imagen, pasos y cantidades, según las calorías y la proteína que te faltan.|With pictures, steps and amounts, based on the calories and protein you have left.
+Tus propios platos|Your own dishes
+Pones la receta de tu casa y Forja suma lo que aporta.|Enter your home recipe and Forja adds up what it has.
 Antes de empezar|Before you start
 Tus datos se guardan en este celular.|Your data is stored on this phone.
 El video de la cámara no se graba ni se envía.|The camera video is never recorded or sent.
@@ -867,6 +958,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['(\\d+) de (\\d+) kcal','[1] of [2] kcal'],['de (\\d+) kcal','of [1] kcal'],['(\\d+) de (\\d+) g','[1] of [2] g'],['unas (\\d+) kcal','about [1] kcal'],['Te quedan unas (\\d+) kcal para hoy\\.','You have about [1] kcal left today.'],['Pasaste tu meta por (\\d+) kcal\\. Un día no cambia nada, sigue normal\\.','You went over your goal by [1] kcal. One day changes nothing, carry on as usual.'],['Añadir a tu (.+)','Add to {1}'],['Qué comer en tu (.+)','What to eat for {1}'],['[Ss]nack (\\d)','Snack [1]'],['(.+)[,:] (\\d+) g','{1}, [2] g'],['Para 1 persona\\. Lista en (\\d+) minutos\\.','For 1 person. Ready in [1] minutes.'],['(\\d+) recetas paso a paso','[1] step-by-step recipes'],['(\\d+) recetas y qué comer hoy','[1] recipes and what to eat today'],
   ['Llega a (.+) entre el (.+) y el (.+)','Reach [1] between [2] and [3]'],['Nota el cambio entre el (.+) y el (.+)','Notice the change between [1] and [2]'],['De (.+) a (.+): mira en qué fecha puedes llegar\\.','From [1] to [2]: see what date you could get there.'],['De (.+) a (.+), semana a semana\\.','From [1] to [2], week by week.'],
   ['De (\\d+) a (\\d+) semanas con tu plan\\.','[1] to [2] weeks with your plan.'],['Más trabajo para (.+), para que no te frenen\\.','More work for {1}, so they don\'t hold you back.'],
   ['Refuerzo para (.+)\\.','Extra work for {1}.'],['Entrenas todos los días, sin descanso, con lo que tienes: (.+)\\.','You train every day, no rest days, with what you have: {1}.'],['Entrenas (.+), con lo que tienes: (.+)\\.','You train on {1}, with what you have: {2}.'],['Ahorras (\\d+)%','You save [1]%'],['Son (\\$[\\d.]+) al mes\\. El precio tachado es lo que pagarías mes a mes\\.',"That's [1] a month. The crossed-out price is what you'd pay month by month."],
@@ -902,7 +994,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   ['Tiene que verse tu cuerpo completo: no veo (.+)',"I need to see your whole body: I can't see {1}"],['No muevas (.+)',"Don't move {1}"],['(.+): esa no contó',"{1}: that one didn't count"],['¡(\\d+)! Sigue así','[1]! Keep it up'],['(.+), (de costado|de frente o de espaldas) a la cámara','{1}, {2} to the camera'],['(.+), al','{1}, to'],
   ['(.+), (de costado|de frente o de espaldas)','{1}, {2}'],['Menos','Less']
   ].map(([a,b])=>[new RegExp('^'+a+'$'),b]);
-  const NADA=/\b(kg|lb|ml|min|reps?|cm|s|L|FORJA|Forja|III|II|I|TikTok|Instagram|YouTube)\b/g;
+  const NADA=/\b(kcal|g|kg|lb|ml|min|reps?|cm|s|L|FORJA|Forja|III|II|I|TikTok|Instagram|YouTube)\b/g;
   const caja=(c,v)=>{if(v[0]=='^')return v.slice(1);if(/[A-ZÁÉÍÓÚÑ]/.test(c[0]))return v[0].toUpperCase()+v.slice(1);return c[0]!=c[0].toUpperCase()&&!/^(I |I'|I$)/.test(v)?v[0].toLowerCase()+v.slice(1):v};
   /* Devuelve null si no sabe traducirlo */
   const busca=c=>{if(/^([A-Z]|(Mon|Tue|Wed|Thu|Fri|Sat|Sun), [A-Z][a-z]{2} \d+)$/.test(c)||!/[a-záéíóúñ]/i.test(c.replace(NADA,'')))return c;let v=D.get(c.toLowerCase());if(v)return caja(c,v);const f=c.match(/^([\s\S]+?)([.:,]+)$/);if(f&&(v=D.get(f[1].toLowerCase())))return caja(c,v)+f[2];

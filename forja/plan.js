@@ -1,6 +1,6 @@
 /* Plan por días, racha, fechas y precios. Solo cuentas: lo que se ve está en index.html */
 /* Precios en dólares. El tachado del año es real: lo que costarían 12 meses pagados uno por uno */
-const PRECIO={mes:2.99,ano:19.99},usd=n=>'$'+n.toFixed(2),AHORRO=Math.round((1-PRECIO.ano/(PRECIO.mes*12))*100);
+const PRECIO={mes:4.99,ano:29.99},usd=n=>'$'+n.toFixed(2),AHORRO=Math.floor((1-PRECIO.ano/(PRECIO.mes*12))*100);
 /* Diseños especiales: [nombre, detalle, color, fondo] */
 const DISENO={magma:['Magma','Roca negra con lava viva adentro','#ff8a3c','#6b220e'],hielo:['Glaciar','Hielo partido, frío y limpio','#8adcf7','#17516f'],galaxia:['Galaxia','Nebulosas y estrellas','#b48cff','#43207a']};
 /* Ideas para el día de descanso: salen 3 distintas cada vez */
