@@ -816,6 +816,30 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Antes de empezar|Before you start
+Tus datos se guardan en este celular.|Your data is stored on this phone.
+El video de la cámara no se graba ni se envía.|The camera video is never recorded or sent.
+Tienes 14 años o más. Si eres menor de 18, tienes permiso de tus papás o tutor.|You are 14 or older. If you are under 18, you have permission from a parent or guardian.
+Términos y condiciones|Terms and conditions
+Política de privacidad|Privacy policy
+Leí y acepto los términos y la política de privacidad|I have read and accept the terms and the privacy policy
+Ayuda y privacidad|Help and privacy
+Escribir a soporte|Contact support
+Gratis o Forja Plus|Free or Forja Plus
+Plus|Plus
+Forja Plus|Forja Plus
+Rangos por músculo|Rank for each muscle
+Cámara que cuenta|Camera that counts
+Amigos y racha|Friends and streak
+Plan día por día|Day-by-day plan
+Eliges tus días|You choose your days
+Sin anuncios|No ads
+Por ahora|For now
+Siempre|Always
+Incluido|Included
+No incluido|Not included
+Ver Forja Plus|See Forja Plus
+Tienes Forja Plus. Mientras Forja está en prueba, es gratis.|You have Forja Plus. It's free while Forja is in testing.
 Por qué puede ayudarte a avanzar más rápido|Why it can help you progress faster
 A todo lo gratis se le suma esto:|On top of everything free, you get:
 Refuerzo donde más te falta|Extra work where you need it most
