@@ -1132,6 +1132,8 @@ Tus correcciones de comida ayudan a entrenar la IA de Forja.|Your food correctio
 Tus correcciones de comida no se envían.|Your food corrections are not sent.
 Dejar de ayudar|Stop helping
 Ayudar a la comunidad|Help the community
+Quiero ayudar a la comunidad|I want to help the community
+Opcional. Cuando corrijas a la IA de comida, se envía la foto del plato y tu corrección para que reconozca mejor. Sin tu nombre ni tu peso.|Optional. When you correct the food AI, the photo of the plate and your correction are sent so it recognizes food better. Without your name or weight.
 No es ninguno|None of these
 ¿Qué es, entonces?|What is it, then?
 Escríbelo y elígelo abajo. Con tu corrección, la IA aprende en tu celular.|Type it and pick it below. Your correction teaches the AI on your phone.
