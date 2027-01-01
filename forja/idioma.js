@@ -818,6 +818,64 @@ Volver a la gratis|Go back to free
 Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
+Tu presupuesto|Your budget
+¿Cuánto puedes gastar en comida?|How much can you spend on food?
+Para hoy|For today
+Para la semana|For the week
+Para 1 persona. Precios en la moneda de|For 1 person. Prices in the currency of
+. El país se cambia en Perfil.|. You can change the country in Profile.
+Nos basamos en los precios de la web de plazaVea del|We use the prices from the plazaVea website from
+. En la tienda física pueden cambiar.|. Prices in the physical store may differ.
+Son precios aproximados: partimos de los precios web de un supermercado de Perú y los ajustamos a tu país. En la tienda física pueden cambiar.|These are approximate prices: we start from the online prices of a supermarket in Peru and adjust them to your country. Prices in the physical store may differ.
+Todavía no tengo precios de tu país, así que uso un precio medio en dólares. En la tienda física pueden cambiar.|I do not have prices for your country yet, so I use an average price in dollars. Prices in the physical store may differ.
+¿Qué tienes en tu cocina?|What do you have in your kitchen?
+Toca lo que ya tienes y no lo ponemos en la compra. Marca solo lo que te alcance para hoy.|Tap what you already have and we leave it off the shopping list. Only mark what will last you for today.
+Toca lo que ya tienes y no lo ponemos en la compra. Marca solo lo que te alcance para la semana.|Tap what you already have and we leave it off the shopping list. Only mark what will last you for the week.
+Despensa|Pantry
+Carnes y huevos|Meat and eggs
+Lácteos|Dairy
+Verduras|Vegetables
+Frutas|Fruit
+Armar mi menú|Build my menu
+Armar otro menú|Build another menu
+Armando tu menú…|Building your menu…
+Tu menú de la semana|Your menu for the week
+Tu menú del día|Your menu for today
+No tienes que comprar nada|You do not need to buy anything
+Te faltan|You are short by
+Justo lo que tenías|Exactly what you had
+Te alcanza y te sobran|It is enough, and you have left
+Con lo de tu cocina te alcanza. Tu plata se queda contigo.|What is in your kitchen is enough. You keep your money.
+Es lo más barato que encontré sin dejarte con hambre. Sube un poco el monto o marca más cosas de tu cocina.|It is the cheapest I found without leaving you hungry. Raise the amount a little or mark more things from your kitchen.
+Gastas unos|You spend about
+de los|of the
+que pusiste.|you set.
+Qué vas a comer|What you will eat
+Lista de compras|Shopping list
+Toca el precio para poner lo que te costó de verdad.|Tap a price to enter what it really cost you.
+Total aproximado|Approximate total
+La sal, el vinagre, la canela y las hierbas no están en la cuenta.|Salt, vinegar, cinnamon and herbs are not included.
+Dónde comprar|Where to shop
+Google Maps te muestra los supermercados que tienes cerca, su horario y cómo llegar. Ahí le das tu ubicación a Google; Forja no la ve.|Google Maps shows you the supermarkets near you, their hours and how to get there. You give your location to Google there; Forja does not see it.
+Ver tiendas cerca|See nearby stores
+Cambiar lo de mi cocina|Change what is in my kitchen
+Cambiar mi presupuesto|Change my budget
+Escribe cuánto puedes gastar|Enter how much you can spend
+Cambiar por otra|Swap for another
+¿Cuánto cuesta en tu tienda?|How much is it in your store?
+Buscar su precio en la web|Look up its price online
+Volver al precio de Forja|Go back to Forja's price
+Escribe un precio|Enter a price
+Precio guardado|Price saved
+Cambiar precio|Change price
+Come con tu presupuesto|Eat on your budget
+Ya tienes un menú armado con su lista de compras.|You already have a menu with its shopping list.
+Dime cuánto puedes gastar y qué tienes en tu cocina. Forja te arma la comida del día o de la semana.|Tell me how much you can spend and what is in your kitchen. Forja plans your food for the day or the week.
+Ver mi menú|See my menu
+Pones cuánto puedes gastar y qué tienes en tu cocina. Te sale el menú del día o de la semana, con su lista de compras.|You enter how much you can spend and what is in your kitchen. You get the menu for the day or the week, with its shopping list.
+Menú y compras según tu presupuesto|Menu and shopping list for your budget
+Pon cuánto puedes gastar y qué tienes en tu cocina: sale tu menú y tu lista de compras.|Enter how much you can spend and what is in your kitchen: you get your menu and your shopping list.
+1 unidad|1 unit
 Mis rutinas|My routines
 Esto es de Forja Plus|This is part of Forja Plus
 Para agregar ejercicios y armar tu propio entrenamiento necesitas Forja Plus. Puedes verlo en tu perfil cuando termines.|You need Forja Plus to add exercises and build your own workout. You can see it in your profile when you finish.
@@ -1073,6 +1131,7 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['(\\d+) unidades','[1] units'],['([\\d.]+) (oz|lb)','[1] [2]'],['Tu porción: (\\d+) g','Your portion: [1] g'],['Tu porción: (\\d+) g\\. Lista en (\\d+) minutos\\.','Your portion: [1] g. Ready in [2] minutes.'],
   ['(\\d+) ejercicios?, (\\d+) min',(a,n,m)=>n+(n==1?' exercise, ':' exercises, ')+m+' min'],['Tienes (\\d+) de (\\d+) rutinas\\.','You have [1] of [2] routines.'],['Dura unos (\\d+) minutos\\.','Takes about [1] minutes.'],
   ['(\\d+) de (\\d+) kcal','[1] of [2] kcal'],['de (\\d+) kcal','of [1] kcal'],['(\\d+) de (\\d+) g','[1] of [2] g'],['unas (\\d+) kcal','about [1] kcal'],['Te quedan unas (\\d+) kcal para hoy\\.','You have about [1] kcal left today.'],['Pasaste tu meta por (\\d+) kcal\\. Un día no cambia nada, sigue normal\\.','You went over your goal by [1] kcal. One day changes nothing, carry on as usual.'],['Añadir a tu (.+)','Add to {1}'],['Qué comer en tu (.+)','What to eat for {1}'],['[Ss]nack (\\d)','Snack [1]'],['(.+)[,:] (\\d+) g','{1}, [2] g'],['Para 1 persona\\. Lista en (\\d+) minutos\\.','For 1 person. Ready in [1] minutes.'],['(\\d+) recetas paso a paso','[1] step-by-step recipes'],['(\\d+) recetas y qué comer hoy','[1] recipes and what to eat today'],
   ['Llega a (.+) entre el (.+) y el (.+)','Reach [1] between [2] and [3]'],['Nota el cambio entre el (.+) y el (.+)','Notice the change between [1] and [2]'],['De (.+) a (.+): mira en qué fecha puedes llegar\\.','From [1] to [2]: see what date you could get there.'],['De (.+) a (.+), semana a semana\\.','From [1] to [2], week by week.'],
