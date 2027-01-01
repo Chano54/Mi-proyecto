@@ -819,6 +819,8 @@ Estás usando la versión gratis.|You're using the free version.
 Ver el plan personalizado|See the personalized plan
 Descanso|Rest
 Mis rutinas|My routines
+Esto es de Forja Plus|This is part of Forja Plus
+Para agregar ejercicios y armar tu propio entrenamiento necesitas Forja Plus. Puedes verlo en tu perfil cuando termines.|You need Forja Plus to add exercises and build your own workout. You can see it in your profile when you finish.
 Sin ejercicios todavía|No exercises yet
 Mi rutina|My routine
 Arma la tuya con los ejercicios que más te gustan.|Build your own with the exercises you like most.
@@ -848,7 +850,9 @@ Borrar rutina|Delete routine
 ¿Borrar esta rutina? Tu historial se queda.|Delete this routine? Your history stays.
 Subir|Move up
 Bajar|Move down
-Hacer un ejercicio suelto|Do a single exercise
+Hacer sueltos los ejercicios de las rutinas gratis|Do single exercises from the free routines
+Hacer suelto cualquier ejercicio|Do any exercise on its own
+Con candado: para hacerlos sueltos necesitas Forja Plus. Ver cómo se hacen es gratis.|With a lock: you need Forja Plus to do them on their own. Seeing how they're done is free.
 Hasta 5 rutinas hechas por ti|Up to 5 routines you build
 Favoritos: ejercicios y recetas|Favorites: exercises and recipes
 Ya tienes 5 rutinas|You already have 5 routines
