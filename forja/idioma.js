@@ -651,6 +651,12 @@ Preparando la IA. La primera vez demora un poco.|Getting the AI ready. The first
 No pude cargar la IA|I couldn't load the AI
 Revisa tu internet: la primera vez descarga unos 20 MB. Después funciona sin conexión.|Check your internet: the first time it downloads about 20 MB. After that it works offline.
 La cámara se detuvo|The camera stopped
+Se cortó la imagen. Estoy prendiendo la cámara otra vez|The picture cut out. I'm turning the camera back on
+Listo, ya te veo otra vez|All set, I can see you again
+No llega imagen de la cámara. Revisa que nada la tape y cierra otras apps que la usen|No picture from the camera. Check that nothing is covering it and close other apps using it
+Prender la cámara otra vez|Turn the camera on again
+La cámara se recupera sola|The camera recovers by itself
+Si la imagen se pone negra, Forja vuelve a prender la cámara sin que toques nada.|If the picture goes black, Forja turns the camera back on without you touching anything.
 Cierra otras apps que la estén usando y vuelve a intentar.|Close other apps that are using it and try again.
 El video y el sonido no se graban ni salen de tu celular.|Video and sound are not recorded and never leave your phone.
 El micrófono solo sirve para notar cuándo te empieza a costar.|The microphone is only used to notice when it starts getting hard.
@@ -969,6 +975,8 @@ Empezar otro plan|Start another plan
 ¿Empezar otro plan desde hoy? Tu historial, tus rangos y tus fotos se quedan.|Start another plan today? Your history, ranks and photos stay.
 Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Copy the text and save it in your notes. Progress photos are not included: they are too big.
 Tus datos viven solo en este celular. Si borras los datos del navegador, se pierden. Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Your data lives only on this phone. If you clear your browser data, it is lost. Copy the text and save it in your notes. Progress photos are not included: they are too big.
+Versión 9|Version 9
+Versión 8|Version 8
 Versión 7|Version 7
 Calienta y estira|Warm up and stretch
 3 minutos antes y 3 después, según lo que entrenas.|3 minutes before and 3 after, based on what you train.
