@@ -64,16 +64,19 @@ const esfuerzo=reps=>{if(reps.length<5)return 0;const med=a=>a.slice().sort((x,y
 /* Tipo de cuerpo aproximado: ancho de cintura contra hombros, junto con peso y talla */
 const tipoCuerpo=(forma,kg,h)=>{const m=kg/(h/100)**2;return m<20.5||(m<22&&forma<1)?'ecto':m>=26&&forma>=1?'endo':'meso'};
 const Cam=(()=>{
-  let modelo,stream,vivo=0,mic,buf,candado;
+  let modelo,stream,vivo=0,mic,buf,candado,guardia;
+  /* En el iPhone, usar el micrófono mientras la app habla puede dejar la cámara en negro: ahí va solo el video */
+  const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
   const el=(h)=>{const d=document.createElement('div');d.id='cam';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=h;document.body.append(d);return d};
   const $c=s=>document.querySelector('#cam '+s);
   const carga=async masc=>{if(!modelo)modelo=(async()=>{const{PoseLandmarker}=await import('./ia/vision_bundle.mjs');const u=f=>new URL('ia/'+f,location.href).href;
       return PoseLandmarker.createFromOptions({wasmLoaderPath:u('vision_wasm_internal.js'),wasmBinaryPath:u('vision_wasm_internal.wasm')},{baseOptions:{modelAssetPath:u('pose.task'),delegate:'CPU'},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.25,minPosePresenceConfidence:.35,outputSegmentationMasks:false})})();
     try{const m=await modelo;await m.setOptions({outputSegmentationMasks:!!masc});return m}catch(e){modelo=null;throw e}};
-  const apaga=()=>{vivo++;try{speechSynthesis.cancel();screen.orientation.unlock()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mic){try{mic.disconnect()}catch(e){}mic=null}buf=null;if(candado){candado.release().catch(()=>{});candado=null}
+  const apaga=()=>{vivo++;clearInterval(guardia);try{speechSynthesis.cancel();screen.orientation.unlock()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(mic){try{mic.disconnect()}catch(e){}mic=null}buf=null;if(candado){candado.release().catch(()=>{});candado=null}
     try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}const d=document.querySelector('#cam');if(d)d.remove()};
   const prende=async(cara,audio)=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
     if(stream)stream.getTracks().forEach(t=>t.kind=='video'&&t.stop());const video={facingMode:cara,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}};
+    if(IOS){audio=false;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
     if(audio){try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
       try{return await navigator.mediaDevices.getUserMedia({video,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){}}
     return navigator.mediaDevices.getUserMedia({video})};
@@ -96,10 +99,22 @@ const Cam=(()=>{
       document.querySelector('#cam').innerHTML=`<div class="vista"><video playsinline muted autoplay></video><canvas></canvas></div><div class="ch"><button class="back" id="cx" aria-label="Retroceder">${ATRAS}</button><b></b><button id="cf">Girar cámara</button></div><div class="cn num" id="cn" aria-live="polite"></div><div class="cp"><p id="cm" role="status">Preparando la IA. La primera vez demora un poco.</p><button class="big" id="cg2" hidden></button><button class="pri big" id="ct" hidden>Parar</button></div>`;
       $c('#cx').onclick=cerrar;const v=$c('video'),cv=$c('canvas'),espejo=()=>$c('.vista').classList.toggle('esp',cara=='user');espejo();v.srcObject=s;v.play().catch(()=>{});
       try{candado=await navigator.wakeLock.request('screen')}catch(e){}
-      $c('#cf').onclick=async()=>{const b=$c('#cf');b.disabled=true;const antes=cara;cara=cara=='user'?'environment':'user';try{const n=await prende(cara,false);if(yo!=vivo)return n.getTracks().forEach(t=>t.stop());stream.getAudioTracks().forEach(t=>n.addTrack(t));stream=n;v.srcObject=n;v.play().catch(()=>{});espejo()}catch(e){cara=antes;try{const n=await prende(cara,false);stream=n;v.srcObject=n;v.play().catch(()=>{})}catch(z){}}if(yo==vivo)b.disabled=false};
+      /* Vigila la imagen: si llega negra, congelada o el celular la corta, vuelve a prender la cámara */
+      let malas=-4,intentos=0,ocupada=false,negra=false;const mini=document.createElement('canvas');mini.width=16;mini.height=12;const mx=mini.getContext('2d',{willReadFrequently:true});
+      const aviso=x=>{const c=$c('#cm');if(c){c.dicho=x;c.textContent=x}},otra=$c('#cg2');
+      const revive=async()=>{if(ocupada||yo!=vivo)return;ocupada=true;intentos++;otra.hidden=true;aviso('Se cortó la imagen. Estoy prendiendo la cámara otra vez');
+        try{stream.getTracks().forEach(t=>t.stop());if(mic){try{mic.disconnect()}catch(e){}mic=null;buf=null}const n=await prende(cara,false);if(yo!=vivo)return n.getTracks().forEach(t=>t.stop());stream=n;v.srcObject=null;v.srcObject=n;v.play().catch(()=>{})}catch(e){}
+        malas=-4;ocupada=false};
+      const sirve=()=>{const t=stream&&stream.getVideoTracks()[0];if(!t||t.readyState=='ended'||t.muted)return false;if(v.paused)v.play().catch(()=>{});if(v.readyState<2||!v.videoWidth)return false;
+        try{mx.drawImage(v,0,0,16,12);const d=mx.getImageData(0,0,16,12).data;for(let i=0;i<d.length;i+=4)if(d[i]>3||d[i+1]>3||d[i+2]>3)return true;return false}catch(e){return true}};
+      guardia=setInterval(()=>{if(yo!=vivo)return clearInterval(guardia);if(document.hidden||ocupada){malas=Math.min(malas,0);return}
+        if(sirve()){malas=Math.min(malas,0);if(negra){negra=false;intentos=0;otra.hidden=true;aviso('Listo, ya te veo otra vez')}return}
+        if(++malas<3)return;negra=true;if(intentos<2)return revive();
+        aviso('No llega imagen de la cámara. Revisa que nada la tape y cierra otras apps que la usen');otra.hidden=false;otra.textContent='Prender la cámara otra vez';otra.onclick=()=>{intentos=1;revive()}},500);
+      $c('#cf').onclick=async()=>{const b=$c('#cf');if(ocupada)return;ocupada=true;b.disabled=true;const antes=cara;cara=cara=='user'?'environment':'user';try{const n=await prende(cara,false);if(yo!=vivo)return n.getTracks().forEach(t=>t.stop());stream.getAudioTracks().forEach(t=>n.addTrack(t));stream=n;v.srcObject=n;v.play().catch(()=>{});espejo();malas=-4;intentos=0}catch(e){cara=antes;try{const n=await prende(cara,false);stream=n;v.srcObject=n;v.play().catch(()=>{})}catch(z){}}if(yo==vivo){b.disabled=false;ocupada=false}};
       let m;try{m=await carga(masc)}catch(e){if(yo==vivo)falla(['No pude cargar la IA','Revisa tu internet: la primera vez descarga unos 20 MB. Después funciona sin conexión.']);return}
-      if(yo!=vivo)return;let ult=0,ts=0,kg=0,vista=false,sinVer=0;const gc=document.createElement('canvas'),nec=echado||junto,G=echado?GIROS:PARADO;const paso=corre({msg:t=>{const c=$c('#cm');if(c&&c.dicho!=t){c.dicho=t;c.textContent=t}},num:t=>{const c=$c('#cn');if(c&&c.textContent!=String(t))c.textContent=t},boton:$c('#ct'),otro:$c('#cg2'),cv,v,cerrar:apaga,falla});
-      const ciclo=()=>{if(yo!=vivo)return;const t=performance.now();if(t-ult>=45&&v.readyState>=2&&v.videoWidth){ult=t;if(cv.width!=v.videoWidth||cv.height!=v.videoHeight){cv.width=v.videoWidth;cv.height=v.videoHeight}
+      if(yo!=vivo)return;malas=Math.min(malas,0);let ult=0,ts=0,kg=0,vista=false,sinVer=0;const gc=document.createElement('canvas'),nec=echado||junto,G=echado?GIROS:PARADO;const paso=corre({msg:t=>{const c=$c('#cm');if(c&&c.dicho!=t){c.dicho=t;c.textContent=t}},num:t=>{const c=$c('#cn');if(c&&c.textContent!=String(t))c.textContent=t},boton:$c('#ct'),otro:$c('#cg2'),cv,v,cerrar:apaga,falla});
+      const ciclo=()=>{if(yo!=vivo)return;const t=performance.now();if(!negra&&!ocupada&&t-ult>=45&&v.readyState>=2&&v.videoWidth){ult=t;if(cv.width!=v.videoWidth||cv.height!=v.videoHeight){cv.width=v.videoWidth;cv.height=v.videoHeight}
           ts=Math.max(ts+1,Math.round(t));let r,lado,esc;const giro=!nec||G[kg]==null?null:G[kg]*Math.PI/180;try{
             /* A la IA le cuesta ver a alguien echado: le paso la imagen girada, casi como si estuviera parado, y prueba varios ángulos */
             if(giro!=null){const W=v.videoWidth,H=v.videoHeight,L=lado=gc.width=gc.height=640,e=esc=L/Math.max(W,H)/1.12,x=gc.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,L,L);x.translate(L/2,L/2);x.rotate(giro);x.drawImage(v,-W*e/2,-H*e/2,W*e,H*e);r=m.detectForVideo(gc,ts)}else r=m.detectForVideo(v,ts)}catch(e){return falla(['La cámara se detuvo','Cierra otras apps que la estén usando y vuelve a intentar.'])}
@@ -110,7 +125,7 @@ const Cam=(()=>{
   /* Puntos corregidos por la forma de la imagen, para que los ángulos salgan bien */
   const pt=(l,i,cv)=>({x:l[i].x*cv.width,y:l[i].y*cv.height});
   const contar=({id,nombre,alFin,sale,fig})=>{const c=CAM[id],q=c.quieto,vista=c.vista||'de costado',nec=[...new Set([...c.ve,...(c.mueve?[]:c.j)])],ini=c.ini+', '+vista+' a la cámara';
-    abre({titulo:nombre,fig,audio:!q,[c.echado?'echado':'junto']:nec,boton:'Prender la cámara',sale,nota:`El video y el sonido no se graban ni salen de tu celular.${q?'':' El micrófono solo sirve para notar cuándo te empieza a costar.'}`,
+    abre({titulo:nombre,fig,audio:!q&&!IOS,[c.echado?'echado':'junto']:nec,boton:'Prender la cámara',sale,nota:`El video y el sonido no se graban ni salen de tu celular.${q||IOS?'':' El micrófono solo sirve para notar cuándo te empieza a costar.'}`,
       pasos:[c.echado?'Pon el celular <b>echado</b> (horizontal), apoyado contra algo firme en el piso, a unos 2 o 3 metros.':'Apoya el celular parado contra algo firme, a unos 2 o 3 metros.',`${c.ini}, <b>${vista}</b> a la cámara.`,`Tiene que verse tu <b>cuerpo completo</b>${nec.includes('tobillo')?', de la cabeza a los pies':''}. Sube el volumen: te voy hablando.`,q?'El tiempo corre solo mientras tengas el cuerpo recto. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.':'Empieza cuando escuches el sonido. Solo cuento las completas. Si paras 5 segundos, se cierra la cuenta y la próxima empieza de cero.'],
       corre:({msg,num,boton,otro,cv,cerrar})=>{const k=new Contador(c);let lado=0,listo=0,va=false,ultRep=0,voz=0,sordo=0,prev=0,aviso=0,visto=0,mal=0,B=[],cero=null,largo=1,base=null,quieto={},tam='',girar=!!c.echado,dicho='',hablo=0,desde=0,ulTxt='';
         const fin=()=>{const n=q?Math.floor(k.seg):k.n,duro=q?0:esfuerzo(k.reps);cerrar();n?Son.fx('gana'):0;alFin(n,duro)};boton.onclick=fin;boton.hidden=false;num(q?'0 s':'0');
