@@ -803,6 +803,7 @@ Ya lo haces: confírmalo con la cámara|You can already do it: confirm it with t
 Todo en una sola serie, sin parar. Si paras, vuelves a empezar de cero. Para subir más de un rango, la cámara tiene que verlo.|All in a single set, without stopping. If you stop, you start again from zero. To climb more than one rank, the camera has to see it.
 Tiene que ser todo en una sola serie, sin parar. Si paras, vuelves a empezar de cero.|It has to be all in a single set, without stopping. If you stop, you start again from zero.
 Anota una sola serie, hecha sin parar y con buena técnica. No sumes varias.|Log a single set, done without stopping and with good form. Don't add several together.
+Anota una sola serie, hecha sin parar y con buena técnica. No sumes varias. A mano subes como máximo un rango; con la cámara, todos.|Log a single set, done without stopping and with good form. Don't add several together. By hand you go up one rank at most; with the camera, all of them.
 Hacerlo con la cámara|Do it with the camera
 Ver cuándo subo y qué me frena|See when I rank up and what's holding me back
 A tu ritmo|At your pace
@@ -975,6 +976,117 @@ Empezar otro plan|Start another plan
 ¿Empezar otro plan desde hoy? Tu historial, tus rangos y tus fotos se quedan.|Start another plan today? Your history, ranks and photos stay.
 Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Copy the text and save it in your notes. Progress photos are not included: they are too big.
 Tus datos viven solo en este celular. Si borras los datos del navegador, se pierden. Copia el texto y guárdalo en tus notas. Tus fotos de avance no entran en la copia: pesan mucho.|Your data lives only on this phone. If you clear your browser data, it is lost. Copy the text and save it in your notes. Progress photos are not included: they are too big.
+Versión 10|Version 10
+Tu primera flexión|Your first push-up
+¿No te sale ni una? Empieza en la pared y avanza paso a paso. También hay caminos para la sentadilla, la plancha y la dominada.|Can't do a single one? Start at the wall and move up step by step. There are also paths for the squat, plank and pull-up.
+Tus primeras 10 sentadillas|Your first 10 squats
+Tus primeros 30 segundos de plancha|Your first 30-second plank
+Tu primera dominada|Your first pull-up
+Ya haces flexiones|You can do push-ups now
+Ya haces sentadillas|You can do squats now
+Ya aguantas la plancha|You can hold a plank now
+Ya haces dominadas|You can do pull-ups now
+Flexión en la pared|Wall push-up
+Flexión en la mesa|Table push-up
+Flexión con rodillas apoyadas|Knee push-up
+Bajada lenta|Slow lowering
+Sentarte y pararte con ayuda|Sit and stand with help
+Sentarte y pararte sin manos|Sit and stand without hands
+Siéntate en 5 segundos|Sit down in 5 seconds
+Plancha en la mesa|Table plank
+Plancha con rodillas apoyadas|Knee plank
+Dominada solo bajando|Lowering-only pull-up
+Pon las manos en la pared, a la altura del pecho.|Put your hands on the wall at chest height.
+Da un paso atrás y deja el cuerpo recto.|Step back and keep your body straight.
+Acerca el pecho a la pared y empuja.|Bring your chest to the wall and push.
+Usa una mesa pesada, pegada a la pared, que no se mueva.|Use a heavy table against the wall that won't move.
+Manos en el borde y pies atrás, con el cuerpo recto.|Hands on the edge, feet back, body straight.
+Baja el pecho hasta el borde y empuja.|Lower your chest to the edge and push.
+Apoya las rodillas en algo blando.|Rest your knees on something soft.
+Deja una línea recta de la cabeza a las rodillas.|Keep a straight line from head to knees.
+Baja el pecho casi hasta el piso y empuja.|Lower your chest almost to the floor and push.
+Empieza arriba, con los brazos y las piernas estirados.|Start at the top with your arms and legs straight.
+Baja lo más lento que puedas, en 5 segundos.|Lower as slowly as you can, over 5 seconds.
+Apoya las rodillas para volver a subir.|Use your knees to get back up.
+Manos un poco más abiertas que los hombros.|Hands a little wider than your shoulders.
+Aprieta el abdomen y los glúteos.|Squeeze your abs and glutes.
+Baja hasta que el pecho quede cerca del piso y empuja con todo.|Lower until your chest is near the floor and push hard.
+Pon una silla firme contra la pared.|Put a sturdy chair against the wall.
+Siéntate despacio, con las manos en los muslos.|Sit down slowly with your hands on your thighs.
+Empuja con las manos y las piernas para pararte.|Push with your hands and legs to stand up.
+Estira los brazos hacia adelante.|Reach your arms forward.
+Siéntate despacio, sin dejarte caer.|Sit down slowly, without dropping.
+Párate empujando con todo el pie, sin usar las manos.|Stand up pushing through your whole foot, no hands.
+Baja contando hasta 5, sin dejarte caer.|Lower for a count of 5, without dropping.
+Toca la silla apenas, sin descansar en ella.|Barely touch the chair, without resting on it.
+Párate en un solo impulso.|Stand up in one go.
+Pies al ancho de los hombros.|Feet shoulder-width apart.
+Baja como si la silla siguiera ahí.|Lower as if the chair were still there.
+Sube empujando con todo el pie.|Come up pushing through your whole foot.
+Manos en el borde, brazos estirados y pies atrás.|Hands on the edge, arms straight, feet back.
+Aprieta el abdomen y respira normal.|Tighten your abs and breathe normally.
+Apoya los antebrazos y las rodillas en algo blando.|Rest your forearms and knees on something soft.
+Apoya los antebrazos y las puntas de los pies.|Rest on your forearms and toes.
+No hundas la espalda ni subas la cadera.|Don't let your back sag or your hips rise.
+Respira normal y aguanta.|Breathe normally and hold.
+Agarra una barra bien fija, al ancho de los hombros.|Grab a firmly fixed bar, shoulder-width.
+Cuélgate con los hombros activos, lejos de las orejas.|Hang with active shoulders, away from your ears.
+Para bajar, apoya los pies. No saltes.|To get down, put your feet on the floor. Don't jump.
+Échate debajo y agarra el borde.|Lie underneath and grab the edge.
+Jala el pecho hacia la mesa. Con las rodillas dobladas es más fácil.|Pull your chest to the table. Bending your knees makes it easier.
+Súbete a un banco firme para empezar arriba, con el mentón sobre la barra.|Step on a sturdy bench to start at the top, chin over the bar.
+Quita los pies y baja en 5 segundos.|Take your feet off and lower over 5 seconds.
+Vuelve a subir con el banco, no con los brazos.|Go back up using the bench, not your arms.
+Cuélgate con los brazos estirados.|Hang with your arms straight.
+Lleva los codos hacia el piso.|Drive your elbows toward the floor.
+Sube hasta que el mentón pase la barra.|Pull up until your chin clears the bar.
+1 completa|1 complete
+Aguanta|Hold
+Baja lento|Lower slowly
+Párate|Stand up
+Vuelve arriba con ayuda|Get back up with help
+Sube|Up
+Baja|Down
+Acércate|Move in
+Empuja|Push
+¿Cuántos segundos aguantaste?|How many seconds did you hold?
+¿Cuántas hiciste?|How many did you do?
+Fue la última serie.|That was the last set.
+Empezar la siguiente|Start the next one
+No puedo más|That's all I've got
+Empezar ya|Start now
+¿Todavía no te sale?|Can't do it yet?
+Nadie empieza sabiendo. Aquí vas de lo más fácil hasta hacerlo completo.|Nobody starts out knowing how. Here you go from the easiest version to the full one.
+Por eso vamos por pasos.|That's why we go step by step.
+Tu peso también cuenta|Your weight matters too
+Cada kilo que bajas es un kilo menos que carga tu cuerpo.|Every bit of weight you lose is less for your body to carry.
+Las dos cosas avanzan juntas: más fuerza y menos peso.|Both move forward together: more strength and less weight.
+Camina 20 o 30 minutos los días que no practicas.|Walk 20 to 30 minutes on the days you don't practice.
+Anota lo que comes y mira cuánto te queda en el día.|Log what you eat and see how much you have left for the day.
+Ver mi comida de hoy|See today's food
+Llegaste. Ahora súbele a tu rango.|You made it. Now raise your rank.
+Ver el ejercicio|See the exercise
+Tu meta|Your goal
+Para pasar al siguiente|To reach the next step
+Ve con calma y para si te falta el aire.|Take it easy and stop if you run out of breath.
+Ya practicaste hoy. Mañana descansa: el músculo crece cuando recuperas.|You already practiced today. Rest tomorrow: muscle grows while you recover.
+Intentarlo con la cámara|Try it with the camera
+Ya me salió, anotarlo|I did it, log it
+Practicar conmigo|Practice with me
+Practicar otra vez|Practice again
+La figura te marca el ritmo y cuenta contigo. Practica 3 días por semana, con un día libre en medio.|The figure sets the pace and counts with you. Practice 3 days a week, with a day off in between.
+Tu camino|Your path
+¿Muy fácil o muy difícil? Toca otro paso y sigue desde ahí.|Too easy or too hard? Tap another step and go on from there.
+Si algo te duele o te mareas, para. Las metas son una guía: cada cuerpo avanza a su ritmo.|If something hurts or you feel dizzy, stop. The goals are a guide: every body moves at its own pace.
+No me sale, enséñame|I can't do it, teach me
+Si todavía no te sale, no pasa nada. Hay un camino para llegar, empezando por algo más fácil.|If you can't do it yet, that's fine. There's a path to get there, starting with something easier.
+Enséñame paso a paso|Teach me step by step
+Lo intento otra vez|I'll try again
+No se guardó: no hiciste ninguna|Not saved: you didn't do any
+Lo que sigue:|Up next:
+La primera serie ya te salió completa. Falta que te salga en las 3.|You completed the first set. Now get it in all 3.
+Cada vez que practicas te sale un poco más. La próxima, busca una más.|Every practice gets you a little further. Next time, go for one more.
+Descansa mañana y vuelve pasado mañana.|Rest tomorrow and come back the day after.
 Versión 9|Version 9
 Versión 8|Version 8
 Versión 7|Version 7
@@ -1324,6 +1436,8 @@ Los eliges tú|You choose them`.split('\n').forEach(l=>{const i=l.indexOf('|');m
   for(const k in FRENO)mete(FRENO[k],FRENO_EN[k]);for(const k in TIPO)[0,1,2].forEach(i=>mete(TIPO[k][i],TIPO_EN[k][i]));for(const k in ESTADO){mete(ESTADO[k][0],ESTADO_EN[k][0]);mete(ESTADO[k][3],ESTADO_EN[k][1])}
   /* Frases con partes que cambian. {1} se traduce; [1] va tal cual (nombres y números) */
   const PAT=[
+  ['Paso (\\d+) de (\\d+)','Step [1] of [2]'],['Paso (\\d+) de (\\d+): (.+)','Step [1] of [2]: {3}'],['Serie (\\d+) de (\\d+)','Set [1] of [2]'],['(\\d+) lentas','[1] slow'],['3 series de (.+)','3 sets of {1}'],['Meta: (.+)','Goal: {1}'],['Descansa (\\d+) segundos','Rest [1] seconds'],['La última vez hiciste (.+)\\.','Last time you did [1].'],['Hiciste ([\\d, ]+)\\.','You did [1].'],['¡Pasaste al paso (\\d+)!','You reached step [1]!'],
+  ['En una flexión completa empujas unos (.+)\\. Con las rodillas apoyadas, unos (.+)\\. Por eso vamos por pasos\\.',"In a full push-up you push about [1]. With your knees down, about [2]. That's why we go step by step."],['En una dominada subes todo tu cuerpo: (.+)\\. Por eso vamos por pasos\\.',"In a pull-up you lift your whole body: [1]. That's why we go step by step."],['Cuando llegues a tu meta de peso, la flexión completa serán unos (.+)\\.','When you reach your goal weight, a full push-up will be about [1].'],['Cuando llegues a tu meta de peso, serán (.+)\\.','When you reach your goal weight, it will be [1].'],
   ['De ([\\d.,]+) a ([\\d.,]+ (?:kg|lb))','From [1] to [2]'],
   ['Prepárate\\. (.+)','Get ready. {1}'],['Sigue (.+)','Next: {1}'],['Un plan con tus días y más trabajo para (.+)\\. Y sin este anuncio\\.','A plan with your days and more work for {1}. And without this ad.'],['Ver mi resultado en (\\d)','See my result in [1]'],
   ['Te faltan? (\\d+) días? para cumplir tu semana\\.',(a,n)=>n+(n==1?' day':' days')+' left to complete your week.'],['Te falt(?:ó|aron) (\\d+) días?\\. Si no tienes tiempo, haz un paquete de (\\d+) minutos\\.',(a,n,m)=>'You missed '+n+(n==1?' day':' days')+'. If you are short on time, do a '+m+'-minute pack.'],
