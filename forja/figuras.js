@@ -93,7 +93,7 @@ hipthrust:{a:[92,120,-43,90,110,134,132],b:[106,88,-90,102,80,134,132],q:'cadera
 talonesp:{a:[100,68,0,96,28,100,132],b:[100,60,0,96,20,100,124],t:PIE,t2:[12,13],e:-1,q:'disco'},
 flexiones:{a:[93.300,104.300,68.200,138,134,34,128],b:[97.700,122,84.700,138,134,34,128],t:PIEP},
 dominadas:{f:1,esp:1,e:1,a:[68,34,-19,7,131,0],b:[35,34,-19,7,98,0],p:'<path d="M40 -19H160" stroke="#2a272e" stroke-width="5" stroke-linecap="round"/>',aire:1},
-remoinv:{a:[108.700,106.300,-68,66,45,168,130],b:[118.200,89.700,-51,66,45,168,130],e:-1,t:[4,-12],p:'<path d="M22 38H112" stroke="#2a272e" stroke-width="7" stroke-linecap="round"/><path d="M30 40V138M104 40V60" stroke="#2a272e" stroke-width="5"/>'},
+remoinv:{a:[108.700,106.300,-68,66,45,168,130],b:[118.200,89.700,-51,66,45,168,130],e:-1,t:[4,-12],p:'<path d="M66 32V138M48 139H84" stroke="#2a272e" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="45" r="6" fill="#6c6672" stroke="#0e0d10" stroke-width="2"/>'},
 pike:{a:[94,74,120,140,134,60,128],b:[97,78,131,140,134,60,128],t:PIEP,hd:12},
 fondosb:{a:[84,90,-5,76,92,131,131],b:[89,113,-5,76,92,131,131],p:'<rect x="38" y="95" width="42" height="7" rx="3" fill="#4b4652"/><path d="M44 102V138M74 102V138M42 95V56" stroke="#2a272e" stroke-width="5"/>'},
 fondos:{a:[100,64,0,104,65,80,112],b:[93,88,20,104,65,70,122],t:[-9,8],p:'<path d="M70 70H140" stroke="#2a272e" stroke-width="5" stroke-linecap="round"/><path d="M132 70V138" stroke="#2a272e" stroke-width="5"/>'},

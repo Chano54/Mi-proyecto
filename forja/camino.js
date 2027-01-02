@@ -1,8 +1,8 @@
 /* Caminos: llevan de "no me sale ni una" a la primera completa.
-   El orden y las metas siguen las progresiones que usan los entrenadores (pared, mesa, rodillas, bajada lenta, completa).
+   El orden y las metas siguen las progresiones que usan los entrenadores (pared, manos en alto, rodillas, bajada lenta, completa).
    Cada paso: [figura, meta, cómo hacerlo]. Si la figura aguanta quieta, la meta son segundos. */
 const silla='<rect x="36" y="107" width="44" height="7" rx="3" fill="#4b4652"/><path d="M42 114V138M74 114V138M40 107V62" stroke="#2a272e" stroke-width="5"/>';
-const mesa='<path d="M132 101H196" stroke="#4b4652" stroke-width="8" stroke-linecap="round"/><path d="M142 104V138M188 104V138" stroke="#2a272e" stroke-width="5"/>';
+const mesa='<path d="M132 101H178" stroke="#4b4652" stroke-width="8" stroke-linecap="round"/><path d="M142 104V138M172 104V138" stroke="#2a272e" stroke-width="5"/><path d="M185 -30V141" stroke="#4b4652" stroke-width="7"/>';
 Object.assign(POSE,{
 p_pared:{a:[90.500,69.900,14,148,33,75,132],b:[105,75.400,28,148,34,75,132],p:'<path d="M153 -30V141" stroke="#4b4652" stroke-width="7"/>'},
 p_mesa:{a:[79,89,50,142,95,30,130],b:[86.500,100,62,142,95,30,130],t:PIEP,p:mesa},
@@ -18,13 +18,13 @@ p_dombaja:{...POSE.dominadas,a:POSE.dominadas.b,b:POSE.dominadas.a}
 BAJO.push('p_rodillas','p_bajada','p_plrod');
 Object.assign(MOV,{
 p_pared:{n:'Flexión en la pared',m:{pecho:1,triceps:.7,hombros:.5}},
-p_mesa:{n:'Flexión en la mesa',m:{pecho:1,triceps:.8,hombros:.6}},
+p_mesa:{n:'Flexión inclinada',m:{pecho:1,triceps:.8,hombros:.6}},
 p_rodillas:{n:'Flexión con rodillas apoyadas',m:{pecho:1,triceps:.8,hombros:.6}},
 p_bajada:{n:'Bajada lenta',m:{pecho:1,triceps:.8,hombros:.6}},
 p_manos:{n:'Sentarte y pararte con ayuda',m:{cuadriceps:1,gluteos:.8}},
 p_silla:{n:'Sentarte y pararte sin manos',m:{cuadriceps:1,gluteos:.8}},
 p_lenta:{n:'Siéntate en 5 segundos',m:{cuadriceps:1,gluteos:.9}},
-p_plmesa:{n:'Plancha en la mesa',m:{abdomen:1}},
+p_plmesa:{n:'Plancha inclinada',m:{abdomen:1}},
 p_plrod:{n:'Plancha con rodillas apoyadas',m:{abdomen:1}},
 p_dombaja:{n:'Dominada solo bajando',m:{espalda:1,biceps:.8}}
 });
@@ -33,7 +33,7 @@ const LENTO=['p_bajada','p_lenta','p_dombaja'],QUIETO=['p_plmesa','p_plrod','col
 const CAMINO={
 fl:{t:'Tu primera flexión',ya:'Ya haces flexiones',ex:'flexiones',pasos:[
  ['p_pared',10,['Pon las manos en la pared, a la altura del pecho.','Da un paso atrás y deja el cuerpo recto.','Acerca el pecho a la pared y empuja.']],
- ['p_mesa',10,['Usa una mesa pesada, pegada a la pared, que no se mueva.','Manos en el borde y pies atrás, con el cuerpo recto.','Baja el pecho hasta el borde y empuja.']],
+ ['p_mesa',10,['Busca algo firme pegado a la pared: un escritorio, un mueble pesado o un escalón. Empújalo antes para ver que no se mueva.','Manos en el borde y pies atrás, con el cuerpo recto.','Baja el pecho hasta el borde y empuja.']],
  ['p_rodillas',10,['Apoya las rodillas en algo blando.','Deja una línea recta de la cabeza a las rodillas.','Baja el pecho casi hasta el piso y empuja.']],
  ['p_bajada',5,['Empieza arriba, con los brazos y las piernas estirados.','Baja lo más lento que puedas, en 5 segundos.','Apoya las rodillas para volver a subir.']],
  ['flexiones',1,['Manos un poco más abiertas que los hombros.','Aprieta el abdomen y los glúteos.','Baja hasta que el pecho quede cerca del piso y empuja con todo.']]]},
@@ -43,12 +43,12 @@ se:{t:'Tus primeras 10 sentadillas',ya:'Ya haces sentadillas',ex:'sentlibre',pas
  ['p_lenta',8,['Baja contando hasta 5, sin dejarte caer.','Toca la silla apenas, sin descansar en ella.','Párate en un solo impulso.']],
  ['sentlibre',10,['Pies al ancho de los hombros.','Baja como si la silla siguiera ahí.','Sube empujando con todo el pie.']]]},
 pl:{t:'Tus primeros 30 segundos de plancha',ya:'Ya aguantas la plancha',ex:'plancha',pasos:[
- ['p_plmesa',20,['Usa una mesa pesada, pegada a la pared, que no se mueva.','Manos en el borde, brazos estirados y pies atrás.','Aprieta el abdomen y respira normal.']],
+ ['p_plmesa',20,['Busca algo firme pegado a la pared: un escritorio, un mueble pesado o un escalón. Empújalo antes para ver que no se mueva.','Manos en el borde, brazos estirados y pies atrás.','Aprieta el abdomen y respira normal.']],
  ['p_plrod',20,['Apoya los antebrazos y las rodillas en algo blando.','Deja una línea recta de la cabeza a las rodillas.','Aprieta el abdomen y respira normal.']],
  ['plancha',30,['Apoya los antebrazos y las puntas de los pies.','No hundas la espalda ni subas la cadera.','Respira normal y aguanta.']]]},
 dom:{t:'Tu primera dominada',ya:'Ya haces dominadas',ex:'dominadas',pasos:[
  ['colgado',20,['Agarra una barra bien fija, al ancho de los hombros.','Cuélgate con los hombros activos, lejos de las orejas.','Para bajar, apoya los pies. No saltes.']],
- ['remoinv',10,['Prueba antes que la mesa aguante tu peso y no se voltee.','Échate debajo y agarra el borde.','Jala el pecho hacia la mesa. Con las rodillas dobladas es más fácil.']],
+ ['remoinv',10,['Usa una barra anclada, a la altura de la cintura. Nunca una mesa: se voltea.','Échate debajo y agarra la barra.','Jala el pecho hacia la barra. Con las rodillas dobladas es más fácil.']],
  ['p_dombaja',5,['Súbete a un banco firme para empezar arriba, con el mentón sobre la barra.','Quita los pies y baja en 5 segundos.','Vuelve a subir con el banco, no con los brazos.']],
  ['dominadas',1,['Cuélgate con los brazos estirados.','Lleva los codos hacia el piso.','Sube hasta que el mentón pase la barra.']]]}
 };

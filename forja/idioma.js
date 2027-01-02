@@ -5,7 +5,7 @@ const PAISES='AF AL DE AD AO AG SA DZ AR AM AU AT AZ BS BD BB BH BE BZ BJ BY BO 
 const HISPANOS='AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE'.split(' ');
 const HUSOS={Lima:'PE',Bogota:'CO',Santiago:'CL',Guayaquil:'EC',La_Paz:'BO',Caracas:'VE',Asuncion:'PY',Montevideo:'UY',Mexico_City:'MX',Monterrey:'MX',Tijuana:'MX',Cancun:'MX',Panama:'PA',Costa_Rica:'CR',Guatemala:'GT',El_Salvador:'SV',Tegucigalpa:'HN',Managua:'NI',Havana:'CU',Santo_Domingo:'DO',Puerto_Rico:'PR',Madrid:'ES',Sao_Paulo:'BR',New_York:'US',Chicago:'US',Denver:'US',Los_Angeles:'US',Phoenix:'US',Toronto:'CA',Vancouver:'CA',London:'GB',Dublin:'IE',Paris:'FR',Berlin:'DE',Rome:'IT',Lisbon:'PT',Sydney:'AU',Melbourne:'AU',Auckland:'NZ',Tokyo:'JP'};
 const paisAqui=()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/Argentina/.test(z)||/Buenos_Aires/.test(z))return'AR';const c=HUSOS[z.split('/').pop()];if(c)return c}catch(e){}const r=(navigator.language||'').split('-').pop().toUpperCase();return PAISES.includes(r)?r:'PE'};
-const EX_EN={banca:'Barbell bench press',inclinado:'Incline barbell press',bancadb:'Dumbbell bench press',militar:'Overhead press',laterales:'Lateral raises',remo:'Barbell row',jalon:'Lat pulldown',muerto:'Deadlift',encog:'Dumbbell shrugs',curl:'Barbell curl',curldb:'Dumbbell curl',polea:'Cable triceps pushdown',muneca:'Barbell wrist curl',crunchp:'Cable crunch',sentadilla:'Barbell squat',prensa:'Leg press',extpierna:'Leg extension',curlpierna:'Machine leg curl',rumano:'Romanian deadlift',hipthrust:'Barbell hip thrust',talonesp:'Weighted calf raise',flexiones:'Push-ups',dominadas:'Pull-ups',remoinv:'Inverted row under a sturdy table',pike:'Pike push-ups',fondosb:'Chair dips',fondos:'Parallel bar dips',curlmoch:'Loaded backpack curl',colgado:'Dead hang',plancha:'Plank',crunch:'Crunches',sentlibre:'Bodyweight squats',zancadas:'Lunges (per leg)',puente:'Glute bridge',curldesl:'Sliding leg curl',talones:'Calf raises',elevpier:'Leg raises',bicicleta:'Bicycle crunches (per side)',escalador:'Mountain climbers (per leg)',barquito:'Boat hold',superman:'Superman',rodillas:'High knees (per leg)',jacks:'Jumping jacks',sentsalto:'Jump squats'};
+const EX_EN={banca:'Barbell bench press',inclinado:'Incline barbell press',bancadb:'Dumbbell bench press',militar:'Overhead press',laterales:'Lateral raises',remo:'Barbell row',jalon:'Lat pulldown',muerto:'Deadlift',encog:'Dumbbell shrugs',curl:'Barbell curl',curldb:'Dumbbell curl',polea:'Cable triceps pushdown',muneca:'Barbell wrist curl',crunchp:'Cable crunch',sentadilla:'Barbell squat',prensa:'Leg press',extpierna:'Leg extension',curlpierna:'Machine leg curl',rumano:'Romanian deadlift',hipthrust:'Barbell hip thrust',talonesp:'Weighted calf raise',flexiones:'Push-ups',dominadas:'Pull-ups',remoinv:'Inverted row on a low bar',pike:'Pike push-ups',fondosb:'Chair dips',fondos:'Parallel bar dips',curlmoch:'Loaded backpack curl',colgado:'Dead hang',plancha:'Plank',crunch:'Crunches',sentlibre:'Bodyweight squats',zancadas:'Lunges (per leg)',puente:'Glute bridge',curldesl:'Sliding leg curl',talones:'Calf raises',elevpier:'Leg raises',bicicleta:'Bicycle crunches (per side)',escalador:'Mountain climbers (per leg)',barquito:'Boat hold',superman:'Superman',rodillas:'High knees (per leg)',jacks:'Jumping jacks',sentsalto:'Jump squats'};
 /* Mismo orden que GUIA: [qué necesitas, pasos, errores] */
 const GUIA_EN={
 banca:['Barbell and flat bench',['Lie down with your eyes under the bar and your feet firm on the floor.','Pull your shoulders back and grip the bar slightly wider than your shoulders.','Lower the bar with control to mid-chest.','Push until your arms are straight.'],['Bouncing the bar off your chest.','Flaring your elbows straight out from your shoulders: around 45 degrees or a bit more is better.','Lifting heavy without someone to spot you.']],
@@ -29,9 +29,9 @@ curlpierna:['Leg curl machine',['Lie face down with the pad behind your ankles.'
 rumano:['Barbell',['Stand holding the bar with your knees slightly bent.','Push your hips back with a straight back.','Lower the bar close to your legs until you feel a stretch behind them.','Come back by driving your hips forward.'],['Rounding your back by going too low.','Bending your knees as in a squat.']],
 hipthrust:['Barbell and bench',['Rest your upper back on the bench and the bar on your hips, with a pad.','Plant your feet, close to your body.','Raise your hips until you are straight from shoulders to knees.','Squeeze your glutes for one second and lower.'],['Arching your lower back at the top.','Pushing with your toes.']],
 talonesp:['Barbell or machine',['Stand with the weight resting on your upper back.','Raise your heels as high as you can.','Hold for one second at the top.','Lower slowly until you touch the floor.'],['Bouncing at the bottom.','Bending your knees to help.']],
-flexiones:['Nothing',['Place your hands slightly wider than your shoulders.','Form a straight line from head to heels.','Lower until your chest is close to the floor.','Push until your arms are straight.'],['Letting your hips drop.','Going only halfway down. If it is hard, rest your hands on a sturdy table.']],
+flexiones:['Nothing',['Place your hands slightly wider than your shoulders.','Form a straight line from head to heels.','Lower until your chest is close to the floor.','Push until your arms are straight.'],['Letting your hips drop.','Going only halfway down. If it is hard, start with your hands on the wall.']],
 dominadas:['Fixed bar',['Hang with your hands wider than your shoulders.','Squeeze your abs and pull your shoulders down.','Pull until your chin passes the bar.','Lower slowly until your arms are straight.'],['Swinging to get up.','Not going all the way down.']],
-remoinv:['Sturdy table or low bar',['First check that the table holds your weight and does not tip over.','Lie underneath, grab the edge and straighten your body.','Pull your chest toward the edge.','Lower with control.'],['Letting your hips drop.','Using a light or glass table.']],
+remoinv:['Fixed bar at waist height',['Use an anchored bar, like the ones in a park or gym. Never a table: it tips over.','Lie underneath, grab the bar and straighten your body.','Pull your chest toward the bar.','Lower with control.'],['Letting your hips drop.','Using something that is not fixed to the floor or wall.']],
 pike:['Nothing',['Put your hands and feet down and raise your hips, like an upside-down V.','Lower your head to the floor by bending your elbows.','Keep your hips high.','Push until your arms are straight.'],['Dropping your hips and turning it into a regular push-up.','Hitting your head by going down too fast.']],
 fondosb:['Sturdy chair',['Set the chair against the wall.','Place your hands on the edge and move your hips forward.','Lower by bending your elbows to about 90 degrees.','Push until your arms are straight.'],['Going too low: it puts a lot of stress on your shoulders.','Moving your hips away from the chair.']],
 fondos:['Parallel bars',['Get up and hold yourself with straight arms.','Lean your torso slightly forward.','Lower until your elbows are at about 90 degrees.','Push all the way up.'],['Dropping down suddenly.','Continuing if your shoulder hurts.']],
@@ -278,9 +278,9 @@ Cada rango tiene tres niveles: III, II y I. La cámara confirma tu rango: lo que
 Aguanta todo lo que puedas.|Hold as long as you can.
 Haz todas las que puedas, seguidas.|Do as many as you can in a row.
 Cómo se hace|How to do it
-Otra forma de medir tu espalda. Con barra o mesa también mido tus bíceps:|Another way to measure your back. With a bar or table I also measure your biceps:
+Otra forma de medir tu espalda. Con una barra fija también mido tus bíceps:|Another way to measure your back. With a fixed bar I also measure your biceps:
 Tengo una barra|I have a bar
-Usar una mesa|Use a table
+Usar una barra baja|Use a low bar
 Sin equipo|No equipment
 No puedo hacer este ahora|I can't do this one now
 Terminaste tu prueba|You finished your test
@@ -633,7 +633,7 @@ Estira las piernas|Straighten your legs
 Sube más el pecho|Raise your chest more
 Échate boca abajo, con los brazos estirados hacia adelante|Lie face down, with your arms stretched forward
 Estira los brazos hacia adelante, por encima de la cabeza|Stretch your arms forward, past your head
-Échate boca arriba debajo de la mesa y agárrate del borde, con los brazos y las piernas estirados|Lie face up under the table and grab the edge, with your arms and legs straight
+Échate boca arriba debajo de la barra y agárrate, con los brazos y las piernas estirados|Lie face up under the bar and grab it, with your arms and legs straight
 Baja más la cabeza|Lower your head more
 Pon las manos y los pies en el piso, y sube la cadera como una V al revés|Put your hands and feet on the floor, and raise your hips like an upside-down V
 Apoya las manos en el piso|Put your hands on the floor
@@ -987,19 +987,22 @@ Ya haces sentadillas|You can do squats now
 Ya aguantas la plancha|You can hold a plank now
 Ya haces dominadas|You can do pull-ups now
 Flexión en la pared|Wall push-up
-Flexión en la mesa|Table push-up
+Flexión inclinada|Incline push-up
 Flexión con rodillas apoyadas|Knee push-up
 Bajada lenta|Slow lowering
 Sentarte y pararte con ayuda|Sit and stand with help
 Sentarte y pararte sin manos|Sit and stand without hands
 Siéntate en 5 segundos|Sit down in 5 seconds
-Plancha en la mesa|Table plank
+Plancha inclinada|Incline plank
 Plancha con rodillas apoyadas|Knee plank
 Dominada solo bajando|Lowering-only pull-up
 Pon las manos en la pared, a la altura del pecho.|Put your hands on the wall at chest height.
 Da un paso atrás y deja el cuerpo recto.|Step back and keep your body straight.
 Acerca el pecho a la pared y empuja.|Bring your chest to the wall and push.
-Usa una mesa pesada, pegada a la pared, que no se mueva.|Use a heavy table against the wall that won't move.
+Busca algo firme pegado a la pared: un escritorio, un mueble pesado o un escalón. Empújalo antes para ver que no se mueva.|Find something sturdy against the wall: a desk, a heavy piece of furniture or a step. Push it first to check it doesn't move.
+Usa una barra anclada, a la altura de la cintura. Nunca una mesa: se voltea.|Use an anchored bar at waist height. Never a table: it tips over.
+Más seguro en casa|Safer at home
+El remo ya no se hace en una mesa: ahora pide una barra fija. En casa, la espalda se trabaja en el piso.|Rows are no longer done on a table: they now need a fixed bar. At home, you train your back on the floor.
 Manos en el borde y pies atrás, con el cuerpo recto.|Hands on the edge, feet back, body straight.
 Baja el pecho hasta el borde y empuja.|Lower your chest to the edge and push.
 Apoya las rodillas en algo blando.|Rest your knees on something soft.
@@ -1032,8 +1035,8 @@ Respira normal y aguanta.|Breathe normally and hold.
 Agarra una barra bien fija, al ancho de los hombros.|Grab a firmly fixed bar, shoulder-width.
 Cuélgate con los hombros activos, lejos de las orejas.|Hang with active shoulders, away from your ears.
 Para bajar, apoya los pies. No saltes.|To get down, put your feet on the floor. Don't jump.
-Échate debajo y agarra el borde.|Lie underneath and grab the edge.
-Jala el pecho hacia la mesa. Con las rodillas dobladas es más fácil.|Pull your chest to the table. Bending your knees makes it easier.
+Échate debajo y agarra la barra.|Lie underneath and grab the bar.
+Jala el pecho hacia la barra. Con las rodillas dobladas es más fácil.|Pull your chest to the bar. Bending your knees makes it easier.
 Súbete a un banco firme para empezar arriba, con el mentón sobre la barra.|Step on a sturdy bench to start at the top, chin over the bar.
 Quita los pies y baja en 5 segundos.|Take your feet off and lower over 5 seconds.
 Vuelve a subir con el banco, no con los brazos.|Go back up using the bench, not your arms.
